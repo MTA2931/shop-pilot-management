@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}داشبورد - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-tachometer-alt"></i> داشبورد
+        </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+        <!-- Total Stores Card -->
+        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+            <div style="font-size: 2rem; color: var(--primary);">{{ total_stores }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">فروشگاه‌های کل</div>
+        </div>
+
+        <!-- Active Stores Card -->
+        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+            <div style="font-size: 2rem; color: #4CAF50;">{{ active_stores }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">فعال</div>
+        </div>
+
+        <!-- Inactive Stores Card -->
+        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+            <div style="font-size: 2rem; color: #f44336;">{{ inactive_stores }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rmet;">غیرفعال</div>
+        </div>
+
+        <!-- Pending Requests Card -->
+        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+            <div style="font-size: 2rem; color: #ff9800;">{{ pending_requests }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">درخواست‌های pending</div>
+        </div>
+
+        <!-- Total Hosting Records Card -->
+        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+            <div style="font-size: 2rem; color: var(--primary);">{{ total_hosting }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">قراردادهای هاست</div>
+        </div>
+
+        <!-- Hosting Warnings Card -->
+        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+            <div style="font-size: 2rem; color: #ff9800;">{{ hosting_with_warnings }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">هشدار انقضا</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--sidebar); border: 1px solid var(--border); border-radius: 8px;">
+        <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom 1rem;">
+            <i class="fa-solid fa-box-open"></i> آخرین backups
+        </h3>
+        <div style="max-height: 200px; overflow-y: auto;">
+            {% for backup in latest_backups %}
+            <div style="padding: 0.5rem; margin: 0.2rem 0; background: var(--card); border-radius: 4px;">
+                <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ backup.backup_type_label }} - {{ backup.backup_status_label }}</span>
+                <span style="color: var(--text); float: right; font-size: 0.7rem;">{{ backup.backup_date.strftime('%Y-%m-%d') if hasattr(backup, 'backup_date') else 'N/A' }}</span>
+                <div style="clear: both;"></div>
+            </div>
+            {% empty %}
+            <span style="color: var(--text-secondary);">هیچ backup enregistré</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--sidebar); border: 1px solid var(--border); border-radius: 8px;">
+        <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem;">
+            <i class="fa-solid fa-clock"></i> فعالیت‌های اخیر
+        </h3>
+        <div style="max-height: 200px; overflow-y: auto;">
+            {% for activity in recent_activities %}
+            <div style="padding: 0.5rem; margin: 0.2rem 0; border-left: 3px solid var(--primary); background: var(--card); border-radius: 0 4px 4px 0;">
+                <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if hasattr(activity, 'timestamp') else 'N/A' }}</span>
+                <span style="color: var(--text); float: right;">{{ action }}: {{ description }}</span>
+                <div style="clear: both;"></div>
+            </div>
+            {% empty %}
+            <span style="color: var(--text-secondary);">هیچ فعالیت نشده</span>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
