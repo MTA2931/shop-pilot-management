@@ -131,3 +131,22 @@ def backups_list():
         backups=backups,
         current_filters=filters,
     )
+
+
+@admin.route('/activities')
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def activities_list():
+    """List activities."""
+    from app.services.activity_service import get_recent_activities
+
+    page = request.args.get('page', 1, type=int)
+    per_page = 20
+    activities, pagination = get_recent_activities(page=page, per_page=per_page)
+
+    return render_template(
+        'admin/activities/index.html',
+        title='Activities',
+        activities=activities,
+        pagination=pagination,
+    )
