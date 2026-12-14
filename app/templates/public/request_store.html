@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}درخواست_store جدید - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 700px; padding-top: 3rem;">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; max-width: 500px; margin: 0 auto;">
+        <h2 style="color: var(--primary); font-size: 1.5rem; text-align: center; margin-bottom: 1.5rem;">ثبت درخواست_store جدید</h2>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">نام کامل *</label>
+                    <input type="text" name="full_name" required 
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">ایمیل *</label>
+                    <input type="email" name="email" required
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">شماره تماس (اختیاری)</label>
+                    <input type="tel" name="phone_number"
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">نام فروشگاه مورد نظر</label>
+                    <input type="text" name="desired_store_name"
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">دسته‌بندی کسب‌وکار</label>
+                <input type="text" name="business_category"
+                       style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">توضیحات (اختیاری)</label>
+                <textarea name="description" rows="3"
+                          style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;"></textarea>
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">یادداشت‌های adicional</label>
+                <textarea name="additional_notes" rows="3"
+                          style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;"></textarea>
+            </div>
+            
+            <button type="submit" style="background: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 4px; font-weight: 500; font-size: 1rem; cursor: pointer; width: 100%;">
+                ارسال درخواست
+            </button>
+        </form>
+        
+        <div style="margin-top: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+            <p>تمامی فیلدهای ستاره-labeled ضروری هستند.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
