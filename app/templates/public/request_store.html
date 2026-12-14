@@ -1,63 +1,112 @@
 {% extends "base.html" %}
-{% block title %}درخواست_store جدید - ShopPilot Management{% endblock %}
+{% block title %}درخواست فروشگاه جدید - ShopPilot Management{% endblock %}
 {% block content %}
-<div class="container" style="max-width: 700px; padding-top: 3rem;">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; max-width: 500px; margin: 0 auto;">
-        <h2 style="color: var(--primary); font-size: 1.5rem; text-align: center; margin-bottom: 1.5rem;">ثبت درخواست_store جدید</h2>
-        
-        <form method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">نام کامل *</label>
-                    <input type="text" name="full_name" required 
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+<div class="page page-form">
+
+    <header class="page-header">
+        <h1>ثبت درخواست فروشگاه جدید</h1>
+        <p class="lead">اطلاعات خود را وارد کنید تا درخواست شما ثبت شود.</p>
+    </header>
+
+    <div class="surface">
+        <p class="form-note">فیلدهای دارای <span class="req" aria-hidden="true">*</span> الزامی هستند.</p>
+
+        {# اگر CSRFProtect (Flask-WTF) به‌صورت سراسری فعال است، این خط را از کامنت خارج کنید داخل فرم:
+           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"> #}
+        <form method="POST" class="form" id="store-request-form">
+
+            <fieldset class="form-section">
+                <legend>اطلاعات تماس</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name">نام کامل <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="full_name" name="full_name" required
+                               autocomplete="name"
+                               value="{{ request.form.get('full_name', '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">ایمیل <span class="req" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required
+                               class="input-ltr" autocomplete="email" inputmode="email"
+                               placeholder="name@example.com"
+                               value="{{ request.form.get('email', '') }}">
+                    </div>
                 </div>
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">ایمیل *</label>
-                    <input type="email" name="email" required
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+
+                <div class="form-group">
+                    <label for="phone_number">شماره تماس <span class="optional">(اختیاری)</span></label>
+                    <input type="tel" id="phone_number" name="phone_number"
+                           class="input-ltr" autocomplete="tel" inputmode="tel"
+                           placeholder="09123456789"
+                           value="{{ request.form.get('phone_number', '') }}">
                 </div>
-            </div>
-            
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">شماره تماس (اختیاری)</label>
-                    <input type="tel" name="phone_number"
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>اطلاعات فروشگاه</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="desired_store_name">نام فروشگاه مورد نظر</label>
+                        <input type="text" id="desired_store_name" name="desired_store_name"
+                               autocomplete="organization"
+                               value="{{ request.form.get('desired_store_name', '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="business_category">دسته‌بندی کسب‌وکار</label>
+                        <input type="text" id="business_category" name="business_category"
+                               value="{{ request.form.get('business_category', '') }}">
+                    </div>
                 </div>
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">نام فروشگاه مورد نظر</label>
-                    <input type="text" name="desired_store_name"
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+
+                <div class="form-group">
+                    <label for="description">توضیحات <span class="optional">(اختیاری)</span></label>
+                    <textarea id="description" name="description" rows="4">{{ request.form.get('description', '') }}</textarea>
                 </div>
-            </div>
-            
-            <div style="margin-top: 1rem;">
-                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">دسته‌بندی کسب‌وکار</label>
-                <input type="text" name="business_category"
-                       style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
-            </div>
-            
-            <div style="margin-top: 1rem;">
-                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">توضیحات (اختیاری)</label>
-                <textarea name="description" rows="3"
-                          style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;"></textarea>
-            </div>
-            
-            <div style="margin-top: 1rem;">
-                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">یادداشت‌های adicional</label>
-                <textarea name="additional_notes" rows="3"
-                          style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;"></textarea>
-            </div>
-            
-            <button type="submit" style="background: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 4px; font-weight: 500; font-size: 1rem; cursor: pointer; width: 100%;">
-                ارسال درخواست
+
+                <div class="form-group">
+                    <label for="additional_notes">یادداشت‌های تکمیلی <span class="optional">(اختیاری)</span></label>
+                    <textarea id="additional_notes" name="additional_notes" rows="4">{{ request.form.get('additional_notes', '') }}</textarea>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span>ارسال درخواست</span>
             </button>
         </form>
-        
-        <div style="margin-top: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
-            <p>تمامی فیلدهای ستاره-labeled ضروری هستند.</p>
-        </div>
     </div>
+
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Prevent double submission; runs only after native validation passes.
+    (function () {
+        var form = document.getElementById('store-request-form');
+        var btn = document.getElementById('submit-btn');
+        if (!form || !btn) return;
+        var label = btn.querySelector('span');
+        var original = label.textContent;
+
+        form.addEventListener('submit', function () {
+            btn.classList.add('is-loading');
+            btn.setAttribute('aria-disabled', 'true');
+            btn.setAttribute('aria-busy', 'true');
+            label.textContent = 'در حال ارسال…';
+        });
+
+        // Restore state when returning via the browser's back button
+        window.addEventListener('pageshow', function () {
+            btn.classList.remove('is-loading');
+            btn.removeAttribute('aria-disabled');
+            btn.removeAttribute('aria-busy');
+            label.textContent = original;
+        });
+    })();
+</script>
 {% endblock %}
