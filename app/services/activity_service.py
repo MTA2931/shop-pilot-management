@@ -22,7 +22,7 @@ def create_activity(actor_id, action, target_type, target_id, description, ip_ad
         db.session.add(log)
         db.session.commit()
         return log
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to create activity log: {str(e)}")
         raise
@@ -54,7 +54,7 @@ def get_activities_paginated(page=1, per_page=20, filters=None):
         query = query.order_by(ActivityLog.timestamp.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve activities: {str(e)}")
         raise
 
@@ -66,7 +66,7 @@ def get_activities_by_actor(actor_id, page=1, per_page=20):
         query = query.order_by(ActivityLog.timestamp.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve activities for actor {actor_id}: {str(e)}")
         raise
 
@@ -78,7 +78,7 @@ def get_activities_by_target(target_type, target_id, page=1, per_page=20):
         query = query.order_by(ActivityLog.timestamp.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve activities for target {target_type}/{target_id}: {str(e)}")
         raise
 
@@ -88,6 +88,6 @@ def get_recent_activities(limit=20):
     try:
         activities = ActivityLog.query.order_by(ActivityLog.timestamp.desc()).limit(limit).all()
         return activities
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve recent activities: {str(e)}")
         raise
