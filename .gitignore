@@ -1,12 +1,13 @@
-
-
 .db
 .sqlite
 .sqlite3
 instance/
 
 pycache/
+.pycache/
+__pycache__/
 .pyc
+*.pyc
 .pyd
 
 .env
@@ -23,4 +24,3 @@ venv/
 *.tmp
 *.swp
 *.swo
-
