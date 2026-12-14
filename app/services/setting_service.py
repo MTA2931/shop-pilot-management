@@ -1,6 +1,6 @@
 """System settings service for ShopPilot Management."""
 from flask import current_app
-from extensions import db
+from app.extensions import db
 from models.system_setting import SystemSetting
 
 

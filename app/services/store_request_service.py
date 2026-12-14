@@ -1,6 +1,6 @@
 """Store request management service for ShopPilot Management."""
 from flask import current_app
-from extensions import db
+from app.extensions import db
 from models.store_request import StoreRequest
 from models.activity_log import ActivityLog
 from models.shop import Shop

@@ -1,7 +1,7 @@
 """Activity logging service for ShopPilot Management."""
 from datetime import datetime, timezone
 from flask import current_app
-from extensions import db
+from app.extensions import db
 from models.activity_log import ActivityLog
 
 
