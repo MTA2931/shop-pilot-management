@@ -23,7 +23,7 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 2px rgba(56, 161, 105, .15);
 }
 
-//* Selects */
+/* Selects */
 select { padding: .5rem; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .5rem center; }
 select:focus { border-color: var(--primary); outline: none; }
 
