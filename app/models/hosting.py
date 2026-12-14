@@ -1,7 +1,7 @@
 """Hosting account model for ShopPilot Management."""
 from datetime import datetime, timezone
 
-from app import db
+from app.extensions import db
 
 
 class HostingAccount(db.Model):
