@@ -1,55 +1,149 @@
+
 """System settings service for ShopPilot Management."""
+
 from flask import current_app
+
 from app.extensions import db
 from app.models.system_setting import SystemSetting
 
 
+SENSITIVE_KEYWORDS = (
+    "password",
+    "secret",
+    "token",
+    "api_key",
+    "apikey",
+    "access_key",
+    "private_key",
+    "credit_card",
+    "card_number",
+    "cvv",
+)
+
+
+def _validate_setting_key(key):
+    """Validate a setting key."""
+
+    if not isinstance(key, str) or not key.strip():
+        raise ValueError("Setting key must be a non-empty string.")
+
+    return key.strip()
+
+
+def _is_sensitive_key(key):
+    """Check whether a setting key contains sensitive information."""
+
+    normalized_key = key.lower().replace("-", "_").replace(" ", "_")
+
+    return any(
+        keyword in normalized_key
+        for keyword in SENSITIVE_KEYWORDS
+    )
+
+
 def get_setting(key, default=None):
-    """Retrieve a setting value."""
+    """Retrieve a setting value by key."""
+
+    key = _validate_setting_key(key)
+
     try:
-        setting = SystemSetting.query.filter_by(key=key).first()
-        if setting:
-            return setting.value
-        return default
-    except Exception as e:
-        current_app.logger.error(f"Failed to retrieve setting {key}: {str(e)}")
+        setting = SystemSetting.query.filter_by(
+            key=key
+        ).first()
+
+        return setting.value if setting else default
+
+    except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve setting: %s", key
+        )
         raise
 
 
 def set_setting(key, value, description="", is_sensitive=False):
-    """Create or update a setting."""
+    """Create or update a non-sensitive setting."""
+
+    key = _validate_setting_key(key)
+
+    if is_sensitive or _is_sensitive_key(key):
+        raise ValueError(
+            f"Cannot store sensitive value for key: {key}"
+        )
+
+    if value is None:
+        raise ValueError("Setting value cannot be None.")
+
     try:
-        # Prevent storing sensitive values as ordinary settings
-        sensitive_keys = ["password", "secret", "token", "api_key", "credit_card"]
-        if is_sensitive or any(sensitive_key in key.lower() for sensitive_key in sensitive_keys):
-            raise ValueError(f"Cannot store sensitive value for key: {key}")
-        
-        setting = SystemSetting.query.filter_by(key=key).first()
+        setting = SystemSetting.query.filter_by(
+            key=key
+        ).first()
+
         if setting:
             setting.value = str(value)
-            setting.description = description
+            setting.description = description or ""
         else:
-            from models.system_setting import SystemSetting as SS
-            setting = SS(key=key, value=str(value), description=description)
+            setting = SystemSetting(
+                key=key,
+                value=str(value),
+                description=description or "",
+            )
+
             db.session.add(setting)
+
         db.session.commit()
+
         return setting
-    except Exception as e:
+
+    except Exception:
         db.session.rollback()
-        current_app.logger.error(f"Failed to set setting {key}: {str(e)}")
+
+        current_app.logger.exception(
+            "Failed to save setting: %s", key
+        )
         raise
 
 
 def get_all_settings():
-    """Retrieve all settings."""
+    """Retrieve all non-sensitive settings as a dictionary."""
+
     try:
         settings = SystemSetting.query.all()
-        result = {}
-        for setting in settings:
-            # Never expose sensitive values
-            if setting.key not in ["password", "secret", "token", "api_key"]:
-                result[setting.key] = setting.value
-        return result
-    except Exception as e:
-        current_app.logger.error(f"Failed to retrieve all settings: {str(e)}")
+
+        return {
+            setting.key: setting.value
+            for setting in settings
+            if not _is_sensitive_key(setting.key)
+        }
+
+    except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve all settings"
+        )
+        raise
+
+
+def delete_setting(key):
+    """Delete a setting by key."""
+
+    key = _validate_setting_key(key)
+
+    try:
+        setting = SystemSetting.query.filter_by(
+            key=key
+        ).first()
+
+        if not setting:
+            return False
+
+        db.session.delete(setting)
+        db.session.commit()
+
+        return True
+
+    except Exception:
+        db.session.rollback()
+
+        current_app.logger.exception(
+            "Failed to delete setting: %s", key
+        )
         raise
