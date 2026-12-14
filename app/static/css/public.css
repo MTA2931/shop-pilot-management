@@ -250,6 +250,381 @@ footer {
 /* ---------- Flash messages container ---------- */
 .flash-stack { display: grid; gap: .75rem; margin-bottom: 1.5rem; }
 
+/* ==========================================================================
+   ShopPilot Management — How It Works Page
+   ========================================================================== */
+
+.how-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 24px 100px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(56, 161, 105, 0.13),
+            transparent 65%
+        ),
+        var(--bg-dark);
+    text-align: center;
+}
+
+.how-container {
+    width: 100%;
+    max-width: var(--content-w, 1200px);
+    margin-inline: auto;
+}
+
+.how-hero .how-container {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+}
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(56, 161, 105, 0.3);
+    border-radius: 30px;
+    background: rgba(56, 161, 105, 0.10);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.how-hero h1 {
+    margin: 0 0 22px;
+    color: var(--text);
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.text-accent {
+    color: var(--primary);
+}
+
+.how-hero p {
+    max-width: 650px;
+    margin: 0 auto 32px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 2.2;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+    box-shadow: 0 8px 20px rgba(56, 161, 105, .18);
+}
+
+/* ==========================================================================
+   STEPS SECTION
+   ========================================================================== */
+
+.how-section {
+    padding: 90px 24px;
+    background: var(--bg-dark);
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 0 0 15px;
+    color: var(--text);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.step-card {
+    position: relative;
+    min-width: 0;
+    padding: 30px 26px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 161, 105, .55);
+    box-shadow: var(--shadow-md);
+}
+
+.step-number {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    opacity: .7;
+}
+
+.step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(56, 161, 105, .25);
+    border-radius: 14px;
+    background: rgba(56, 161, 105, .10);
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.step-card h3 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.step-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+/* ==========================================================================
+   WORKFLOW SECTION
+   ========================================================================== */
+
+.workflow-section {
+    border-block: 1px solid var(--border);
+    background: var(--sidebar);
+}
+
+.workflow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.workflow-item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 120px;
+    padding: 20px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    text-align: center;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.workflow-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.workflow-item span {
+    margin-bottom: 10px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.workflow-item small {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.workflow-arrow {
+    flex-shrink: 0;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   CTA SECTION
+   ========================================================================== */
+
+.how-cta {
+    padding: 90px 24px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(56, 161, 105, .10),
+            transparent 70%
+        ),
+        var(--bg-dark);
+    text-align: center;
+}
+
+.how-cta h2 {
+    margin: 0 0 16px;
+    color: var(--text);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.how-cta p {
+    margin: 0 auto 28px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* ==========================================================================
+   LIGHT THEME
+   ========================================================================== */
+
+[data-theme="light"] .how-hero {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(39, 134, 79, .09),
+            transparent 65%
+        ),
+        var(--bg-dark);
+}
+
+[data-theme="light"] .step-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .how-cta {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(39, 134, 79, .07),
+            transparent 70%
+        ),
+        var(--bg-dark);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workflow {
+        flex-wrap: wrap;
+    }
+
+    .workflow-item {
+        flex: 1 1 calc(50% - 15px);
+    }
+}
+
+@media (max-width: 600px) {
+    .how-hero {
+        padding: 75px 20px;
+    }
+
+    .how-section {
+        padding: 65px 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .step-card {
+        padding: 25px 22px;
+    }
+
+    .workflow {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .workflow-item {
+        width: 100%;
+        min-height: 95px;
+        flex: none;
+    }
+
+    .workflow-arrow {
+        transform: rotate(-90deg);
+        font-size: 18px;
+    }
+
+    .how-cta {
+        padding: 65px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .step-card,
+    .workflow-item,
+    .btn-primary {
+        transition: none;
+    }
+
+    .step-card:hover,
+    .workflow-item:hover,
+    .btn-primary:hover {
+        transform: none;
+    }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
   .nav-toggle { display: inline-flex; }
