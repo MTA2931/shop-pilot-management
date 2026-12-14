@@ -117,6 +117,14 @@ def require_permission(permission):
             if not current_user.is_active:
                 abort(403)
 
+            current_app.logger.warning(
+                "USER DEBUG | CLASS=%s | MODULE=%s | ROLE=%s | HAS_PERMISSION=%s",
+                type(current_user).__name__,
+                type(current_user).__module__,
+                getattr(current_user, "role", None),
+                hasattr(current_user, "has_permission"),
+            )
+
             has_access = current_user.has_permission(permission)
 
             if not has_access:
