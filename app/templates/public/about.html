@@ -1,38 +1,51 @@
 {% extends "base.html" %}
 {% block title %}درباره ShopPilot{% endblock %}
 {% block content %}
-<div class="container" style="max-width: 900px; padding-top: 3rem;">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h1 style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem;">درباره ShopPilot</h1>
-    </div>
+<div class="page">
 
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px;">
-        <p style="color: var(--text); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
-            ShopPilot Management پلتفرم قدرت‌مند برای مدیریت فروشگاه‌های مستقلی می‌باشد. ما نحوه راه‌اندازی، مدیریت وtracking فروشگاه‌های آنلاین را ساده کرده‌ایم.
+    <header class="page-header">
+        <h1>درباره ShopPilot</h1>
+        <p class="lead">
+            ShopPilot Management پلتفرمی قدرتمند برای مدیریت فروشگاه‌های مستقل است.
+            ما راه‌اندازی، مدیریت و پیگیری فروشگاه‌های آنلاین را ساده کرده‌ایم.
         </p>
+    </header>
 
-        <h2 style="color: var(--primary); font-size: 1.3rem; margin: 2rem 0 1rem;">Misyon ما</h2>
-        <ul style="color: var(--text-secondary); line-height: 1.8;">
-            <li>احتضان فروشگاه‌های مستقل با قابلیت‌های مدیریتی قدرتمند</li>
-            <li>پشتیبانی ازbazari برنامه‌ریزی و نظارت برestado هاستینگ</li>
-            <li>سیستم پشتیبان‌گیری خودکار و مدیریت backups</li>
-            <li>لیست کامل فعالیت‌ها و activity logs برای هر عملیات</li>
-        </ul>
+    <section class="surface" aria-labelledby="mission-title">
+        <h2 id="mission-title" class="section-title">مأموریت ما</h2>
+        <div class="prose">
+            <ul>
+                <li>حمایت از فروشگاه‌های مستقل با قابلیت‌های مدیریتی قدرتمند</li>
+                <li>پشتیبانی از برنامه‌ریزی و نظارت بر وضعیت هاستینگ</li>
+                <li>پشتیبان‌گیری خودکار و مدیریت نسخه‌های پشتیبان</li>
+                <li>ثبت کامل فعالیت‌ها (Activity Logs) برای هر عملیات</li>
+            </ul>
+        </div>
+    </section>
 
-        <h2 style="color: var(--primary); font-size: 1.3rem; margin: 2rem 0 1rem;">چه Who ما</h2>
-        <p style="color: var(--text-secondary); line-height: 1.8;">
-            تیم ShopPilot Management متشکل از توسعه‌دهندگان Full-stack، UI/UX طراحی‌کنندگان و_security_ engenier هستند که می‌خواهند تجربه مدیریت فروشگاه را برای همه.admin‌ها ساده‌تر کنند.
-        </p>
-    </div>
+    <section class="section" aria-labelledby="team-title">
+        <h2 id="team-title" class="section-title">ما که هستیم؟</h2>
+        <div class="prose">
+            <p style="color: var(--text-secondary);">
+                تیم ShopPilot Management از توسعه‌دهندگان Full-stack، طراحان UI/UX و مهندسان امنیت تشکیل شده است
+                که می‌خواهند تجربه مدیریت فروشگاه را برای همه ادمین‌ها ساده‌تر کنند.
+            </p>
+        </div>
+    </section>
 
-    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
-        <h2 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem;">تماس با ما</h2>
-        <p style="color: var(--text-secondary);">
-            ایمیل: info@shoppilot-management.com
-        </p>
-        <p style="color: var(--text-secondary);">
-           وبسایت: shopilot-management.com
-        </p>
-    </div>
+    <section class="section" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="section-title">تماس با ما</h2>
+        <dl class="contact-list">
+            <div>
+                <dt>ایمیل:</dt>
+                <dd><a href="mailto:info@shoppilot-management.com">info@shoppilot-management.com</a></dd>
+            </div>
+            <div>
+                <dt>وب‌سایت:</dt>
+                <dd>shoppilot-management.com</dd>
+            </div>
+        </dl>
+    </section>
+
 </div>
 {% endblock %}
