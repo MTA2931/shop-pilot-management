@@ -22,6 +22,7 @@ admin = Blueprint('admin', __name__, url_prefix='/admin')
 @admin.route('/')
 @login_required
 @require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+@require_permission("view_dashboard")
 def dashboard():
     """Admin dashboard."""
     if not current_user.has_permission('view_dashboard'):
@@ -248,3 +249,20 @@ def settings():
         title='Settings',
         settings=settings,
     )
+
+@admin.route("/debug-access")
+@login_required
+def debug_access():
+
+    return {
+        "username": current_user.username,
+        "role": current_user.role,
+        "is_authenticated": current_user.is_authenticated,
+        "is_active": current_user.is_active,
+        "view_dashboard": current_user.has_permission(
+            "view_dashboard"
+        ),
+        "manage_administrators": current_user.has_permission(
+            "manage_administrators"
+        ),
+    }
