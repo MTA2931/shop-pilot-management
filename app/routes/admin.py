@@ -53,3 +53,45 @@ def dashboard():
         latest_backups=latest_backups,
         recent_activities=recent_activities,
     )
+
+
+@admin.route('/shops')
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def shops_list():
+    """List all shops."""
+    from app.services.shop_service import get_all_stores
+
+    filters = {}
+    if request.args.get('status'):
+        filters['status'] = request.args.get('status')
+    if request.args.get('search'):
+        filters['search'] = request.args.get('search')
+
+    shops, pagination = get_all_stores(filters=filters)
+
+    return render_template(
+        'admin/shops/index.html',
+        title='Stores',
+        shops=shops,
+        pagination=pagination,
+        current_filters=filters,
+    )
+
+
+@admin.route('/shops/create', methods=['GET', 'POST'])
+@login_required
+@require_permission('create_store')
+def create_shop():
+    """Create a new shop."""
+    from app.services.shop_service import create_store
+
+    if request.method == 'POST':
+        try:
+            shop = create_store(request.form, current_user)
+            flash(f'Shop "{shop.name}" created successfully.', 'success')
+            return redirect(url_for('admin.shops_list'))
+        except ValueError as e:
+            flash(str(e), 'error')
+
+    return render_template('admin/shops/create.html', title='Create Store')
