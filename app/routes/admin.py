@@ -64,7 +64,7 @@ def init_default_admin():
     from werkzeug.security import generate_password_hash
     
     # Check if any administrator exists
-    existing_admin = User.query.filter_by(role='Admin').first()
+    existing_admin = User.query.filter_by(role='ADMIN').first()
     if existing_admin:
         flash('Default administrator already exists. Skipping initialization.', 'info')
         return
@@ -77,7 +77,7 @@ def init_default_admin():
     admin_user = User(
         username=username,
         email=f"{username}@shoppilot-management.local",
-        role='Admin',
+        role='ADMIN',
         is_active=True,
     )
     admin_user.set_password(password)
@@ -102,7 +102,7 @@ def init_default_admin():
     db.session.add(log)
     db.session.commit()
     
-    flash(f'Default administrator created: {username} (role: Admin)', 'success')
+    flash(f'Default administrator created: {username} (role: ADMIN)', 'success')
 
 @admin.route('/shops')
 @login_required

@@ -27,7 +27,10 @@ def require_role(*allowed_roles):
             if not current_user.is_authenticated:
                 from flask_login import login_url
                 return login_url()
-            if current_user.role not in allowed_roles:
+            # Normalize role comparison: strip whitespace and compare uppercase
+            user_role = getattr(current_user, 'role', '').strip().upper()
+            allowed_normalized = [r.strip().upper() for r in allowed_roles]
+            if user_role not in allowed_normalized:
                 from flask import current_app
                 current_app.logger.warning(
                     f'Authorized access denied for {current_user.username} '
