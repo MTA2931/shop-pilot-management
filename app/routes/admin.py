@@ -159,6 +159,37 @@ def create_shop():
     return render_template('admin/shops/create.html', title='Create Store')
 
 
+@admin.route('/shops/<int:shop_id>')
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def shop_detail(shop_id):
+    """Display shop details."""
+
+    from app.services.shop_service import get_store_with_hosting
+
+    shop = get_store_with_hosting(shop_id)
+
+    return render_template(
+        'admin/shops/detail.html',
+        title=f'Shop Details - {shop.name}',
+        shop=shop,
+    )
+
+@admin.route("/shops/<int:shop_id>/edit", methods=["GET", "POST"])
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def edit_shop(shop_id):
+    shop = Shop.query.get_or_404(shop_id)
+
+    if request.method == "POST":
+        # Update shop fields here
+        pass
+
+    return render_template(
+        "admin/shops/edit.html",
+        shop=shop
+    )
+
 @admin.route('/hosting')
 @login_required
 @require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
