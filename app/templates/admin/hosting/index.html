@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}وضعیت هاست - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-server"></i> مدیریت هاستینگ
+        </h2>
+    </div>
+
+    {% if shops|length > 0 %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--sidebar); color: var(--text);">
+                    <th style="padding: 0.5rem; text-align: right;">فروشگاه</th>
+                    <th style="padding: 0.5rem; text-align: right;">domain</th>
+                    <th style="padding: 0.5rem; text-align: right;">provider</th>
+                    <th style="padding: 0.5rem; text-align: right;">status</th>
+                    <th style="padding: 0.5rem; text-align: right;">steps</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for shop in shops %}
+                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
+                    <td style="padding: 0.5rem;">{{ shop.name }}</td>
+                    <td style="padding: 0.5rem;">{{ shop.hosting.hosting_domain or 'ندefined' }}</td>
+                    <td style="padding: 0.5rem;">{{ shop.hosting.hosting_provider }}</td>
+                    <td style="padding: 0.5rem;">
+                        {% if shop.hosting.current_health_status == 'online' %}
+                            <span style="color: #4CAF50;">online</span>
+                        {% elif shop.hosting.current_health_status == 'offline' %}
+                            <span style="color: #f44336;">offline</span>
+                        {% elif shop.hosting.current_health_status == 'unreachable' %}
+                            <span style="color: #ff9800;">unreachable</span>
+                        {% else %}
+                            <span style="color: #607d8b;">unknown</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 0.5rem;">
+                        <a href="{{ url_for('admin.hosting_detail', shop_id=shop.id) }}" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
+        هیچ فروشگاهی یافت نشد
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
