@@ -28,7 +28,7 @@ def create_backup(shop_id=None, hosting_account_id=None, backup_type="manual"):
         db.session.add(backup)
         db.session.commit()
         return backup
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to create backup: {str(e)}")
         raise
@@ -62,7 +62,7 @@ def get_backups_paginated(page=1, per_page=20, filters=None):
         query = query.order_by(Backup.backup_date.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve backups: {str(e)}")
         raise
 
@@ -72,7 +72,7 @@ def get_backup(backup_id):
     try:
         backup = Backup.query.get_or_404(backup_id)
         return backup
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve backup {backup_id}: {str(e)}")
         raise
 
@@ -90,7 +90,7 @@ def update_backup_status(backup_id, status, error_details=None):
         db.session.add(backup)
         db.session.commit()
         return backup
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to update backup {backup_id}: {str(e)}")
         raise
@@ -118,6 +118,6 @@ def get_completed_backups_paginated(page=1, per_page=20, filters=None):
         query = query.order_by(Backup.backup_date.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve completed backups: {str(e)}")
         raise
