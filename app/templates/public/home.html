@@ -1,52 +1,437 @@
-{% extends "base.html" %}
-{% block title %}خانه - ShopPilot Management{% endblock %}
-{% block content %}
-<div class="page">
 
-    <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">مدیریت فروشگاه‌های ShopPilot</h1>
-        <p class="lead">پلتفرم مرکزی برای مدیریت همه فروشگاه‌های مستقل ShopPilot.</p>
-        <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="{{ url_for('public.request_store') }}">
-                <i class="fa-solid fa-store" aria-hidden="true"></i>
+{% extends "base.html" %}
+
+{% block title %}خانه - ShopPilot Management{% endblock %}
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- Hero -->
+    <section class="home-hero" aria-labelledby="hero-title">
+        <div class="home-container">
+
+            <span class="home-badge">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                مدیریت هوشمند فروشگاه‌های آنلاین
+            </span>
+
+            <h1 id="hero-title">
+                مدیریت فروشگاه‌ها،
+                <span class="text-accent">ساده‌تر از همیشه</span>
+            </h1>
+
+            <p class="home-hero-description">
+                ShopPilot یک پلتفرم مدیریتی برای راه‌اندازی و مدیریت
+                فروشگاه‌های آنلاین است. با استفاده از آن می‌توانید
+                سفارش‌ها، محصولات، مشتریان و فعالیت‌های فروشگاه خود
+                را در یک محیط یکپارچه مدیریت کنید.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg"
+                   href="{{ url_for('public.request_store') }}">
+                    <i class="fa-solid fa-store" aria-hidden="true"></i>
+                    درخواست ایجاد فروشگاه
+                </a>
+
+                <a class="btn btn-secondary btn-lg"
+                   href="{{ url_for('public.features') }}">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    آشنایی با امکانات
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <span>
+                    <i class="fa-solid fa-check-circle"></i>
+                    مدیریت متمرکز
+                </span>
+                <span>
+                    <i class="fa-solid fa-check-circle"></i>
+                    فروشگاه‌های مستقل
+                </span>
+                <span>
+                    <i class="fa-solid fa-check-circle"></i>
+                    محیط کاربری یکپارچه
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Introduction -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="section-heading">
+                <span class="section-badge">درباره ShopPilot</span>
+
+                <h2>ShopPilot چیست؟</h2>
+
+                <p>
+                    یک راهکار مدیریتی برای کسب‌وکارهایی که می‌خواهند
+                    فعالیت فروش آنلاین خود را منظم‌تر، سریع‌تر و
+                    حرفه‌ای‌تر مدیریت کنند.
+                </p>
+            </div>
+
+            <div class="intro-grid">
+
+                <article class="intro-card">
+                    <div class="intro-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+
+                    <h3>مدیریت فروشگاه</h3>
+
+                    <p>
+                        هر فروشگاه می‌تواند محیط مدیریتی و اطلاعات
+                        مستقل خود را داشته باشد تا فعالیت‌های آن
+                        به‌صورت جداگانه مدیریت شوند.
+                    </p>
+                </article>
+
+                <article class="intro-card">
+                    <div class="intro-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+
+                    <h3>مدیریت یکپارچه</h3>
+
+                    <p>
+                        امکانات مختلف فروشگاه مانند سفارش‌ها،
+                        محصولات، مشتریان و موجودی کالا در یک
+                        محیط مدیریتی در دسترس قرار می‌گیرند.
+                    </p>
+                </article>
+
+                <article class="intro-card">
+                    <div class="intro-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>نظارت و کنترل</h3>
+
+                    <p>
+                        اطلاعات و فعالیت‌های فروشگاه را بررسی کنید
+                        و با دسترسی به گزارش‌ها، تصمیم‌های
+                        مدیریتی دقیق‌تری بگیرید.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features -->
+    <section class="home-section home-section-alt">
+        <div class="home-container">
+
+            <div class="section-heading">
+                <span class="section-badge">امکانات پلتفرم</span>
+
+                <h2>تمام ابزارهای موردنیاز برای مدیریت فروشگاه</h2>
+
+                <p>
+                    ShopPilot امکانات مدیریتی موردنیاز یک فروشگاه
+                    آنلاین را در بخش‌های مختلف سازمان‌دهی می‌کند.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </span>
+                    <h3>مدیریت محصولات</h3>
+                    <p>
+                        ثبت و ویرایش محصولات، تعیین قیمت،
+                        مدیریت موجودی و بررسی وضعیت کالاها.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </span>
+                    <h3>مدیریت سفارش‌ها</h3>
+                    <p>
+                        ثبت سفارش‌های مشتریان، مدیریت وضعیت سفارش
+                        و پیگیری فرایند پردازش و پرداخت.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </span>
+                    <h3>مدیریت مشتریان</h3>
+                    <p>
+                        نگهداری اطلاعات مشتریان، مشاهده سوابق
+                        سفارش‌ها و مدیریت ارتباط با خریداران.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </span>
+                    <h3>مدیریت موجودی</h3>
+                    <p>
+                        کنترل موجودی محصولات، بررسی کالاهای
+                        کم‌موجود و ثبت تغییرات انبار.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </span>
+                    <h3>گزارش‌ها و آمار</h3>
+                    <p>
+                        بررسی اطلاعات عملکرد فروشگاه و دسترسی
+                        به گزارش‌های مدیریتی.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <h3>امنیت و دسترسی</h3>
+                    <p>
+                        مدیریت دسترسی کاربران و استفاده از
+                        سطوح مدیریتی برای کنترل بهتر فعالیت‌ها.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="section-footer">
+                <a href="{{ url_for('public.features') }}" class="text-link">
+                    مشاهده تمام امکانات
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Architecture -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="section-heading">
+                <span class="section-badge">ساختار پلتفرم</span>
+
+                <h2>یک پلتفرم مرکزی، چندین فروشگاه مستقل</h2>
+
+                <p>
+                    معماری ShopPilot بر اساس مدیریت متمرکز
+                    و جداسازی محیط فروشگاه‌ها طراحی شده است.
+                </p>
+            </div>
+
+            <div class="architecture-card">
+
+                <div class="architecture-main">
+                    <div class="architecture-icon">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+
+                    <div>
+                        <h3>ShopPilot Management</h3>
+                        <p>سیستم مرکزی مدیریت و نظارت بر فروشگاه‌ها</p>
+                    </div>
+                </div>
+
+                <div class="architecture-connector">
+                    <span></span>
+                </div>
+
+                <div class="architecture-stores">
+
+                    <div class="architecture-store">
+                        <i class="fa-solid fa-store"></i>
+                        <strong>Store 01</strong>
+                        <small>محیط مستقل فروشگاه</small>
+                    </div>
+
+                    <div class="architecture-store">
+                        <i class="fa-solid fa-store"></i>
+                        <strong>Store 02</strong>
+                        <small>محیط مستقل فروشگاه</small>
+                    </div>
+
+                    <div class="architecture-store">
+                        <i class="fa-solid fa-store"></i>
+                        <strong>Store 03</strong>
+                        <small>محیط مستقل فروشگاه</small>
+                    </div>
+
+                </div>
+
+                <p class="architecture-note">
+                    هر فروشگاه می‌تواند اطلاعات و پایگاه داده
+                    مستقل خود را داشته باشد؛ جزئیات جداسازی
+                    به نحوه استقرار و پیکربندی سیستم بستگی دارد.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- How it works -->
+    <section class="home-section home-section-alt">
+        <div class="home-container">
+
+            <div class="section-heading">
+                <span class="section-badge">شروع کار</span>
+
+                <h2>چطور از ShopPilot استفاده کنیم؟</h2>
+
+                <p>
+                    فرایند شروع کار با پلتفرم به‌صورت مرحله‌ای
+                    طراحی شده است.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                    </div>
+                    <h3>ثبت درخواست</h3>
+                    <p>
+                        اطلاعات کسب‌وکار خود را از طریق فرم
+                        درخواست فروشگاه ارسال کنید.
+                    </p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3>بررسی و راه‌اندازی</h3>
+                    <p>
+                        درخواست شما بررسی می‌شود و در صورت
+                        تأیید، فرایند ایجاد و پیکربندی فروشگاه
+                        انجام خواهد شد.
+                    </p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3>شروع مدیریت</h3>
+                    <p>
+                        پس از آماده‌سازی دسترسی، می‌توانید
+                        مدیریت محصولات، سفارش‌ها و مشتریان
+                        فروشگاه خود را آغاز کنید.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="section-footer">
+                <a href="{{ url_for('public.how_it_works') }}"
+                   class="text-link">
+                    آشنایی بیشتر با مراحل کار
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Management -->
+    <section class="home-section">
+        <div class="home-container">
+
+            <div class="section-heading">
+                <span class="section-badge">مدیریت و نظارت</span>
+
+                <h2>کنترل بهتر با سطوح دسترسی مشخص</h2>
+
+                <p>
+                    ساختار مدیریتی ShopPilot برای تفکیک مسئولیت‌ها
+                    و کنترل دسترسی کاربران طراحی شده است.
+                </p>
+            </div>
+
+            <div class="roles-grid">
+
+                <article class="role-card">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h3>ADMIN</h3>
+                    <p>
+                        مدیریت فعالیت‌های مجاز در محدوده
+                        دسترسی تعریف‌شده برای فروشگاه.
+                    </p>
+                </article>
+
+                <article class="role-card">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <h3>SUPER ADMIN</h3>
+                    <p>
+                        مدیریت و نظارت بر بخش‌های مرکزی
+                        پلتفرم و فروشگاه‌ها.
+                    </p>
+                </article>
+
+                <article class="role-card">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>DEVELOPER</h3>
+                    <p>
+                        دسترسی‌های فنی و مدیریتی مرتبط با
+                        توسعه و نگهداری پلتفرم.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="home-cta">
+        <div class="home-container">
+
+            <span class="home-badge">
+                <i class="fa-solid fa-paper-plane"></i>
+                آماده شروع هستید؟
+            </span>
+
+            <h2>مدیریت فروشگاه خود را حرفه‌ای‌تر کنید.</h2>
+
+            <p>
+                اولین قدم را بردارید. درخواست ایجاد فروشگاه خود
+                را ثبت کنید تا فرایند بررسی آغاز شود.
+            </p>
+
+            <a class="btn btn-primary btn-lg"
+               href="{{ url_for('public.request_store') }}">
+                <i class="fa-solid fa-plus"></i>
                 ثبت درخواست فروشگاه
             </a>
-            <a class="btn btn-secondary btn-lg" href="{{ url_for('public.features') }}">مشاهده امکانات</a>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="features-title">
-        <h2 id="features-title" class="section-title">ویژگی‌های اصلی</h2>
-        <div class="feature-grid">
-
-            <article class="feature-card">
-                <span class="feature-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
-                <h3>ثبت درخواست فروشگاه</h3>
-                <p>مشترکان جدید می‌توانند درخواست ثبت کسب‌وکار خود را ارسال کنند.</p>
-            </article>
-
-            <article class="feature-card">
-                <span class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-                <h3>نقش‌های مدیریتی</h3>
-                <p>سه سطح دسترسی: <bdi>ADMIN</bdi>، <bdi>SUPER ADMIN</bdi> و <bdi>DEVELOPER</bdi>.</p>
-            </article>
-
-            <article class="feature-card">
-                <span class="feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
-                <h3>سابقه پشتیبان‌گیری</h3>
-                <p>تاریخچه پشتیبان‌گیری‌ها را پیگیری و رکوردهای آن‌ها را مدیریت کنید.</p>
-            </article>
 
         </div>
-    </section>
-
-    <section class="cta-band" aria-labelledby="start-title">
-        <div>
-            <h2 id="start-title">شروع کار</h2>
-            <p>برای ثبت درخواست فروشگاه جدید، فرم درخواست را تکمیل کنید.</p>
-        </div>
-        <a class="btn btn-primary" href="{{ url_for('public.request_store') }}">ثبت درخواست فروشگاه</a>
     </section>
 
 </div>
+
 {% endblock %}
