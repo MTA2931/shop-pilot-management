@@ -11,7 +11,7 @@ def get_setting(key, default=None):
         if setting:
             return setting.value
         return default
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve setting {key}: {str(e)}")
         raise
 
@@ -34,7 +34,7 @@ def set_setting(key, value, description="", is_sensitive=False):
             db.session.add(setting)
         db.session.commit()
         return setting
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to set setting {key}: {str(e)}")
         raise
@@ -50,6 +50,6 @@ def get_all_settings():
             if setting.key not in ["password", "secret", "token", "api_key"]:
                 result[setting.key] = setting.value
         return result
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve all settings: {str(e)}")
         raise
