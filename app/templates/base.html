@@ -1,94 +1,357 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}ShopPilot Management{% endblock %}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/public.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/font-awesome/6.4.0/css/min-fontawesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        :root{--primary:#38A169;--bg-dark:#171A18;--sidebar:#1D221F;--card:#222824;--border:#343D37;--text:#F0F0F0;--text-secondary:#888888}
-        [data-theme="light"]{--primary:#27864F;--bg-dark:#F7F8F7;--sidebar:#FFFFFF;--card:#FFFFFF;--border:#E5E9E6;--text:#202722;--text-secondary:#666666}
-        *{box-sizing:border-box}
-        body{font-family:'Vazirmatn',sans-serif;direction:rtl;background:var(--bg-dark);color:var(--text);margin:0;min-height:100vh;transition:background .3s,color .3s}
-        a{text-decoration:none;color:inherit;transition:color .3s}
-        a:hover{color:var(--primary)}
-        .container{max-width:1200px;margin:0 auto;padding:0 20px}
-        nav{background:var(--sidebar);padding:1rem 0;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
-        .nav-container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 20px}
-        .logo{font-size:1.5rem;font-weight:600;color:var(--primary);display:flex;align-items:center;gap:.5rem}
-        .nav-links{display:flex;gap:2rem}
-        .nav-links a{color:var(--text-secondary);font-weight:500;padding:.5rem 1rem;border-radius:4px;transition:background .3s}
-        .nav-links a:hover{background:var(--card);color:var(--text)}
-        .nav-links .active{background:var(--primary);color:white}
-        .theme-switcher{display:flex;align-items:center;gap:.5rem}
-        .theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;transition:background .3s,border-color .3s}
-        .theme-btn:hover{background:var(--border)}
-        footer{background:var(--sidebar);padding:3rem 0 1rem;margin-top:4rem}
-        .footer-container{max-width:1200px;margin:0 auto;padding:0 20px}
-        .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
-        .footer-widget h4{color:var(--primary);font-size:1rem;margin-bottom:1rem}
-        .footer-widget p{color:var(--text-secondary);font-size:.9rem;line-height:1.6}
-        .footer-bottom{border-top:1px solid var(--border);padding-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-        .footer-bottom p{color:var(--text-secondary);font-size:.8rem}
-        @media(max-width:768px){.nav-links{display:none}}
-        @media(max-width:480px){.footer-bottom{flex-direction:column;text-align:right}}
+        :root {
+            --primary: #38A169;
+            --bg-dark: #171A18;
+            --sidebar: #1D221F;
+            --card: #222824;
+            --border: #343D37;
+            --text: #F0F0F0;
+            --text-secondary: #888888;
+        }
+
+        [data-theme="light"] {
+            --primary: #27864F;
+            --bg-dark: #F7F8F7;
+            --sidebar: #FFFFFF;
+            --card: #FFFFFF;
+            --border: #E5E9E6;
+            --text: #202722;
+            --text-secondary: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            background: var(--bg-dark);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+            transition: background .3s, color .3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color .3s;
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            background: var(--sidebar);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: .5rem 1rem;
+            border-radius: 4px;
+            transition: background .3s;
+        }
+
+        .nav-links a:hover {
+            background: var(--card);
+            color: var(--text);
+        }
+
+        .nav-links .active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .theme-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: .8rem;
+            transition: background .3s, border-color .3s;
+        }
+
+        .theme-btn:hover {
+            background: var(--border);
+        }
+
+        footer {
+            background: var(--sidebar);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h4,
+        .footer-grid h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-grid p {
+            color: var(--text-secondary);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--text-secondary);
+            font-size: .8rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-bottom {
+                flex-direction: column;
+                text-align: right;
+            }
+        }
     </style>
+
+    {% block extra_css %}{% endblock %}
 </head>
+
 <body>
     <nav>
         <div class="nav-container">
-            <div class="logo"><i class="fa-solid fa-satellite-dish"></i> ShopPilot</div>
+
+            <div class="logo">
+                <i class="fa-solid fa-satellite-dish"></i>
+                ShopPilot
+            </div>
+
             <div class="nav-links">
-                <a href="{{ url_for('public.home') }}" {% if request.endpoint == 'public.home' %}class="active"{% %}>خانه</a>
-                <a href="{{ url_for('public.about') }}" {% if request.endpoint == 'public.about' %}class="active"{% %}>درباره</a>
-                <a href="{{ url_for('public.features') }}" {% if request.endpoint == 'public.features' %}class="active"{% %}>امکانات</a>
-                <a href="{{ url_for('public.how_it_works') }}" {% if request.endpoint == 'public.how_it_works' %}class="active"{% %}>نحوه کار</a>
-                <a href="{{ url_for('public.contact') }}" {% if request.endpoint == 'public.contact' %}class="active"{% %}>تماس</a>
-                {% if current_user.is_authenticated %}<a href="{{ url_for('auth.logout') }}" style="color: var(--primary); font-weight: 600;">خروج</a>
-                {% else %}<a href="{{ url_for('auth.login') }}" style="color: var(--primary); font-weight: 600;">ورود</a>
+
+                <a href="{{ url_for('public.home') }}"
+                   {% if request.endpoint == 'public.home' %}class="active"{% endif %}>
+                    خانه
+                </a>
+
+                <a href="{{ url_for('public.about') }}"
+                   {% if request.endpoint == 'public.about' %}class="active"{% endif %}>
+                    درباره
+                </a>
+
+                <a href="{{ url_for('public.features') }}"
+                   {% if request.endpoint == 'public.features' %}class="active"{% endif %}>
+                    امکانات
+                </a>
+
+                <a href="{{ url_for('public.how_it_works') }}"
+                   {% if request.endpoint == 'public.how_it_works' %}class="active"{% endif %}>
+                    نحوه کار
+                </a>
+
+                <a href="{{ url_for('public.contact') }}"
+                   {% if request.endpoint == 'public.contact' %}class="active"{% endif %}>
+                    تماس
+                </a>
+
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.logout') }}"
+                       style="color: var(--primary); font-weight: 600;">
+                        خروج
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}"
+                       style="color: var(--primary); font-weight: 600;">
+                        ورود
+                    </a>
                 {% endif %}
+
             </div>
+
             <div class="theme-switcher">
-                <button class="theme-btn sun" onclick="switchTheme('light')" title="light" style="display: none;"><i class="fa-solid fa-sun"></i></button>
-                <button class="theme-btn moon" onclick="switchTheme('dark')" title="dark"><i class="fa-solid fa-moon"></i></button>
+                <button class="theme-btn sun" onclick="switchTheme('light')" title="Light">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <button class="theme-btn moon" onclick="switchTheme('dark')" title="Dark">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
             </div>
+
         </div>
     </nav>
+
     <main class="container">
+
         {% with messages = get_flashed_messages() %}
             {% if messages %}
                 <div style="background: var(--card); border: 1px solid var(--border); padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;">
-                    {% for message in messages %}<p style="margin: 0; color: var(--text);">{{ message }}</p>{% endfor %}
+                    {% for message in messages %}
+                        <p style="margin: 0; color: var(--text);">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
                 </div>
             {% endif %}
         {% endwith %}
+
         {% block content %}{% endblock %}
+
     </main>
+
     <footer>
         <div class="footer-container">
+
             <div class="footer-grid">
-                <div><h4>ShopPilot Management</h4><p>پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot</p></div>
-                <div><h4>لینک‌ها</h4><ul style="color: var(--text-secondary); line-height: 2;"><li><a href="{{ url_for('public.home') }}">خانه</a></li><li><a href="{{ url_for('public.about') }}">درباره</a></li><li><a href="{{ url_for('public.features') }}">امکانات</a></li><li><a href="{{ url_for('public.request_store') }}">درخواست_store</a></li></ul></div>
-                <div><h4>Legal</h4><ul style="color: var(--text-secondary); line-height: 2;"><li><a href="#">شرایط استفاده</a></li><li><a href="#">سیاسة حریم خصوصی</a></li></ul></div>
+
+                <div>
+                    <h4>ShopPilot Management</h4>
+                    <p>پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot</p>
+                </div>
+
+                <div>
+                    <h4>لینک‌ها</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li><a href="{{ url_for('public.home') }}">خانه</a></li>
+                        <li><a href="{{ url_for('public.about') }}">درباره</a></li>
+                        <li><a href="{{ url_for('public.features') }}">امکانات</a></li>
+                        <li><a href="{{ url_for('public.request_store') }}">درخواست فروشگاه</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>قوانین</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li><a href="#">شرایط استفاده</a></li>
+                        <li><a href="#">سیاست حفظ حریم خصوصی</a></li>
+                    </ul>
+                </div>
+
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ShopPilot Management. همه حقوق محفوظ است.</p>
-            <div><button class="theme-btn sun" onclick="switchTheme('light')" title="light" style="display: none;"></button><button class="theme-btn moon" onclick="switchTheme('dark')" title="dark"></button></div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopPilot Management. همه حقوق محفوظ است.</p>
+
+                <div>
+                    <button class="theme-btn" onclick="switchTheme('light')" title="Light">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+
+                    <button class="theme-btn" onclick="switchTheme('dark')" title="Dark">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
         </div>
     </footer>
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        // Theme management
+        function switchTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
             const savedTheme = localStorage.getItem('theme');
-            if (savedTheme) { document.body.setAttribute('data-theme', savedTheme); }
-            else if (prefersDark) { document.body.setAttribute('data-theme', 'dark'); }
-            function switchTheme(theme) { document.body.setAttribute('data-theme', theme); localStorage.setItem('theme', theme); }
+            const prefersDark = window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            ).matches;
+
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+            document.documentElement.setAttribute('data-theme', theme);
         });
     </script>
+
+    {% block extra_js %}{% endblock %}
+
 </body>
 </html>
