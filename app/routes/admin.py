@@ -150,3 +150,18 @@ def activities_list():
         activities=activities,
         pagination=pagination,
     )
+
+
+@admin.route('/administrators')
+@login_required
+@require_role('SUPER ADMIN', 'DEVELOPER')
+def administrators_list():
+    """List administrators."""
+    from app.services.admin_service import get_all_administrators
+
+    users = User.query.all()
+    return render_template(
+        'admin/administrators/index.html',
+        title='Administrators',
+        users=users,
+    )
