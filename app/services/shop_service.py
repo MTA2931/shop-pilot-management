@@ -35,7 +35,7 @@ def get_all_stores(filters=None, pagination=True):
 def create_store(form_data, admin_user):
     """Create a new shop with validation."""
     # Check for duplicate slug
-    if Shop.query.filter_by_slug(form_data.get('slug')).first():
+    if Shop.query.filter_by(slug=form_data.get('slug')).first():
         raise ValueError('A store with this slug already exists.')
 
     shop = Shop(
@@ -79,7 +79,7 @@ def update_store(shop_id, form_data, admin_user):
     shop.name = form_data.get('name', shop.name)
     new_slug = form_data.get('slug')
     if new_slug and new_slug != shop.slug:
-        if Shop.query.filter_by_slug(new_slug).first():
+        if Shop.query.filter_by(slug=new_slug).first():
             raise ValueError('A store with this slug already exists.')
         shop.slug = new_slug
     shop.website_url = form_data.get('website_url', shop.website_url)
