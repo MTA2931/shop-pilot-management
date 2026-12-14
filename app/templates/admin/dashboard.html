@@ -1,83 +1,219 @@
+
 {% extends "admin/base-admin.html" %}
-{% block title %}داشبورد - ShopPilot Management{% endblock %}
+
+{% block title %}داشبورد{% endblock %}
+{% block page_title %}داشبورد مدیریتی{% endblock %}
+{% block page_subtitle %}نمای کلی وضعیت زیرساخت و فروشگاه‌های ShopPilot{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
-            <i class="fa-solid fa-tachometer-alt"></i> داشبورد
-        </h2>
-    </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-        <!-- Total Stores Card -->
-        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-            <div style="font-size: 2rem; color: var(--primary);">{{ total_stores }}</div>
-            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">فروشگاه‌های کل</div>
+<div class="dashboard">
+
+    <!-- Welcome -->
+    <section class="dashboard-welcome">
+        <div class="welcome-content">
+            <h2>به ShopPilot Management خوش آمدید</h2>
+            <p>
+                از این بخش می‌توانید وضعیت فروشگاه‌ها، زیرساخت،
+                درخواست‌ها و فعالیت‌های سیستم را مدیریت کنید.
+            </p>
         </div>
 
-        <!-- Active Stores Card -->
-        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-            <div style="font-size: 2rem; color: #4CAF50;">{{ active_stores }}</div>
-            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">فعال</div>
+        <div class="welcome-icon">
+            <i class="fa-solid fa-chart-line"></i>
         </div>
+    </section>
 
-        <!-- Inactive Stores Card -->
-        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-            <div style="font-size: 2rem; color: #f44336;">{{ inactive_stores }}</div>
-            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">غیرفعال</div>
-        </div>
+    <!-- Statistics -->
+    <section class="stats-grid">
 
-        <!-- Pending Requests Card -->
-        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-            <div style="font-size: 2rem; color: #ff9800;">{{ pending_requests }}</div>
-            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">درخواست‌های pending</div>
-        </div>
-
-        <!-- Total Hosting Records Card -->
-        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-            <div style="font-size: 2rem; color: var(--primary);">{{ total_hosting }}</div>
-            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">قراردادهای هاست</div>
-        </div>
-
-        <!-- Hosting Warnings Card -->
-        <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-            <div style="font-size: 2rem; color: #ff9800;">{{ hosting_with_warnings }}</div>
-            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">هشدار انقضا</div>
-        </div>
-    </div>
-
-    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--sidebar); border: 1px solid var(--border); border-radius: 8px;">
-        <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem;">
-            <i class="fa-solid fa-box-open"></i> آخرین backups
-        </h3>
-        <div style="max-height: 200px; overflow-y: auto;">
-            {% for backup in latest_backups %}
-            <div style="padding: 0.5rem; margin: 0.2rem 0; background: var(--card); border-radius: 4px;">
-                <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ backup.backup_type_label }} - {{ backup.backup_status_label }}</span>
-                <span style="color: var(--text); float: right; font-size: 0.7rem;">{{ backup.backup_date.strftime('%Y-%m-%d') if hasattr(backup, 'backup_date') else 'N/A' }}</span>
-                <div style="clear: both;"></div>
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon neutral">
+                    <i class="fa-solid fa-store"></i>
+                </span>
             </div>
-            {% else %}
-            <span style="color: var(--text-secondary);">هیچ backup registered</span>
-            {% endfor %}
-        </div>
-    </div>
 
-    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--sidebar); border: 1px solid var(--border); border-radius: 8px;">
-        <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem;">
-            <i class="fa-solid fa-clock"></i> فعالیت‌های اخیر
-        </h3>
-        <div style="max-height: 200px; overflow-y: auto;">
-            {% for activity in recent_activities %}
-            <div style="padding: 0.5rem; margin: 0.2rem 0; border-left: 3px solid var(--primary); background: var(--card); border-radius: 0 4px 4px 0;">
-                <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if activity.timestamp is defined and activity.timestamp else 'N/A' }}</span>
-                <span style="color: var(--text); float: right;">{{ action }}: {{ description }}</span>
-                <div style="clear: both;"></div>
+            <div class="stat-label">مجموع فروشگاه‌ها</div>
+            <div class="stat-value">{{ total_stores }}</div>
+            <div class="stat-description">کل فروشگاه‌های ثبت‌شده</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
             </div>
-            {% else %}
-            <span style="color: var(--text-secondary);">هیچ فعالیت نشده</span>
-            {% endfor %}
+
+            <div class="stat-label">فروشگاه‌های فعال</div>
+            <div class="stat-value">{{ active_stores }}</div>
+            <div class="stat-description">فروشگاه‌های در حال فعالیت</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon red">
+                    <i class="fa-solid fa-circle-pause"></i>
+                </span>
+            </div>
+
+            <div class="stat-label">فروشگاه‌های غیرفعال</div>
+            <div class="stat-value">{{ inactive_stores }}</div>
+            <div class="stat-description">فروشگاه‌های غیرفعال سیستم</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon orange">
+                    <i class="fa-solid fa-inbox"></i>
+                </span>
+            </div>
+
+            <div class="stat-label">درخواست‌های در انتظار</div>
+            <div class="stat-value">{{ pending_requests }}</div>
+            <div class="stat-description">درخواست‌های نیازمند بررسی</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon neutral">
+                    <i class="fa-solid fa-server"></i>
+                </span>
+            </div>
+
+            <div class="stat-label">قراردادهای هاستینگ</div>
+            <div class="stat-value">{{ total_hosting }}</div>
+            <div class="stat-description">مجموع قراردادهای ثبت‌شده</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon orange">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+            </div>
+
+            <div class="stat-label">هشدارهای هاستینگ</div>
+            <div class="stat-value">{{ hosting_with_warnings }}</div>
+            <div class="stat-description">قراردادهای دارای هشدار انقضا</div>
+        </article>
+
+    </section>
+
+    <!-- Dashboard Panels -->
+    <section class="dashboard-grid">
+
+        <!-- Latest Backups -->
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <i class="fa-solid fa-database"></i>
+                    آخرین نسخه‌های پشتیبان
+                </h3>
+
+                <a href="{{ url_for('admin.backups_list') }}"
+                   class="panel-action">
+                    مشاهده همه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="panel-body">
+
+                {% for backup in latest_backups %}
+
+                    <div class="panel-item">
+
+                        <div class="item-icon">
+                            <i class="fa-solid fa-box-archive"></i>
+                        </div>
+
+                        <div class="item-content">
+                            <strong>{{ backup.backup_type_label }}</strong>
+                            <span>{{ backup.backup_status_label }}</span>
+                        </div>
+
+                        <div class="item-date">
+                            {% if backup.backup_date is defined and backup.backup_date %}
+                                {{ backup.backup_date.strftime('%Y-%m-%d') }}
+                            {% else %}
+                                --
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <i class="fa-solid fa-database"></i>
+                        <strong>هنوز نسخه پشتیبانی ثبت نشده است</strong>
+                        <p>پس از ایجاد Backup، اطلاعات آن در این بخش نمایش داده می‌شود.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
         </div>
-    </div>
+
+        <!-- Recent Activities -->
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    فعالیت‌های اخیر
+                </h3>
+
+                <a href="{{ url_for('admin.activities_list') }}"
+                   class="panel-action">
+                    مشاهده همه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="panel-body">
+
+                {% for activity in recent_activities %}
+
+                    <div class="panel-item">
+
+                        <div class="item-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+
+                        <div class="item-content">
+                            <strong>
+                                {{ activity.action }}:
+                                {{ activity.description }}
+                            </strong>
+
+                            <span>
+                                {{ activity.timestamp.strftime('%Y-%m-%d %H:%M')
+                                   if activity.timestamp is defined and activity.timestamp
+                                   else 'زمان نامشخص' }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <i class="fa-solid fa-clock"></i>
+                        <strong>فعالیتی ثبت نشده است</strong>
+                        <p>فعالیت‌های جدید مدیران در این بخش نمایش داده خواهند شد.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </section>
+
 </div>
+
 {% endblock %}
