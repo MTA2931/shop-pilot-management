@@ -49,7 +49,7 @@ def submit_store_request(form_data):
         
         db.session.commit()
         return request
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to submit store request: {str(e)}")
         raise
@@ -72,7 +72,7 @@ def get_all_requests_paginated(page=1, per_page=20, filters=None):
         query = query.order_by(StoreRequest.created_at.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve store requests: {str(e)}")
         raise
 
@@ -82,7 +82,7 @@ def get_request_by_id(request_id):
     try:
         request = StoreRequest.query.get_or_404(request_id)
         return request
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve request {request_id}: {str(e)}")
         raise
 
@@ -117,7 +117,7 @@ def update_request_status(request_id, status, admin_user=None, notes=None):
         
         db.session.commit()
         return request
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to update request status {request_id}: {str(e)}")
         raise
@@ -130,6 +130,6 @@ def get_requests_by_status(status, page=1, per_page=20):
         query = query.order_by(StoreRequest.created_at.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve requests by status {status}: {str(e)}")
         raise
