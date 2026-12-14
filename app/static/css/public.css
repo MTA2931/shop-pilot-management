@@ -625,6 +625,499 @@ footer {
     }
 }
 
+
+/* ==========================================================================
+   ShopPilot Management — Home Page
+   ========================================================================== */
+
+.home-page {
+    overflow: hidden;
+}
+
+.home-container {
+    width: 100%;
+    max-width: var(--content-w, 1200px);
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+/* Hero */
+
+.home-hero {
+    position: relative;
+    padding: 110px 0 85px;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(56, 161, 105, .15),
+            transparent 65%
+        ),
+        var(--bg-dark);
+}
+
+.home-hero .home-container {
+    max-width: 850px;
+}
+
+.home-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 16px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(56, 161, 105, .3);
+    border-radius: 30px;
+    background: rgba(56, 161, 105, .09);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.home-hero h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 800;
+    line-height: 1.65;
+}
+
+.home-hero-description {
+    max-width: 680px;
+    margin: 20px auto 0;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 2.3;
+}
+
+.home-hero .hero-actions {
+    justify-content: center;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.hero-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.hero-trust i {
+    color: var(--primary);
+}
+
+/* Sections */
+
+.home-section {
+    padding-block: 85px;
+}
+
+.home-section-alt {
+    background: var(--sidebar);
+    border-block: 1px solid var(--border);
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 14px;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.section-badge {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Introduction */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.intro-card {
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: transform .2s, border-color .2s;
+}
+
+.intro-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.intro-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    background: rgba(56, 161, 105, .12);
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.intro-card h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.intro-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* Architecture */
+
+.architecture-card {
+    max-width: 850px;
+    margin-inline: auto;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+}
+
+.architecture-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 420px;
+    margin-inline: auto;
+    padding: 22px;
+    border: 1px solid rgba(56, 161, 105, .35);
+    border-radius: var(--radius-md);
+    background: rgba(56, 161, 105, .07);
+}
+
+.architecture-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 21px;
+}
+
+.architecture-main h3 {
+    font-size: 17px;
+    direction: ltr;
+    text-align: right;
+}
+
+.architecture-main p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.architecture-connector {
+    display: flex;
+    justify-content: center;
+    height: 55px;
+}
+
+.architecture-connector span {
+    width: 2px;
+    background: var(--primary);
+}
+
+.architecture-stores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.architecture-store {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 22px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--sidebar);
+}
+
+.architecture-store i {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.architecture-store strong {
+    font-size: 14px;
+    direction: ltr;
+}
+
+.architecture-store small {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: center;
+}
+
+.architecture-note {
+    margin-top: 25px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 2;
+    text-align: center;
+}
+
+/* Roles */
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.role-card {
+    padding: 28px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    text-align: center;
+}
+
+.role-card > i {
+    margin-bottom: 17px;
+    color: var(--primary);
+    font-size: 26px;
+}
+
+.role-card h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+    direction: ltr;
+}
+
+.role-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+/* Steps */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.step-card {
+    position: relative;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    transition: transform .2s, border-color .2s;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.step-number {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: rgba(56, 161, 105, .12);
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.step-card h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.step-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* Section footer */
+
+.section-footer {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: var(--primary-hover);
+}
+
+/* CTA */
+
+.home-cta {
+    padding-block: 90px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(56, 161, 105, .12),
+            transparent 70%
+        ),
+        var(--bg-dark);
+    text-align: center;
+}
+
+.home-cta h2 {
+    margin-bottom: 15px;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+}
+
+.home-cta p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* Light theme */
+
+[data-theme="light"] .home-hero,
+[data-theme="light"] .home-cta {
+    background-color: var(--bg-dark);
+}
+
+[data-theme="light"] .home-section-alt {
+    background: var(--sidebar);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .home-hero {
+        padding-block: 75px 60px;
+    }
+
+    .home-section {
+        padding-block: 60px;
+    }
+
+    .intro-grid,
+    .roles-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-trust {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-container {
+        padding-inline: 18px;
+    }
+
+    .intro-grid,
+    .roles-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-card {
+        padding: 20px 14px;
+    }
+
+    .architecture-stores {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-main {
+        padding: 16px 10px;
+    }
+
+    .hero-trust {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .home-hero .hero-actions {
+        flex-direction: column;
+    }
+
+    .home-hero .hero-actions .btn {
+        width: 100%;
+    }
+
+    .home-cta {
+        padding-block: 65px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-card,
+    .step-card {
+        transition: none;
+    }
+
+    .intro-card:hover,
+    .step-card:hover {
+        transform: none;
+    }
+}
+
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
   .nav-toggle { display: inline-flex; }
