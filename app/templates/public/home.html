@@ -1,43 +1,52 @@
 {% extends "base.html" %}
 {% block title %}خانه - ShopPilot Management{% endblock %}
 {% block content %}
-<div class="container" style="max-width: 900px; padding-top: 3rem;">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h1 style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem;">مدیریت فروشگاه‌های ShopPilot</h1>
-        <p style="color: var(--text-secondary); font-size: 1.2rem; line-height: 1.8;">
-            پلتفرم مرکزی برای مدیریت همه فروشگاه‌های ShopPilot nezávisند.
-        </p>
-    </div>
+<div class="page">
 
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px;">
-        <h2 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem;">ویژگی‌های اصلی</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
-            <div style="padding: 1rem; background: var(--sidebar); border-radius: 4px;">
-                <i class="fa-solid fa-satellite-dish" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                <h3>ثبت درخواست_store</h3>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">مشترکان جدید можуть درخواست_store ثبت کسب‌وکار خود را ارسال کنند.</p>
-            </div>
-            <div style="padding: 1rem; background: var(--sidebar); border-radius: 4px;">
-                <i class="fa-solid fa-shield-halved" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                <h3>مناصب administrator</h3>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">سه سطح دسترسی: ADMIN, SUPER ADMIN, DEVELOPER.</p>
-            </div>
-            <div style="padding: 1rem; background: var(--sidebar); border-radius: 4px;">
-                <i class="fa-solid fa-database" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                <h3>بازه‌های پشتیبان</h3>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">track history backup و مدیریت رکوردهای پشتیبان.</p>
-            </div>
+    <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">مدیریت فروشگاه‌های ShopPilot</h1>
+        <p class="lead">پلتفرم مرکزی برای مدیریت همه فروشگاه‌های مستقل ShopPilot.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('public.request_store') }}">
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
+                ثبت درخواست فروشگاه
+            </a>
+            <a class="btn btn-secondary btn-lg" href="{{ url_for('public.features') }}">مشاهده امکانات</a>
         </div>
-    </div>
+    </section>
 
-    <div style="margin-top: 3rem;">
-        <h2 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem;">شروع کار</h2>
-        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1rem;">
-            برای ثبت درخواست_store جدید، روی دکمه زیر کلیک کنید:
-        </p>
-        <a href="{{ url_for('public.request_store') }}" style="background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 4px; font-weight: 500; display: inline-block;">
-            ثبت درخواست_store
-        </a>
-    </div>
+    <section class="section" aria-labelledby="features-title">
+        <h2 id="features-title" class="section-title">ویژگی‌های اصلی</h2>
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <span class="feature-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                <h3>ثبت درخواست فروشگاه</h3>
+                <p>مشترکان جدید می‌توانند درخواست ثبت کسب‌وکار خود را ارسال کنند.</p>
+            </article>
+
+            <article class="feature-card">
+                <span class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <h3>نقش‌های مدیریتی</h3>
+                <p>سه سطح دسترسی: <bdi>ADMIN</bdi>، <bdi>SUPER ADMIN</bdi> و <bdi>DEVELOPER</bdi>.</p>
+            </article>
+
+            <article class="feature-card">
+                <span class="feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                <h3>سابقه پشتیبان‌گیری</h3>
+                <p>تاریخچه پشتیبان‌گیری‌ها را پیگیری و رکوردهای آن‌ها را مدیریت کنید.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="start-title">
+        <div>
+            <h2 id="start-title">شروع کار</h2>
+            <p>برای ثبت درخواست فروشگاه جدید، فرم درخواست را تکمیل کنید.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('public.request_store') }}">ثبت درخواست فروشگاه</a>
+    </section>
+
 </div>
 {% endblock %}
