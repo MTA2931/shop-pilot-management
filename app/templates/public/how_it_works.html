@@ -1,0 +1,164 @@
+
+{% extends "base.html" %}
+
+{% block title %}نحوه کار با ShopPilot{% endblock %}
+
+{% block content %}
+
+<section class="how-hero">
+    <div class="how-container">
+        <span class="section-badge">راهنمای شروع</span>
+
+        <h1>
+            مدیریت فروشگاه،
+            <span class="text-accent">ساده‌تر از همیشه</span>
+        </h1>
+
+        <p>
+            با ShopPilot تمام بخش‌های فروشگاه خود را در یک محیط یکپارچه
+            مدیریت کنید؛ از محصولات و موجودی گرفته تا سفارش‌ها و مشتریان.
+        </p>
+
+        <a href="{{ url_for('auth.login') }}" class="btn-primary">
+            شروع استفاده
+        </a>
+    </div>
+</section>
+
+
+<section class="how-section">
+    <div class="how-container">
+
+        <div class="section-heading">
+            <span class="section-badge">فرآیند کار</span>
+            <h2>ShopPilot چگونه کار می‌کند؟</h2>
+            <p>
+                تنها با چند مرحله، مدیریت فروشگاه خود را آغاز کنید.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+
+            <article class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-icon">01</div>
+                <h3>ورود به سیستم</h3>
+                <p>
+                    با حساب کاربری خود وارد پنل مدیریت شوید و
+                    به امکانات فروشگاه دسترسی پیدا کنید.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-icon">02</div>
+                <h3>ثبت محصولات</h3>
+                <p>
+                    محصولات فروشگاه را همراه با نام، قیمت، شناسه
+                    و موجودی در سیستم ثبت کنید.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-icon">03</div>
+                <h3>مدیریت مشتریان</h3>
+                <p>
+                    اطلاعات مشتریان را سازمان‌دهی کنید و
+                    سوابق خرید آن‌ها را در دسترس داشته باشید.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">04</div>
+                <div class="step-icon">04</div>
+                <h3>ثبت و پیگیری سفارش‌ها</h3>
+                <p>
+                    سفارش‌های جدید را ثبت کنید، وضعیت آن‌ها را
+                    تغییر دهید و فرآیند فروش را دنبال کنید.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">05</div>
+                <div class="step-icon">05</div>
+                <h3>کنترل موجودی</h3>
+                <p>
+                    موجودی محصولات را بررسی کنید و پیش از
+                    اتمام کالا از کاهش موجودی مطلع شوید.
+                </p>
+            </article>
+
+            <article class="step-card">
+                <div class="step-number">06</div>
+                <div class="step-icon">06</div>
+                <h3>بررسی عملکرد فروشگاه</h3>
+                <p>
+                    از طریق داشبورد و گزارش‌ها، وضعیت کلی
+                    فروشگاه و فعالیت‌های آن را بررسی کنید.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="how-section workflow-section">
+    <div class="how-container">
+
+        <div class="section-heading">
+            <span class="section-badge">یکپارچگی</span>
+            <h2>همه‌چیز در یک مسیر</h2>
+            <p>
+                بخش‌های مختلف فروشگاه با یکدیگر در ارتباط هستند
+                تا مدیریت عملیات روزانه آسان‌تر شود.
+            </p>
+        </div>
+
+        <div class="workflow">
+            <div class="workflow-item">
+                <span>محصولات</span>
+                <small>تعریف کالاها و قیمت‌ها</small>
+            </div>
+
+            <div class="workflow-arrow">←</div>
+
+            <div class="workflow-item">
+                <span>سفارش‌ها</span>
+                <small>ثبت و مدیریت فروش</small>
+            </div>
+
+            <div class="workflow-arrow">←</div>
+
+            <div class="workflow-item">
+                <span>مشتریان</span>
+                <small>مدیریت اطلاعات خریداران</small>
+            </div>
+
+            <div class="workflow-arrow">←</div>
+
+            <div class="workflow-item">
+                <span>گزارش‌ها</span>
+                <small>بررسی عملکرد فروشگاه</small>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="how-cta">
+    <div class="how-container">
+        <h2>آماده مدیریت هوشمندانه‌تر هستید؟</h2>
+        <p>
+            همین حالا وارد ShopPilot شوید و مدیریت فروشگاه خود را آغاز کنید.
+        </p>
+
+        <a href="{{ url_for('auth.login') }}" class="btn-primary">
+            ورود به پنل مدیریت
+        </a>
+    </div>
+</section>
+
+{% endblock %}
