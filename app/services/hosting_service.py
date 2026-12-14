@@ -90,3 +90,124 @@ def update_hosting(shop_id, form_data, admin_user):
 
     db.session.commit()
     return hosting
+
+
+def check_website_availability(shop_id, timeout=30):
+    """
+    Check website availability for a shop's hosting domain.
+    Returns dict with availability status and details.
+    """
+    hosting = HostingAccount.query.filter_by(shop_id=shop_id).first()
+    if not hosting or not hosting.hosting_domain:
+        return {
+            'success': False,
+            'status': 'unreachable',
+            'error': 'No hosting domain configured for this shop.',
+        }
+
+    domain = hosting.hosting_domain
+
+    try:
+        parsed = urllib.request.urlparse(f'http://{domain}')
+        hostname = parsed.hostname
+
+        if not hostname:
+            return {
+                'success': False,
+                'status': 'unreachable',
+                'error': 'Invalid domain format.',
+            }
+
+        context = ssl.create_default_context()
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+
+        response = urllib.request.urlopen(
+            f'http://{domain}',
+            timeout=timeout,
+            context=context,
+        )
+
+        result = {
+            'success': True,
+            'status': 'online',
+            'http_status': response.getcode(),
+        }
+        response.close()
+
+        # Update hosting record
+        hosting.last_availability_check = datetime.now(timezone.utc)
+        hosting.current_health_status = 'online'
+        db.session.add(hosting)
+
+        # Record activity
+        try:
+            log = ActivityLog(
+                actor_id=None,
+                action='health_check',
+                target_type='hosting',
+                target_id=hosting.id,
+                description=f'Website availability check: {domain} - online',
+            )
+            db.session.add(log)
+        except Exception:
+            pass
+
+        db.session.commit()
+        return result
+
+    except urllib.error.HTTPError as e:
+        result = {
+            'success': True,
+            'status': 'online',
+            'http_status': e.code,
+        }
+        # Update hosting record
+        hosting.last_availability_check = datetime.now(timezone.utc)
+        hosting.current_health_status = 'online'
+        db.session.add(hosting)
+        db.session.commit()
+        return result
+
+    except (urllib.error.URLError, socket.timeout, ssl.SSLError) as e:
+        result = {
+            'success': False,
+            'status': 'unreachable',
+            'error': str(e),
+        }
+        # Update hosting record
+        hosting.last_availability_check = datetime.now(timezone.utc)
+        hosting.current_health_status = 'offline'
+        db.session.add(hosting)
+
+        # Record activity
+        try:
+            log = ActivityLog(
+                actor_id=None,
+                action='health_check',
+                target_type='hosting',
+                target_id=hosting.id,
+                description=f'Website availability check: {domain} - unreachable',
+            )
+            db.session.add(log)
+        except Exception:
+            pass
+
+        db.session.commit()
+        return result
+
+    except Exception as e:
+        result = {
+            'success': False,
+            'status': 'unknown',
+            'error': f'Check error: {str(e)}',
+        }
+        # Update hosting record - set to unreachable on error
+        try:
+            hosting.last_availability_check = datetime.now(timezone.utc)
+            hosting.current_health_status = 'unreachable'
+            db.session.add(hosting)
+            db.session.commit()
+        except Exception:
+            pass
+        return result
