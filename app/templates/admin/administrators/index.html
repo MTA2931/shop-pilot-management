@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %} مدیران - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-user-tie"></i> مدیریت مدیران
+        </h2>
+    </div>
+
+    <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+        <h3 style="color: var(--primary); margin-bottom: 1rem;">rollen</h3>
+        <ul style="color: var(--text-secondary); line-height: 2;">
+            <li><strong>ADMIN:</strong> دسترسی تقرئی فقط</li>
+            <li><strong>SUPER ADMIN:</strong> دسترسی کامل به عملیات</li>
+            <li><strong>DEVELOPER:</strong> دسترسی کامل به کل سیستم</li>
+        </ul>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--sidebar); color: var(--text);">
+                    <th style="padding: 0.5rem; text-align: right;">Username</th>
+                    <th style="padding: 0.5rem; text-align: right;">Role</th>
+                    <th style="padding: 0.5rem; text-align: right;">Email</th>
+                    <th style="padding: 0.5rem; text-align: right;">Status</th>
+                    <th style="padding: 0.5rem; text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
+                    <td style="padding: 0.5rem;">{{ user.username }}</td>
+                    <td style="padding: 0.5rem;">{{ user.role }}</td>
+                    <td style="padding: 0.5rem;">{{ user.email }}</td>
+                    <td style="padding: 0.5rem;">
+                        {% if user.is_active %}
+                            <span style="color: #4CAF50;">فعال</span>
+                        {% else %}
+                            <span style="color: #f44336;">غیرفعال</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 0.5rem;">
+                        <a href="#" style="color: var(--primary); font-size: 0.8rem;">ویرایش</a>
+                        <a href="#" style="color: var(--error); font-size: 0.8rem;">حذف</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td style="padding: 2rem; text-align: center;" colspan="5">هیچ کاربری یافت نشد</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
