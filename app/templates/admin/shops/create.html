@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}}{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; max-width: 500px; margin: 0 auto;">
+        <h2 style="color: var(--primary); text-align: center; margin-bottom: 1.5rem;">
+            <i class="fa-solid fa-satellite-dish"></i> ایجاد 새로운 فروشگاه
+        </h2>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">نام کامل *</label>
+                    <input type="text" name="name" required
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">slug *</label>
+                    <input type="text" name="slug" required
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">owner_name</label>
+                    <input type="text" name="owner_name"
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+                <div>
+                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">owner_email</label>
+                    <input type="email" name="owner_email"
+                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">status *</label>
+                <select name="status" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
+                    <option value="Active">فعال</option>
+                    <option value="Inactive">غیرفعال</option>
+                </select>
+            </div>
+            
+            <button type="submit" style="background: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 4px; font-weight: 500; width: 100%; margin-top: 1rem;">
+                <i class="fa-solid fa-check"></i> ایجاد فروشگاه
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
