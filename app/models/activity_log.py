@@ -18,7 +18,7 @@ class ActivityLog(db.Model):
     timestamp = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     # Relationships
-    actor = db.relationship('User', backref='activity_logs', lazy='join')
+    actor = db.relationship('User', backref='activity_logs', lazy='select')
 
     def __repr__(self):
         return f'<Activity {self.action} - {self.target_type} {self.target_id}>'
