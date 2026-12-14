@@ -68,5 +68,27 @@
         {% endwith %}
         {% block content %}{% endblock %}
     </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div><h4>ShopPilot Management</h4><p>پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot</p></div>
+                <div><h4>لینک‌ها</h4><ul style="color: var(--text-secondary); line-height: 2;"><li><a href="{{ url_for('public.home') }}">خانه</a></li><li><a href="{{ url_for('public.about') }}">درباره</a></li><li><a href="{{ url_for('public.features') }}">امکانات</a></li><li><a href="{{ url_for('public.request_store') }}">درخواست_store</a></li></ul></div>
+                <div><h4>Legal</h4><ul style="color: var(--text-secondary); line-height: 2;"><li><a href="#">شرایط استفاده</a></li><li><a href="#">سیاسة حریم خصوصی</a></li></ul></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShopPilot Management. همه حقوق محفوظ است.</p>
+            <div><button class="theme-btn sun" onclick="switchTheme('light')" title="light" style="display: none;"></button><button class="theme-btn moon" onclick="switchTheme('dark')" title="dark"></button></div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) { document.body.setAttribute('data-theme', savedTheme); }
+            else if (prefersDark) { document.body.setAttribute('data-theme', 'dark'); }
+            function switchTheme(theme) { document.body.setAttribute('data-theme', theme); localStorage.setItem('theme', theme); }
+        });
+    </script>
 </body>
 </html>
