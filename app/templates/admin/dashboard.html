@@ -57,7 +57,7 @@
                 <span style="color: var(--text); float: right; font-size: 0.7rem;">{{ backup.backup_date.strftime('%Y-%m-%d') if hasattr(backup, 'backup_date') else 'N/A' }}</span>
                 <div style="clear: both;"></div>
             </div>
-            {% empty %}
+            {% else %}
             <span style="color: var(--text-secondary);">هیچ backup registered</span>
             {% endfor %}
         </div>
@@ -74,7 +74,7 @@
                 <span style="color: var(--text); float: right;">{{ action }}: {{ description }}</span>
                 <div style="clear: both;"></div>
             </div>
-            {% empty %}
+            {% else %}
             <span style="color: var(--text-secondary);">هیچ فعالیت نشده</span>
             {% endfor %}
         </div>
