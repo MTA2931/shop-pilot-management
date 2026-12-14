@@ -14,6 +14,7 @@ from app.services.authorization_service import (
     can_create_store, can_edit_store,
     can_approve_store_requests, can_manage_hosting, can_manage_backups
 )
+import os
 
 admin = Blueprint('admin', __name__, url_prefix='/admin')
 
