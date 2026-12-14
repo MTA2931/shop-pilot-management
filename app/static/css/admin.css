@@ -5,46 +5,60 @@
    RTL / Responsive / Dark Theme
    ========================================================== */
 
+
+
 :root {
     color-scheme: dark;
 
-    --bg: #0e1310;
-    --surface: #151c18;
-    --surface-2: #1a241e;
-    --surface-3: #202c24;
-    --surface-hover: #243229;
+    /* Backgrounds */
+    --bg: #111214;
+    --surface: #1A1C20;
+    --surface-2: #22252A;
+    --surface-3: #2B2F35;
+    --surface-hover: #343840;
 
-    --primary: #38a169;
-    --primary-hover: #48b77b;
-    --primary-soft: rgba(56, 161, 105, .13);
-    --primary-border: rgba(56, 161, 105, .28);
+    /* Neutral Accent */
+    --primary: #B8BDC5;
+    --primary-hover: #E0E3E8;
+    --primary-soft: rgba(184, 189, 197, .12);
+    --primary-border: rgba(184, 189, 197, .26);
 
-    --text: #edf4ef;
-    --text-secondary: #9aa99f;
-    --text-muted: #68786e;
+    /* Typography */
+    --text: #F4F4F5;
+    --text-secondary: #A7ABB3;
+    --text-muted: #858A94;
 
-    --border: #29372e;
+    /* Borders */
+    --border: #363A42;
 
-    --success: #55c98a;
-    --success-soft: rgba(85, 201, 138, .12);
-    --danger: #ed6666;
-    --danger-soft: rgba(237, 102, 102, .12);
-    --warning: #eab45c;
-    --warning-soft: rgba(234, 180, 92, .12);
-    --info: #79b8db;
-    --info-soft: rgba(121, 184, 219, .12);
+    /* Status Colors */
+    --success: #65C995;
+    --success-soft: rgba(101, 201, 149, .13);
 
+    --danger: #F07878;
+    --danger-soft: rgba(240, 120, 120, .13);
+
+    --warning: #E9B968;
+    --warning-soft: rgba(233, 185, 104, .13);
+
+    --info: #82BDE0;
+    --info-soft: rgba(130, 189, 224, .13);
+
+    /* Sidebar */
     --sidebar-width: 260px;
     --sidebar-collapsed: 82px;
 
+    /* Radius */
     --radius-sm: 8px;
     --radius: 12px;
     --radius-lg: 16px;
     --radius-xl: 20px;
 
-    --shadow: 0 8px 30px rgba(0, 0, 0, .14);
+    /* Effects */
+    --shadow: 0 8px 30px rgba(0, 0, 0, .22);
     --transition: .22s ease;
 }
+
 
 /* Reset */
 
@@ -154,12 +168,17 @@ textarea:focus-visible {
     height: 41px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: linear-gradient(145deg, #42b77b, #26764a);
-    color: #fff;
+
+    background: linear-gradient(145deg, #45454B, #202024);
+    color: #F2F2F3;
+
     display: grid;
     place-items: center;
+
     font-size: 19px;
-    box-shadow: 0 5px 15px rgba(56, 161, 105, .2);
+
+    border: 1px solid rgba(255, 255, 255, .09);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .35);
 }
 
 .brand-info {
@@ -238,8 +257,8 @@ textarea:focus-visible {
 }
 
 .menu-item.active {
-    color: #72d99c;
-    background: var(--primary-soft);
+    color: #C4C4C4;
+    background: rgba(196, 196, 196, .10);
     font-weight: 700;
 }
 
@@ -316,7 +335,7 @@ textarea:focus-visible {
     align-items: center;
     justify-content: space-between;
     padding: 0 30px;
-    background: rgba(21, 28, 24, .94);
+    background: #1A1C20;
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(14px);
 }
@@ -457,8 +476,8 @@ textarea:focus-visible {
     display: grid;
     place-items: center;
     border-radius: 16px;
-    color: #73d99d;
-    background: var(--primary-soft);
+    color: #C4C4C4;
+    background: rgba(196, 196, 196, .10);
     font-size: 24px;
     position: relative;
     z-index: 1;
