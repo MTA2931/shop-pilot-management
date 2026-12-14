@@ -95,3 +95,16 @@ def create_shop():
             flash(str(e), 'error')
 
     return render_template('admin/shops/create.html', title='Create Store')
+
+
+@admin.route('/hosting')
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def hosting_list():
+    """List hosting records."""
+    shops = Shop.query.all()
+    return render_template(
+        'admin/hosting/index.html',
+        title='Hosting Status',
+        shops=shops,
+    )
