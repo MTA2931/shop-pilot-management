@@ -1118,6 +1118,104 @@ footer {
 }
 
 
+/* ==========================================================================
+   ShopPilot Management — Enhanced Footer
+   ========================================================================== */
+
+.site-footer {
+    margin-top: 5rem;
+    padding: 65px 0 20px;
+    background: var(--sidebar);
+    border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+    max-width: 340px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.footer-logo:hover {
+    color: var(--primary-hover);
+}
+
+.footer-brand p {
+    max-width: 38ch;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.footer-request-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 11px 16px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+}
+
+.footer-request-link:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.footer-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    direction: ltr;
+}
+
+.footer-credit i {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 45px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-brand {
+        max-width: none;
+    }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
   .nav-toggle { display: inline-flex; }

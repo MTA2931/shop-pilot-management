@@ -1,191 +1,581 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="{% block meta_description %}پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot{% endblock %}">
+    <meta name="theme-color" content="#111714">
+
+    <meta name="description"
+          content="{% block meta_description %}ShopPilot Management؛ پلتفرمی برای مدیریت فروشگاه‌های آنلاین، محصولات، سفارش‌ها، مشتریان و موجودی کالا.{% endblock %}">
+
+    <meta name="keywords"
+          content="{% block meta_keywords %}ShopPilot, مدیریت فروشگاه, مدیریت سفارش, مدیریت محصولات, فروشگاه آنلاین{% endblock %}">
+
+    <meta name="author" content="ShopPilot Management">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ShopPilot Management">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title"
+          content="{% block og_title %}ShopPilot Management{% endblock %}">
+    <meta property="og:description"
+          content="{% block og_description %}پلتفرم مدیریت و نظارت بر فروشگاه‌های آنلاین مستقل.{% endblock %}">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title"
+          content="{% block twitter_title %}ShopPilot Management{% endblock %}">
+    <meta name="twitter:description"
+          content="{% block twitter_description %}مدیریت هوشمند فروشگاه‌های آنلاین با ShopPilot.{% endblock %}">
 
     <title>{% block title %}ShopPilot Management{% endblock %}</title>
 
-    <!-- Apply saved theme before first paint (prevents light/dark flash) -->
+    <!-- Theme initialization -->
     <script>
         (function () {
             try {
-                var saved = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-            } catch (e) {
+                var savedTheme = localStorage.getItem('theme');
+
+                var systemDark = window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                var theme = savedTheme === 'dark' || savedTheme === 'light'
+                    ? savedTheme
+                    : (systemDark ? 'dark' : 'light');
+
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (error) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
         })();
     </script>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/themes.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/public.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <!-- Global styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/themes.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/public.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/components.css') }}">
 
     {% block extra_css %}{% endblock %}
+
 </head>
 
 <body>
-    <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+    <!-- Skip Navigation -->
+    <a class="skip-link" href="#main">
+        پرش به محتوای اصلی
+    </a>
+
+
+    <!-- ================= HEADER ================= -->
 
     <header class="site-header">
+
         <div class="nav-container">
 
-            <a class="logo" href="{{ url_for('public.home') }}" aria-label="ShopPilot — صفحه اصلی">
-                <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+            <!-- Brand -->
+            <a class="logo"
+               href="{{ url_for('public.home') }}"
+               aria-label="ShopPilot - صفحه اصلی">
+
+                <i class="fa-solid fa-satellite-dish"
+                   aria-hidden="true"></i>
+
                 <span>ShopPilot</span>
+
             </a>
 
-            <nav id="primary-nav" class="nav-links" aria-label="ناوبری اصلی">
-                {% set ep = request.endpoint %}
-                <a href="{{ url_for('public.home') }}" {% if ep == 'public.home' %}class="active" aria-current="page"{% endif %}>خانه</a>
-                <a href="{{ url_for('public.about') }}" {% if ep == 'public.about' %}class="active" aria-current="page"{% endif %}>درباره</a>
-                <a href="{{ url_for('public.features') }}" {% if ep == 'public.features' %}class="active" aria-current="page"{% endif %}>امکانات</a>
-                <a href="{{ url_for('public.how_it_works') }}" {% if ep == 'public.how_it_works' %}class="active" aria-current="page"{% endif %}>نحوه کار</a>
-                <a href="{{ url_for('public.contact') }}" {% if ep == 'public.contact' %}class="active" aria-current="page"{% endif %}>تماس</a>
 
+            <!-- Main Navigation -->
+            <nav id="primary-nav"
+                 class="nav-links"
+                 aria-label="ناوبری اصلی">
+
+                {% set ep = request.endpoint %}
+
+                <a href="{{ url_for('public.home') }}"
+                   {% if ep == 'public.home' %}class="active" aria-current="page"{% endif %}>
+                    خانه
+                </a>
+
+                <a href="{{ url_for('public.about') }}"
+                   {% if ep == 'public.about' %}class="active" aria-current="page"{% endif %}>
+                    درباره ما
+                </a>
+
+                <a href="{{ url_for('public.features') }}"
+                   {% if ep == 'public.features' %}class="active" aria-current="page"{% endif %}>
+                    امکانات
+                </a>
+
+                <a href="{{ url_for('public.how_it_works') }}"
+                   {% if ep == 'public.how_it_works' %}class="active" aria-current="page"{% endif %}>
+                    نحوه کار
+                </a>
+
+                <a href="{{ url_for('public.contact') }}"
+                   {% if ep == 'public.contact' %}class="active" aria-current="page"{% endif %}>
+                    تماس با ما
+                </a>
+
+                <!-- Authentication -->
                 {% if current_user.is_authenticated %}
-                    <a class="nav-cta" href="{{ url_for('auth.logout') }}">خروج</a>
+
+                    <a class="nav-cta"
+                       href="{{ url_for('auth.logout') }}">
+                        خروج
+                    </a>
+
                 {% else %}
-                    <a class="nav-cta" href="{{ url_for('auth.login') }}">ورود</a>
+
+                    <a class="nav-cta"
+                       href="{{ url_for('auth.login') }}">
+                        ورود
+                    </a>
+
                 {% endif %}
+
             </nav>
 
+
+            <!-- Header Actions -->
             <div class="nav-actions">
-                <button type="button" class="icon-btn theme-toggle" id="theme-toggle"
-                        aria-label="تغییر تم" title="تغییر تم">
-                    <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
-                    <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+
+                <!-- Theme Toggle -->
+                <button
+                    type="button"
+                    class="icon-btn theme-toggle"
+                    id="theme-toggle"
+                    aria-label="تغییر تم"
+                    title="تغییر تم"
+                >
+
+                    <i class="fa-solid fa-sun icon-sun"
+                       aria-hidden="true"></i>
+
+                    <i class="fa-solid fa-moon icon-moon"
+                       aria-hidden="true"></i>
+
                 </button>
 
-                <button type="button" class="icon-btn nav-toggle" id="nav-toggle"
-                        aria-expanded="false" aria-controls="primary-nav" aria-label="باز کردن منو">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+
+                <!-- Mobile Menu -->
+                <button
+                    type="button"
+                    class="icon-btn nav-toggle"
+                    id="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="primary-nav"
+                    aria-label="باز کردن منو"
+                >
+
+                    <i class="fa-solid fa-bars"
+                       aria-hidden="true"></i>
+
                 </button>
+
             </div>
 
         </div>
+
     </header>
+
+
+    <!-- ================= MAIN ================= -->
 
     <main id="main" class="container">
 
+        <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
+
             {% if messages %}
-                <div class="flash-stack">
+
+                <div class="flash-stack" aria-live="polite">
+
                     {% for category, message in messages %}
-                        {% set kind = {'success': 'success', 'error': 'error', 'danger': 'error', 'warning': 'warning'}.get(category, 'info') %}
-                        {% set icon = {'success': 'fa-circle-check', 'error': 'fa-circle-exclamation', 'warning': 'fa-triangle-exclamation', 'info': 'fa-circle-info'}[kind] %}
-                        <div class="alert alert-{{ kind }}" role="{{ 'alert' if kind in ['error', 'warning'] else 'status' }}">
-                            <i class="fa-solid {{ icon }}" aria-hidden="true"></i>
+
+                        {% set kind = {
+                            'success': 'success',
+                            'error': 'error',
+                            'danger': 'error',
+                            'warning': 'warning'
+                        }.get(category, 'info') %}
+
+                        {% set icon = {
+                            'success': 'fa-circle-check',
+                            'error': 'fa-circle-exclamation',
+                            'warning': 'fa-triangle-exclamation',
+                            'info': 'fa-circle-info'
+                        }[kind] %}
+
+                        <div
+                            class="alert alert-{{ kind }}"
+                            role="{{ 'alert' if kind in ['error', 'warning'] else 'status' }}"
+                        >
+
+                            <i class="fa-solid {{ icon }}"
+                               aria-hidden="true"></i>
+
                             <p>{{ message }}</p>
+
                         </div>
+
                     {% endfor %}
+
                 </div>
+
             {% endif %}
+
         {% endwith %}
 
+
+        <!-- Page Content -->
         {% block content %}{% endblock %}
 
     </main>
 
-    <footer>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
         <div class="footer-container">
 
             <div class="footer-grid">
-                <div class="footer-widget">
-                    <h4>ShopPilot Management</h4>
-                    <p>پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot</p>
+
+
+                <!-- Brand Information -->
+                <div class="footer-widget footer-brand">
+
+                    <a class="footer-logo"
+                       href="{{ url_for('public.home') }}">
+
+                        <i class="fa-solid fa-satellite-dish"
+                           aria-hidden="true"></i>
+
+                        <span>ShopPilot</span>
+
+                    </a>
+
+                    <p>
+                        ShopPilot Management یک پلتفرم مدیریتی برای
+                        راه‌اندازی، مدیریت و نظارت بر فروشگاه‌های آنلاین
+                        است که ابزارهای موردنیاز کسب‌وکارها را در
+                        محیطی یکپارچه و سازمان‌یافته ارائه می‌کند.
+                    </p>
+
                 </div>
 
-                <nav class="footer-widget" aria-label="لینک‌های سایت">
-                    <h4>لینک‌ها</h4>
+
+                <!-- Navigation -->
+                <nav class="footer-widget"
+                     aria-label="لینک‌های اصلی">
+
+                    <h4>دسترسی سریع</h4>
+
                     <ul class="footer-links">
-                        <li><a href="{{ url_for('public.home') }}">خانه</a></li>
-                        <li><a href="{{ url_for('public.about') }}">درباره</a></li>
-                        <li><a href="{{ url_for('public.features') }}">امکانات</a></li>
-                        <li><a href="{{ url_for('public.request_store') }}">درخواست فروشگاه</a></li>
+
+                        <li>
+                            <a href="{{ url_for('public.home') }}">
+                                صفحه اصلی
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.about') }}">
+                                درباره ShopPilot
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.features') }}">
+                                امکانات پلتفرم
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.how_it_works') }}">
+                                نحوه کار
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.contact') }}">
+                                تماس با ما
+                            </a>
+                        </li>
+
                     </ul>
+
                 </nav>
 
-                <nav class="footer-widget" aria-label="قوانین">
-                    <h4>قوانین</h4>
+
+                <!-- Platform -->
+                <nav class="footer-widget"
+                     aria-label="خدمات پلتفرم">
+
+                    <h4>خدمات</h4>
+
                     <ul class="footer-links">
-                        <li><a href="#">شرایط استفاده</a></li>
-                        <li><a href="#">سیاست حفظ حریم خصوصی</a></li>
+
+                        <li>
+                            <a href="{{ url_for('public.features') }}">
+                                مدیریت محصولات
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.features') }}">
+                                مدیریت سفارش‌ها
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.features') }}">
+                                مدیریت مشتریان
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('public.features') }}">
+                                گزارش‌ها و آمار
+                            </a>
+                        </li>
+
                     </ul>
+
                 </nav>
+
+
+                <!-- Request -->
+                <div class="footer-widget">
+
+                    <h4>شروع همکاری</h4>
+
+                    <p>
+                        برای استفاده از امکانات ShopPilot،
+                        درخواست ایجاد فروشگاه خود را ثبت کنید.
+                    </p>
+
+                    <a class="footer-request-link"
+                       href="{{ url_for('public.request_store') }}">
+
+                        <i class="fa-solid fa-store"
+                           aria-hidden="true"></i>
+
+                        درخواست فروشگاه
+
+                    </a>
+
+                </div>
+
+
             </div>
 
+
+            <!-- Footer Bottom -->
             <div class="footer-bottom">
-                <p>&copy; 2026 ShopPilot Management. همه حقوق محفوظ است.</p>
+
+                <p>
+                    &copy; 2026 ShopPilot Management.
+                    تمامی حقوق محفوظ است.
+                </p>
+
+                <span class="footer-credit">
+                    Developed by MTA
+                    <i class="fa-solid fa-code"
+                       aria-hidden="true"></i>
+                </span>
+
             </div>
 
         </div>
+
     </footer>
 
+
+    <!-- ================= GLOBAL JAVASCRIPT ================= -->
+
     <script>
-        // ---- Theme (kept as a global: other templates may call switchTheme) ----
+
+        /* ---------------- Theme Management ---------------- */
+
         function switchTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            try { localStorage.setItem('theme', theme); } catch (e) {}
+
+            if (theme !== 'dark' && theme !== 'light') {
+                return;
+            }
+
+            document.documentElement.setAttribute(
+                'data-theme',
+                theme
+            );
+
+            try {
+                localStorage.setItem('theme', theme);
+            } catch (error) {
+                // Storage may be unavailable.
+            }
+
             updateThemeButton();
         }
+
 
         function updateThemeButton() {
-            var btn = document.getElementById('theme-toggle');
-            if (!btn) return;
-            var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-            var label = isDark ? 'تغییر به تم روشن' : 'تغییر به تم تیره';
-            btn.setAttribute('aria-label', label);
-            btn.setAttribute('title', label);
+
+            var button = document.getElementById('theme-toggle');
+
+            if (!button) return;
+
+            var isDark =
+                document.documentElement.getAttribute('data-theme') === 'dark';
+
+            var label = isDark
+                ? 'تغییر به تم روشن'
+                : 'تغییر به تم تیره';
+
+            button.setAttribute('aria-label', label);
+            button.setAttribute('title', label);
         }
 
+
+        /* ---------------- Mobile Navigation ---------------- */
+
         document.addEventListener('DOMContentLoaded', function () {
+
             updateThemeButton();
 
-            var themeBtn = document.getElementById('theme-toggle');
-            if (themeBtn) {
-                themeBtn.addEventListener('click', function () {
-                    var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-                    switchTheme(isDark ? 'light' : 'dark');
+
+            // Theme Toggle
+            var themeButton = document.getElementById('theme-toggle');
+
+            if (themeButton) {
+
+                themeButton.addEventListener('click', function () {
+
+                    var currentTheme =
+                        document.documentElement.getAttribute('data-theme');
+
+                    switchTheme(
+                        currentTheme === 'dark' ? 'light' : 'dark'
+                    );
+
                 });
+
             }
 
-            // ---- Mobile menu ----
-            var toggle = document.getElementById('nav-toggle');
-            var nav = document.getElementById('primary-nav');
-            if (!toggle || !nav) return;
 
-            function setMenu(open) {
-                nav.classList.toggle('is-open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
-                toggle.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-            }
+            // Mobile Navigation
+            var menuButton = document.getElementById('nav-toggle');
+            var navigation = document.getElementById('primary-nav');
 
-            toggle.addEventListener('click', function () {
-                setMenu(toggle.getAttribute('aria-expanded') !== 'true');
-            });
-            nav.addEventListener('click', function (e) {
-                if (e.target.closest('a')) setMenu(false);
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-                    setMenu(false);
-                    toggle.focus();
+            if (!menuButton || !navigation) return;
+
+
+            function setMenuState(open) {
+
+                navigation.classList.toggle('is-open', open);
+
+                menuButton.setAttribute(
+                    'aria-expanded',
+                    String(open)
+                );
+
+                menuButton.setAttribute(
+                    'aria-label',
+                    open ? 'بستن منو' : 'باز کردن منو'
+                );
+
+                var icon = menuButton.querySelector('i');
+
+                if (icon) {
+                    icon.className = open
+                        ? 'fa-solid fa-xmark'
+                        : 'fa-solid fa-bars';
                 }
+
+            }
+
+
+            menuButton.addEventListener('click', function () {
+
+                var isOpen =
+                    menuButton.getAttribute('aria-expanded') === 'true';
+
+                setMenuState(!isOpen);
+
             });
+
+
+            // Close after navigation
+            navigation.addEventListener('click', function (event) {
+
+                if (event.target.closest('a')) {
+                    setMenuState(false);
+                }
+
+            });
+
+
+            // Close with Escape
+            document.addEventListener('keydown', function (event) {
+
+                if (
+                    event.key === 'Escape' &&
+                    menuButton.getAttribute('aria-expanded') === 'true'
+                ) {
+
+                    setMenuState(false);
+                    menuButton.focus();
+
+                }
+
+            });
+
+
+            // Close when clicking outside
+            document.addEventListener('click', function (event) {
+
+                if (
+                    menuButton.getAttribute('aria-expanded') === 'true' &&
+                    !navigation.contains(event.target) &&
+                    !menuButton.contains(event.target)
+                ) {
+
+                    setMenuState(false);
+
+                }
+
+            });
+
         });
+
     </script>
 
+
+    <!-- Page-specific JavaScript -->
     {% block extra_js %}{% endblock %}
 
 </body>
