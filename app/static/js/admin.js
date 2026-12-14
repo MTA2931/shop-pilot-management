@@ -1,129 +1,449 @@
 
-document.addEventListener('DOMContentLoaded', function () {
+'use strict';
 
-    // Sidebar toggle for mobile
-    const sidebar = document.querySelector('.sidebar');
-    const mainContent = document.querySelector('.main-content');
-    const sidebarToggle = document.querySelector('.sidebar-toggle');
-    const themeToggle = document.querySelector('.theme-toggle');
+document.addEventListener('DOMContentLoaded', () => {
 
-    if (sidebarToggle && sidebar) {
-        sidebarToggle.addEventListener('click', function () {
-            sidebar.classList.toggle('collapsed');
+    /* =====================================================
+       1. Sidebar Management
+    ===================================================== */
 
-            if (mainContent) {
-                mainContent.classList.toggle('expanded');
-            }
-        });
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    const desktopToggle = document.getElementById('sidebarToggle');
+    const mobileToggle = document.getElementById('mobileMenuButton');
+
+    const STORAGE_KEY = 'adminSidebarCollapsed';
+
+    // Restore desktop sidebar state
+    if (window.innerWidth > 900) {
+        const savedState = localStorage.getItem(STORAGE_KEY);
+
+        if (savedState === 'true') {
+            document.body.classList.add('sidebar-collapsed');
+        }
     }
 
-    // Theme toggle
-    if (themeToggle) {
-        const html = document.documentElement;
+    // Desktop collapse
+    desktopToggle?.addEventListener('click', () => {
 
-        // Restore saved theme
-        const savedTheme = localStorage.getItem('theme');
+        document.body.classList.toggle('sidebar-collapsed');
 
-        if (savedTheme) {
-            html.setAttribute('data-theme', savedTheme);
+        const collapsed = document.body.classList.contains(
+            'sidebar-collapsed'
+        );
+
+        localStorage.setItem(STORAGE_KEY, String(collapsed));
+
+    });
+
+    // Mobile sidebar
+    function openMobileSidebar() {
+
+        if (!sidebar || window.innerWidth > 900) return;
+
+        sidebar.classList.add('mobile-open');
+        overlay?.classList.add('active');
+
+        document.body.classList.add('mobile-sidebar-open');
+
+        mobileToggle?.setAttribute('aria-expanded', 'true');
+
+    }
+
+    function closeMobileSidebar() {
+
+        sidebar?.classList.remove('mobile-open');
+        overlay?.classList.remove('active');
+
+        document.body.classList.remove('mobile-sidebar-open');
+
+        mobileToggle?.setAttribute('aria-expanded', 'false');
+
+    }
+
+    mobileToggle?.addEventListener('click', () => {
+
+        if (sidebar?.classList.contains('mobile-open')) {
+            closeMobileSidebar();
+        } else {
+            openMobileSidebar();
         }
 
-        themeToggle.addEventListener('click', function () {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    });
 
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+    overlay?.addEventListener('click', closeMobileSidebar);
+
+    // Close sidebar after navigation
+    sidebar?.querySelectorAll('.menu-item').forEach(item => {
+
+        item.addEventListener('click', () => {
+
+            if (window.innerWidth <= 900) {
+                closeMobileSidebar();
+            }
+
         });
-    }
 
-    // Confirmation dialogs for destructive actions
-    const confirmLinks = document.querySelectorAll(
+    });
+
+    // Close sidebar with Escape
+    document.addEventListener('keydown', event => {
+
+        if (event.key === 'Escape') {
+            closeMobileSidebar();
+            closeAllDropdowns();
+        }
+
+    });
+
+    // Handle resize
+    window.addEventListener('resize', () => {
+
+        if (window.innerWidth > 900) {
+            closeMobileSidebar();
+        }
+
+    });
+
+
+    /* =====================================================
+       2. Theme Management
+       Dark theme is the default ShopPilot theme.
+    ===================================================== */
+
+    const html = document.documentElement;
+
+    html.setAttribute('data-theme', 'dark');
+
+
+    /* =====================================================
+       3. Confirmation Dialogs
+    ===================================================== */
+
+    const confirmElements = document.querySelectorAll(
         '.confirm-delete, .confirm-action'
     );
 
-    confirmLinks.forEach(link => {
-        link.addEventListener('click', function (e) {
-            if (!confirm('Are you sure you want to perform this action?')) {
-                e.preventDefault();
+    confirmElements.forEach(element => {
+
+        element.addEventListener('click', event => {
+
+            const message = element.dataset.confirm ||
+                'آیا از انجام این عملیات اطمینان دارید؟';
+
+            if (!window.confirm(message)) {
+                event.preventDefault();
+                event.stopPropagation();
             }
+
         });
+
     });
 
-    // Modal handling
+
+    /* =====================================================
+       4. Modal Management
+    ===================================================== */
+
     const modals = document.querySelectorAll('.modal');
 
-    modals.forEach(modal => {
-        const openBtns = modal.querySelectorAll('.open-modal');
-        const closeBtn = modal.querySelector('.close-modal');
+    function openModal(modal) {
 
-        openBtns.forEach(btn => {
-            btn.addEventListener('click', function () {
-                modal.style.display = 'block';
-            });
-        });
+        if (!modal) return;
 
-        if (closeBtn) {
-            closeBtn.addEventListener('click', function () {
-                modal.style.display = 'none';
-            });
+        modal.style.display = 'flex';
+        modal.classList.add('active');
+
+        document.body.classList.add('modal-open');
+
+        modal.setAttribute('aria-hidden', 'false');
+
+    }
+
+    function closeModal(modal) {
+
+        if (!modal) return;
+
+        modal.style.display = 'none';
+        modal.classList.remove('active');
+
+        modal.setAttribute('aria-hidden', 'true');
+
+        if (!document.querySelector('.modal.active')) {
+            document.body.classList.remove('modal-open');
         }
 
-        // Close on outside click
-        window.addEventListener('click', function (e) {
-            if (e.target === modal) {
-                modal.style.display = 'none';
-            }
-        });
-    });
+    }
 
-    // Form enhancements
-    const forms = document.querySelectorAll('form.form-enhanced');
+    modals.forEach(modal => {
 
-    forms.forEach(form => {
-        form.addEventListener('submit', function () {
-            const invalids = form.querySelectorAll('.invalid');
+        // Open buttons
+        document.querySelectorAll(
+            `[data-modal-target="#${modal.id}"]`
+        ).forEach(button => {
 
-            invalids.forEach(field => {
-                field.classList.remove('invalid');
+            button.addEventListener('click', () => {
+                openModal(modal);
             });
+
         });
-    });
 
-    // Loading state buttons
-    const loadingBtns = document.querySelectorAll('.btn-loading');
+        // Close buttons
+        modal.querySelectorAll(
+            '.close-modal, [data-modal-close]'
+        ).forEach(button => {
 
-    loadingBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-            const form = this.closest('form');
+            button.addEventListener('click', () => {
+                closeModal(modal);
+            });
 
-            if (form) {
-                this.disabled = true;
-                this.classList.add('loading');
+        });
+
+        // Close when clicking outside modal content
+        modal.addEventListener('click', event => {
+
+            if (event.target === modal) {
+                closeModal(modal);
             }
+
         });
+
     });
 
-    // Dropdown handling
+
+    /* =====================================================
+       5. Dropdown Management
+    ===================================================== */
+
     const dropdowns = document.querySelectorAll('.dropdown');
 
+    function closeAllDropdowns(except = null) {
+
+        dropdowns.forEach(dropdown => {
+
+            if (dropdown === except) return;
+
+            dropdown.classList.remove('active');
+
+            const menu = dropdown.querySelector('.dropdown-menu');
+            const toggle = dropdown.querySelector('.dropdown-toggle');
+
+            menu?.classList.remove('active');
+            toggle?.setAttribute('aria-expanded', 'false');
+
+        });
+
+    }
+
     dropdowns.forEach(dropdown => {
+
         const toggle = dropdown.querySelector('.dropdown-toggle');
         const menu = dropdown.querySelector('.dropdown-menu');
 
-        if (toggle && menu) {
-            toggle.addEventListener('click', function (e) {
-                e.stopPropagation();
-                menu.classList.toggle('active');
-            });
+        if (!toggle || !menu) return;
+
+        toggle.setAttribute('aria-expanded', 'false');
+
+        toggle.addEventListener('click', event => {
+
+            event.stopPropagation();
+
+            const isOpen = dropdown.classList.contains('active');
+
+            closeAllDropdowns();
+
+            if (!isOpen) {
+
+                dropdown.classList.add('active');
+                menu.classList.add('active');
+
+                toggle.setAttribute('aria-expanded', 'true');
+
+            }
+
+        });
+
+    });
+
+    document.addEventListener('click', event => {
+
+        if (!event.target.closest('.dropdown')) {
+            closeAllDropdowns();
         }
 
-        // Close dropdown on outside click
-        document.addEventListener('click', function (e) {
-            if (!dropdown.contains(e.target) && menu) {
-                menu.classList.remove('active');
-            }
+    });
+
+
+    /* =====================================================
+       6. Form Validation Enhancement
+    ===================================================== */
+
+    const enhancedForms = document.querySelectorAll(
+        'form.form-enhanced'
+    );
+
+    enhancedForms.forEach(form => {
+
+        form.querySelectorAll('input, select, textarea').forEach(field => {
+
+            field.addEventListener('input', () => {
+                field.classList.remove('invalid');
+            });
+
+            field.addEventListener('change', () => {
+                field.classList.remove('invalid');
+            });
+
         });
+
+        form.addEventListener('submit', event => {
+
+            let firstInvalid = null;
+
+            form.querySelectorAll(
+                'input, select, textarea'
+            ).forEach(field => {
+
+                if (!field.checkValidity()) {
+
+                    field.classList.add('invalid');
+
+                    if (!firstInvalid) {
+                        firstInvalid = field;
+                    }
+
+                }
+
+            });
+
+            if (firstInvalid) {
+
+                event.preventDefault();
+
+                firstInvalid.focus();
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================================
+       7. Loading Buttons
+    ===================================================== */
+
+    document.querySelectorAll('.btn-loading').forEach(button => {
+
+        const form = button.closest('form');
+
+        if (!form) return;
+
+        button.addEventListener('click', () => {
+
+            if (button.type === 'button') return;
+
+            // Wait for native form validation and submission.
+            requestAnimationFrame(() => {
+
+                if (!form.checkValidity()) return;
+
+                if (button.disabled) return;
+
+                button.classList.add('loading');
+                button.disabled = true;
+
+                button.dataset.originalText =
+                    button.innerHTML;
+
+                button.innerHTML = `
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    در حال پردازش...
+                `;
+
+            });
+
+        });
+
+    });
+
+
+    /* =====================================================
+       8. Current Date and Time
+    ===================================================== */
+
+    const dateElement = document.getElementById('currentDateTime');
+
+    function updateDateTime() {
+
+        if (!dateElement) return;
+
+        dateElement.textContent = new Intl.DateTimeFormat(
+            'fa-IR',
+            {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            }
+        ).format(new Date());
+
+    }
+
+    updateDateTime();
+
+    setInterval(updateDateTime, 60000);
+
+
+    /* =====================================================
+       9. Auto Dismiss Flash Messages
+    ===================================================== */
+
+    document.querySelectorAll('.flash-message').forEach(message => {
+
+        message.setAttribute('role', 'status');
+
+        // Only dismiss success and informational messages.
+        if (
+            message.classList.contains('success') ||
+            message.classList.contains('info')
+        ) {
+
+            setTimeout(() => {
+
+                message.classList.add('flash-dismissed');
+
+                setTimeout(() => {
+                    message.remove();
+                }, 300);
+
+            }, 5000);
+
+        }
+
+    });
+
+
+    /* =====================================================
+       10. Prevent Accidental Double Form Submission
+    ===================================================== */
+
+    document.querySelectorAll('form[data-prevent-double-submit]').forEach(form => {
+
+        let submitted = false;
+
+        form.addEventListener('submit', event => {
+
+            if (submitted) {
+                event.preventDefault();
+                return;
+            }
+
+            if (!form.checkValidity()) return;
+
+            submitted = true;
+
+        });
+
     });
 
 });
