@@ -1,64 +1,188 @@
-{% extends "admin/base-admin.html" %}
-{% block title %}فروشگاه‌ها - ShopPilot Management{% endblock %}
-{% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
-            <i class="fa-solid fa-satellite-dish"></i> مدیریت فروشگاه‌ها
-        </h2>
-    </div>
 
-    <div style="margin-bottom: 1.5rem;">
-        <a href="{{ url_for('admin.create_shop') }}" style="background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500;">
-            <i class="fa-solid fa-plus"></i> جدید فروشگاه
+{% extends "admin/base-admin.html" %}
+
+{% block title %}فروشگاه‌ها{% endblock %}
+{% block page_title %}مدیریت فروشگاه‌ها{% endblock %}
+{% block page_subtitle %}مدیریت، بررسی و نظارت بر فروشگاه‌های ثبت‌شده{% endblock %}
+
+{% block content %}
+
+<div class="shops-page">
+
+    <div class="page-toolbar">
+        <div>
+            <h2 class="section-heading">فروشگاه‌های ثبت‌شده</h2>
+            <p class="section-description">
+                فهرست تمام فروشگاه‌های تحت مدیریت ShopPilot
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin.create_shop') }}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+            ایجاد فروشگاه جدید
         </a>
     </div>
 
-    {% if shops|length > 0 %}
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: var(--sidebar); color: var(--text);">
-                    <th style="padding: 0.5rem; text-align: right;">نام فروشگاه</th>
-                    <th style="padding: 0.5rem; text-align: right;">slug</th>
-                    <th style="padding: 0.5rem; text-align: right;">status</th>
-                    <th style="padding: 0.5rem; text-align: right;">هستینگ</th>
-                    <th style="padding: 0.5rem; text-align: right;">steps</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for shop in shops %}
-                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
-                    <td style="padding: 0.5rem;">{{ shop.name }}</td>
-                    <td style="padding: 0.5rem;">{{ shop.slug }}</td>
-                    <td style="padding: 0.5rem;">
+    <div class="shops-summary">
+        <div class="summary-item">
+            <i class="fa-solid fa-store"></i>
+            <div>
+                <span>مجموع فروشگاه‌ها</span>
+                <strong>{{ shops|length }}</strong>
+            </div>
+        </div>
+    </div>
 
-{% if shop.is_active %}
-                        <span style="color: #4CAF50; font-size: 0.8rem;">فعال</span>
-{% elif shop.is_inactive %}
-                        <span style="color: #f44336; font-size: 0.8rem;">غیرفعال</span>
-{% elif shop.is_maintenance %}
-                        <span style="color: #ff9800; font-size: 0.8rem;">در نگهداری</span>
-{% elif shop.is_suspended %}
-                        <span style="color: #ff9800; font-size: 0.8rem;">علق</span>
-{% elif shop.is_archived %}
-                        <span style="color: #9e9e9e; font-size: 0.8rmet;">أرشیو</span>
-{% endif %}
-                    </td>
-                    <td style="padding: 0.5rem;">{{ shop.hosting.hosting_provider if shop.hosting else 'ندefined' }}</td>
-                    <td style="padding: 0.5rem;">
-                        <a href="{{ url_for('admin.shop_detail', shop_id=shop.id) }}" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
-                        <a href="{{ url_for('admin.edit_shop', shop_id=shop.id) }}" style="color: var(--primary); font-size: 0.8rem;">ویرایش</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="data-panel">
+
+        <div class="data-panel-header">
+            <div>
+                <h3>فهرست فروشگاه‌ها</h3>
+                <span>{{ shops|length }} فروشگاه ثبت‌شده</span>
+            </div>
+
+            <span class="panel-header-icon">
+                <i class="fa-solid fa-table-list"></i>
+            </span>
+        </div>
+
+        {% if shops|length > 0 %}
+
+        <div class="table-wrapper">
+            <table class="admin-table shops-table">
+
+                <thead>
+                    <tr>
+                        <th>فروشگاه</th>
+                        <th>شناسه اختصاصی</th>
+                        <th>وضعیت</th>
+                        <th>ارائه‌دهنده هاستینگ</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for shop in shops %}
+
+                    <tr>
+                        <td>
+                            <div class="shop-cell">
+                                <div class="shop-avatar">
+                                    <i class="fa-solid fa-store"></i>
+                                </div>
+
+                                <div class="shop-cell-info">
+                                    <strong>{{ shop.name }}</strong>
+                                    <span>
+                                        {{ shop.owner_name or 'مالک ثبت نشده' }}
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <code class="slug-code" dir="ltr">
+                                {{ shop.slug }}
+                            </code>
+                        </td>
+
+                        <td>
+                            {% if shop.is_active %}
+                                <span class="status-badge status-success">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    فعال
+                                </span>
+                            {% elif shop.is_inactive %}
+                                <span class="status-badge status-danger">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                    غیرفعال
+                                </span>
+                            {% elif shop.is_maintenance %}
+                                <span class="status-badge status-warning">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                                    در حال نگهداری
+                                </span>
+                            {% elif shop.is_suspended %}
+                                <span class="status-badge status-danger">
+                                    <i class="fa-solid fa-ban"></i>
+                                    تعلیق‌شده
+                                </span>
+                            {% elif shop.is_archived %}
+                                <span class="status-badge status-neutral">
+                                    <i class="fa-solid fa-box-archive"></i>
+                                    بایگانی‌شده
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-neutral">
+                                    نامشخص
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if shop.hosting %}
+                                <div class="hosting-cell">
+                                    <i class="fa-solid fa-server"></i>
+                                    {{ shop.hosting.hosting_provider }}
+                                </div>
+                            {% else %}
+                                <span class="text-muted">
+                                    ثبت نشده
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+
+                                <a href="{{ url_for('admin.shop_detail', shop_id=shop.id) }}"
+                                   class="action-button"
+                                   title="مشاهده جزئیات"
+                                   aria-label="مشاهده جزئیات">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+
+                                <a href="{{ url_for('admin.edit_shop', shop_id=shop.id) }}"
+                                   class="action-button"
+                                   title="ویرایش فروشگاه"
+                                   aria-label="ویرایش فروشگاه">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="fa-solid fa-store-slash"></i>
+            </div>
+
+            <h3>هنوز فروشگاهی ثبت نشده است</h3>
+
+            <p>
+                برای شروع، اولین فروشگاه خود را ایجاد کنید.
+            </p>
+
+            <a href="{{ url_for('admin.create_shop') }}"
+               class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i>
+                ایجاد اولین فروشگاه
+            </a>
+        </div>
+
+        {% endif %}
+
     </div>
-    {% else %}
-    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
-        هیچ فروشگاهی یافت نشد
-    </div>
-    {% endif %}
+
 </div>
+
 {% endblock %}
