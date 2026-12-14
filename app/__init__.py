@@ -3,6 +3,8 @@ import os
 from flask import Flask
 from app.extensions import init_extensions
 from app.config import config
+from flask import render_template
+from app.extensions import db
 
 
 def create_app(config_name=None):
