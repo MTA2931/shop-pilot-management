@@ -1,52 +1,113 @@
+
 {% extends "admin/base-admin.html" %}
-{% block title %} درخواست‌های فروشگاه - ShopPilot Management{% endblock %}
+
+{% block title %}درخواست‌های فروشگاه | ShopPilot Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/management.css') }}">
+{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
-            <i class="fa-solid fa-file-contract"></i> مدیریت درخواست‌های فروشگاه
-        </h2>
+<div class="management-page">
+
+    <div class="management-header">
+        <div class="management-heading">
+            <div class="management-icon">
+                <i class="fa-solid fa-file-circle-check"></i>
+            </div>
+            <div>
+                <h1>درخواست‌های فروشگاه</h1>
+                <p>مدیریت درخواست‌های ثبت‌شده برای ایجاد و راه‌اندازی فروشگاه</p>
+            </div>
+        </div>
+
+        <div class="header-counter">
+            <span>مجموع درخواست‌ها</span>
+            <strong>{{ requests|length }}</strong>
+        </div>
     </div>
 
-    {% if requests|length > 0 %}
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: var(--sidebar); color: var(--text);">
-                    <th style="padding: 0.5rem; text-align: right;">email</th>
-                    <th style="padding: 0.5rem; text-align: right;">status</th>
-                    <th style="padding: 0.5rem; text-align: right;">created</th>
-                    <th style="padding: 0.5rem; text-align: right;">steps</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for request in requests %}
-                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
-                    <td style="padding: 0.5rem;">{{ request.email }}</td>
-                    <td style="padding: 0.5rem;">
-                        {% if request.status == 'Pending' %}
-                            <span style="color: #ff9800;">Pending</span>
-                        {% elif request.status == 'Approved' %}
-                            <span style="color: #4CAF50;">Approved</span>
-                        {% elif request.status == 'Rejected' %}
-                            <span style="color: #f44336;">Rejected</span>
-                        {% else %}
-                            <span style="color: #607d8b;">Completed</span>
-                        {% endif %}
-                    </td>
-                    <td style="padding: 0.5rem;">{{ request.created_at.strftime('%Y-%m-%d') if hasattr(request, 'created_at') else 'N/A' }}</td>
-                    <td style="padding: 0.5rem;">
-                        <a href="#" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="management-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>فهرست درخواست‌ها</h2>
+                <p>بررسی وضعیت درخواست‌های ثبت‌شده</p>
+            </div>
+            <span class="panel-count">{{ requests|length }} مورد</span>
+        </div>
+
+        {% if requests %}
+        <div class="table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>ایمیل متقاضی</th>
+                        <th>وضعیت درخواست</th>
+                        <th>تاریخ ثبت</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for request in requests %}
+                    <tr>
+                        <td>
+                            <div class="email-cell">
+                                <div class="cell-icon">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <span>{{ request.email or 'ثبت نشده' }}</span>
+                            </div>
+                        </td>
+
+                        <td>
+                            {% if request.status == 'Pending' %}
+                                <span class="status-badge status-pending">
+                                    <span class="status-dot"></span>
+                                    در انتظار بررسی
+                                </span>
+
+                            {% elif request.status == 'Approved' %}
+                                <span class="status-badge status-success">
+                                    <span class="status-dot"></span>
+                                    تأیید شده
+                                </span>
+
+                            {% elif request.status == 'Rejected' %}
+                                <span class="status-badge status-danger">
+                                    <span class="status-dot"></span>
+                                    رد شده
+                                </span>
+
+                            {% else %}
+                                <span class="status-badge status-neutral">
+                                    <span class="status-dot"></span>
+                                    {{ request.status or 'نامشخص' }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="date-value" dir="ltr">
+                                {{ request.created_at.strftime('%Y-%m-%d') if request.created_at else 'ثبت نشده' }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="fa-regular fa-envelope-open"></i>
+            </div>
+            <h3>درخواستی وجود ندارد</h3>
+            <p>در حال حاضر هیچ درخواستی برای بررسی ثبت نشده است.</p>
+        </div>
+        {% endif %}
+
     </div>
-    {% else %}
-    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
-        هیچ درخواستregistered
-    </div>
-    {% endif %}
 </div>
 {% endblock %}
