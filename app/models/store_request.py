@@ -21,9 +21,6 @@ class StoreRequest(db.Model):
     updated_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
     reviewed_at = db.Column(db.DateTime(timezone=True))
 
-    # Relationships
-    activity_logs = db.relationship('ActivityLog', backref='store_request', lazy='dynamic')
-
     def __repr__(self):
         return f'<StoreRequest {self.email} - {self.status}>'
 
@@ -67,13 +64,15 @@ class StoreRequest(db.Model):
 
         # Record activity
         from app.models.activity_log import ActivityLog
+        import flask
+        ip = flask.request.remote_addr if flask.has_request_context() else None
         log = ActivityLog(
             actor_id=admin_user.id,
             action='approve_store_request',
             target_type='store_request',
             target_id=self.id,
             description=f'Store request approved for {self.email}',
-            ip_address=getattr(admin_user, 'last_login_ip', None),
+            ip_address=ip,
         )
         db.session.add(log)
 
@@ -85,12 +84,14 @@ class StoreRequest(db.Model):
 
         # Record activity
         from app.models.activity_log import ActivityLog
+        import flask
+        ip = flask.request.remote_addr if flask.has_request_context() else None
         log = ActivityLog(
             actor_id=admin_user.id,
             action='reject_store_request',
             target_type='store_request',
             target_id=self.id,
             description=f'Store request rejected for {self.email}',
-            ip_address=getattr(admin_user, 'last_login_ip', None),
+            ip_address=ip,
         )
         db.session.add(log)
