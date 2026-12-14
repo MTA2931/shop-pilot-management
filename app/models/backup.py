@@ -20,9 +20,9 @@ class Backup(db.Model):
     notes = db.Column(db.Text)
     created_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
-    # Relationships
-    shop = db.relationship('Shop', backref='backup_records', lazy='join')
-    hosting_account = db.relationship('HostingAccount', backref='backup_records', lazy='join')
+    # Relationships - use back_populates for explicit bidirectional control
+    shop = db.relationship('Shop', back_populates='backups', lazy='select')
+    hosting_account = db.relationship('HostingAccount', back_populates='backups', lazy='select')
 
     def __repr__(self):
         return f'<Backup {self.backup_type} - {self.backup_status} ({self.shop_id or self.hosting_account_id})>'
