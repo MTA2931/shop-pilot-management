@@ -1721,6 +1721,96 @@ body.sidebar-collapsed .admin-profile {
 }
 
 
+/* JavaScript interaction states */
+
+body.mobile-sidebar-open {
+    overflow: hidden;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .7);
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+/* Loading */
+
+.btn-loading.loading {
+    opacity: .7;
+    cursor: wait;
+    pointer-events: none;
+}
+
+.fa-spinner {
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Validation */
+
+.invalid {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 3px rgba(224, 82, 82, .12);
+}
+
+/* Flash messages */
+
+.flash-message {
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.flash-dismissed {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+/* Dropdown */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+}
+
+.dropdown-menu.active {
+    display: block;
+}
+
+
 
 /* Responsive */
 @media (max-width: 1100px) {
