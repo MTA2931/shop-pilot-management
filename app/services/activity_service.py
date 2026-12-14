@@ -91,4 +91,3 @@ def get_recent_activities(limit=20):
     except Exception:
         current_app.logger.error(f"Failed to retrieve recent activities: {str(e)}")
         raise
-""")
