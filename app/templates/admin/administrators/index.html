@@ -1,58 +1,198 @@
+ 
 {% extends "admin/base-admin.html" %}
-{% block title %} مدیران - ShopPilot Management{% endblock %}
+
+{% block title %}مدیریت مدیران - ShopPilot Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/management.css') }}">
+{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
-            <i class="fa-solid fa-user-tie"></i> مدیریت مدیران
-        </h2>
+<div class="management-page users-page">
+
+    <!-- Page Header -->
+    <div class="management-header">
+        <div class="management-heading">
+            <div class="management-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h1>مدیریت مدیران</h1>
+                <p>مدیریت کاربران، نقش‌ها و سطح دسترسی سیستم</p>
+            </div>
+        </div>
+
+        <div class="header-counter">
+            <i class="fa-solid fa-users"></i>
+            <span>{{ users|length }} مدیر</span>
+        </div>
     </div>
 
-    <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-        <h3 style="color: var(--primary); margin-bottom: 1rem;">rollen</h3>
-        <ul style="color: var(--text-secondary); line-height: 2;">
-            <li><strong>ADMIN:</strong> دسترسی تقرئی فقط</li>
-            <li><strong>SUPER ADMIN:</strong> دسترسی کامل به عملیات</li>
-            <li><strong>DEVELOPER:</strong> دسترسی کامل به کل سیستم</li>
-        </ul>
-    </div>
+    <!-- Role Information -->
+    <section class="roles-panel">
+        <div class="roles-panel-header">
+            <div>
+                <h3>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    سطوح دسترسی
+                </h3>
+                <p>هر نقش دارای سطح دسترسی مشخصی در سیستم است.</p>
+            </div>
+        </div>
 
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: var(--sidebar); color: var(--text);">
-                    <th style="padding: 0.5rem; text-align: right;">Username</th>
-                    <th style="padding: 0.5rem; text-align: right;">Role</th>
-                    <th style="padding: 0.5rem; text-align: right;">Email</th>
-                    <th style="padding: 0.5rem; text-align: right;">Status</th>
-                    <th style="padding: 0.5rem; text-align: right;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for user in users %}
-                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
-                    <td style="padding: 0.5rem;">{{ user.username }}</td>
-                    <td style="padding: 0.5rem;">{{ user.role }}</td>
-                    <td style="padding: 0.5rem;">{{ user.email }}</td>
-                    <td style="padding: 0.5rem;">
-                        {% if user.is_active %}
-                            <span style="color: #4CAF50;">فعال</span>
-                        {% else %}
-                            <span style="color: #f44336;">غیرفعال</span>
-                        {% endif %}
-                    </td>
-                    <td style="padding: 0.5rem;">
-                        <a href="#" style="color: var(--primary); font-size: 0.8rem;">ویرایش</a>
-                        <a href="#" style="color: var(--error); font-size: 0.8rem;">حذف</a>
-                    </td>
-                </tr>
-                {% else %}
-                <tr>
-                    <td style="padding: 2rem; text-align: center;" colspan="5">هیچ کاربری یافت نشد</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+        <div class="roles-grid">
+
+            <div class="role-card role-admin">
+                <div class="role-card-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="role-card-content">
+                    <strong>ADMIN</strong>
+                    <span>دسترسی محدود مدیریتی</span>
+                </div>
+            </div>
+
+            <div class="role-card role-super-admin">
+                <div class="role-card-icon">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <div class="role-card-content">
+                    <strong>SUPER ADMIN</strong>
+                    <span>دسترسی کامل به عملیات مدیریتی</span>
+                </div>
+            </div>
+
+            <div class="role-card role-developer">
+                <div class="role-card-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="role-card-content">
+                    <strong>DEVELOPER</strong>
+                    <span>دسترسی کامل به کل سیستم</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Users Table -->
+    <section class="management-panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>
+                    <i class="fa-solid fa-users"></i>
+                    فهرست مدیران
+                </h3>
+                <p>اطلاعات حساب‌های مدیریتی ثبت‌شده در سیستم</p>
+            </div>
+
+            <span class="panel-count">{{ users|length }} حساب</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="management-table users-table">
+                <thead>
+                    <tr>
+                        <th>نام کاربری</th>
+                        <th>نقش</th>
+                        <th>ایمیل</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div>
+                                    <span class="table-primary-text">
+                                        {{ user.username }}
+                                    </span>
+                                    <span class="table-description">
+                                        شناسه: #{{ user.id }}
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            {% set role = user.role|string|upper %}
+
+                            {% if role == 'DEVELOPER' %}
+                                <span class="role-badge role-badge-developer">
+                                    <i class="fa-solid fa-code"></i>
+                                    DEVELOPER
+                                </span>
+                            {% elif role == 'SUPER_ADMIN' %}
+                                <span class="role-badge role-badge-super-admin">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    SUPER ADMIN
+                                </span>
+                            {% else %}
+                                <span class="role-badge role-badge-admin">
+                                    <i class="fa-solid fa-user"></i>
+                                    ADMIN
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if user.email %}
+                                <span class="email-cell">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    {{ user.email }}
+                                </span>
+                            {% else %}
+                                <span class="table-muted">ثبت نشده</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if user.is_active %}
+                                <span class="status-badge status-success">
+                                    <span class="status-dot"></span>
+                                    فعال
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-danger">
+                                    <span class="status-dot"></span>
+                                    غیرفعال
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="user-actions">
+                                <span class="table-muted">—</span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">
+                                    <i class="fa-solid fa-users-slash"></i>
+                                </div>
+                                <h3>مدیری وجود ندارد</h3>
+                                <p>هنوز هیچ حساب مدیریتی در سیستم ثبت نشده است.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
 </div>
 {% endblock %}
