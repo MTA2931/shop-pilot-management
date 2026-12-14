@@ -38,7 +38,7 @@ def dashboard():
         if days is not None and days <= 30:
             hosting_with_warnings += 1
 
-    latest_backups = Backup.query.order_by(Backup.backup_date.desc()).limit(5).all()
+        latest_backups = Backup.query.order_by(Backup.backup_date.desc()).limit(5).all()
     recent_activities = ActivityLog.query.order_by(ActivityLog.timestamp.desc()).limit(10).all()
 
     return render_template(
@@ -54,6 +54,56 @@ def dashboard():
         recent_activities=recent_activities,
     )
 
+@app.cli.command("init-admin")
+@login_required
+@require_role('SUPER ADMIN', 'DEVELOPER')
+def init_default_admin():
+    """Initialize the default administrator account."""
+    from extensions import db
+    from models.user import User
+    from werkzeug.security import generate_password_hash
+    
+    # Check if any administrator exists
+    existing_admin = User.query.filter_by(role='Admin').first()
+    if existing_admin:
+        flash('Default administrator already exists. Skipping initialization.', 'info')
+        return
+    
+    # Read credentials from environment variables
+    username = os.environ.get('DEFAULT_ADMIN_USERNAME', 'admin')
+    password = os.environ.get('DEFAULT_ADMIN_PASSWORD', 'admin123')
+    
+    # Create the default administrator
+    admin_user = User(
+        username=username,
+        email=f"{username}@shoppilot-management.local",
+        role='Admin',
+        is_active=True,
+    )
+    admin_user.set_password(password)
+    
+    db.session.add(admin_user)
+    db.session.commit()
+    
+    # Record activity
+    from app.models.activity_log import ActivityLog
+    from flask import has_request_context, request
+    ip = os.environ.get('FLASK_ADMIN_IP', '127.0.0.1')
+    if has_request_context():
+        ip = request.remote_addr
+    
+    log = ActivityLog(
+        actor_id=None,
+        action='init_default_admin',
+        target_type='administrator',
+        target_id=admin_user.id,
+        description=f'Default administrator initialized: {username}',
+        ip_address=ip,
+    )
+    db.session.add(log)
+    db.session.commit()
+    
+    flash(f'Default administrator created: {username} (role: Admin)', 'success')
 
 @admin.route('/shops')
 @login_required
