@@ -70,7 +70,7 @@
         <div style="max-height: 200px; overflow-y: auto;">
             {% for activity in recent_activities %}
             <div style="padding: 0.5rem; margin: 0.2rem 0; border-left: 3px solid var(--primary); background: var(--card); border-radius: 0 4px 4px 0;">
-                <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if hasattr(activity, 'timestamp') else 'N/A' }}</span>
+                <span style="color: var(--text-secondary); font-size: 0.8rem;">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if activity.timestamp is defined and activity.timestamp else 'N/A' }}</span>
                 <span style="color: var(--text); float: right;">{{ action }}: {{ description }}</span>
                 <div style="clear: both;"></div>
             </div>
