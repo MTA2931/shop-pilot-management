@@ -14,8 +14,8 @@ def get_all_administrators():
     try:
         users = User.query.all()
         return users
-    except Exception:
-        current_app.logger.error("Failed to retrieve administrators")
+    except Exception as e:
+        current_app.logger.error(f"Failed to retrieve administrators: {str(e)}")
         raise
 
 
@@ -24,7 +24,7 @@ def get_administrator(administrator_id):
     try:
         user = User.query.get_or_404(administrator_id)
         return user
-    except Exception:
+    except Exception as e:
         current_app.logger.error(f"Failed to retrieve administrator {administrator_id}: {str(e)}")
         raise
 
@@ -56,7 +56,7 @@ def create_administrator(username, email, role="ADMIN"):
         db.session.add(user)
         db.session.commit()
         return user
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to create administrator: {str(e)}")
         raise
@@ -91,7 +91,7 @@ def update_administrator(administrator_id, **kwargs):
         db.session.add(user)
         db.session.commit()
         return user
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to update administrator {administrator_id}: {str(e)}")
         raise
@@ -106,7 +106,7 @@ def reset_administrator_password(administrator_id):
         db.session.add(user)
         db.session.commit()
         return user
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to reset password for administrator {administrator_id}: {str(e)}")
         raise
@@ -126,7 +126,7 @@ def delete_administrator(administrator_id):
         db.session.delete(user)
         db.session.commit()
         return user
-    except Exception:
+    except Exception as e:
         db.session.rollback()
         current_app.logger.error(f"Failed to delete administrator {administrator_id}: {str(e)}")
         raise
