@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}500 | خطای سرور{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-card">
+        <div class="error-illustration error-500">
+            <i class="fa-solid fa-server"></i>
+            <span>500</span>
+        </div>
+
+        <span class="error-badge">خطای داخلی سرور</span>
+
+        <h1>مشکلی در پردازش درخواست رخ داده است.</h1>
+
+        <p>
+            متأسفانه سرور نتوانست درخواست شما را پردازش کند.
+            لطفاً کمی بعد دوباره تلاش کنید.
+        </p>
+
+        <div class="error-actions">
+            <a href="{{ url_for('public.home') }}" class="btn btn-primary">
+                <i class="fa-solid fa-house"></i>
+                بازگشت به صفحه اصلی
+            </a>
+
+            <button type="button" class="btn btn-outline" onclick="location.reload()">
+                <i class="fa-solid fa-rotate-right"></i>
+                تلاش مجدد
+            </button>
+        </div>
+
+        <div class="error-code">ERROR CODE: 500</div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/errors.css') }}">
+{% endblock %}
