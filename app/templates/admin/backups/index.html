@@ -1,52 +1,129 @@
+
 {% extends "admin/base-admin.html" %}
-{% block title %}بäckups - ShopPilot Management{% endblock %}
+
+{% block title %}مدیریت پشتیبان‌گیری | ShopPilot Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/management.css') }}">
+{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
-            <i class="fa-solid fa-database"></i> مدیریت بäckups
-        </h2>
+<div class="management-page">
+
+    <div class="management-header">
+        <div class="management-heading">
+            <div class="management-icon">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+                <h1>مدیریت پشتیبان‌گیری</h1>
+                <p>مشاهده و پیگیری نسخه‌های پشتیبان فروشگاه‌ها</p>
+            </div>
+        </div>
+
+        <div class="header-counter">
+            <span>مجموع بکاپ‌ها</span>
+            <strong>{{ backups|length }}</strong>
+        </div>
     </div>
 
-    {% if backups|length > 0 %}
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: var(--sidebar); color: var(--text);">
-                    <th style="padding: 0.5rem; text-align: right;">فروشگاه</th>
-                    <th style="padding: 0.5rem; text-align: right;">نوع</th>
-                    <th style="padding: 0.5rem; text-align: right;">status</th>
-                    <th style="padding: 0.5rem; text-align: right;">تاریخ</th>
-                    <th style="padding: 0.5rem; text-align: right;">steps</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for backup in backups %}
-                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
-                    <td style="padding: 0.5rem;">{{ backup.shop.name if backup.shop else 'ندefined' }}</td>
-                    <td style="padding: 0.5rem;">{{ backup.backup_type_label }}</td>
-                    <td style="padding: 0.5rem;">
-                        {% if backup.backup_status == 'completed' %}
-                            <span style="color: #4CAF50;">{{ backup.backup_status_label }}</span>
-                        {% elif backup.backup_status == 'failed' %}
-                            <span style="color: #f44336;">{{ backup.backup_status_label }}</span>
-                        {% else %}
-                            <span style="color: #ff9800;">{{ backup.backup_status_label }}</span>
-                        {% endif %}
-                    </td>
-                    <td style="padding: 0.5rem;">{{ backup.backup_date.strftime('%Y-%m-%d') if hasattr(backup, 'backup_date') else 'N/A' }}</td>
-                    <td style="padding: 0.5rem;">
-                        <a href="{{ url_for('admin.backup_detail', backup_id=backup.id) }}" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="management-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>تاریخچه بکاپ‌ها</h2>
+                <p>وضعیت و اطلاعات نسخه‌های پشتیبان ثبت‌شده</p>
+            </div>
+            <span class="panel-count">{{ backups|length }} مورد</span>
+        </div>
+
+        {% if backups %}
+        <div class="table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>فروشگاه</th>
+                        <th>نوع بکاپ</th>
+                        <th>وضعیت</th>
+                        <th>تاریخ پشتیبان‌گیری</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for backup in backups %}
+                    <tr>
+                        <td>
+                            <div class="shop-cell">
+                                <div class="cell-icon">
+                                    <i class="fa-solid fa-store"></i>
+                                </div>
+                                <span class="table-primary-text">
+                                    {{ backup.shop.name if backup.shop else 'فروشگاه نامشخص' }}
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="backup-type">
+                                <i class="fa-solid fa-box-archive"></i>
+                                {{ backup.backup_type_label or 'نامشخص' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if backup.backup_status == 'completed' %}
+                                <span class="status-badge status-success">
+                                    <span class="status-dot"></span>
+                                    {{ backup.backup_status_label or 'موفق' }}
+                                </span>
+
+                            {% elif backup.backup_status == 'failed' %}
+                                <span class="status-badge status-danger">
+                                    <span class="status-dot"></span>
+                                    {{ backup.backup_status_label or 'ناموفق' }}
+                                </span>
+
+                            {% else %}
+                                <span class="status-badge status-pending">
+                                    <span class="status-dot"></span>
+                                    {{ backup.backup_status_label or 'در حال پردازش' }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="date-value" dir="ltr">
+                                {{ backup.backup_date.strftime('%Y-%m-%d') if backup.backup_date else 'ثبت نشده' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('admin.backup_detail', backup_id=backup.id) }}"
+                                class="table-action"
+                                aria-label="مشاهده جزئیات بکاپ"
+                            >
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                مشاهده جزئیات
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <h3>هنوز بکاپی ثبت نشده است</h3>
+            <p>پس از ایجاد نسخه پشتیبان، اطلاعات آن در این قسمت نمایش داده خواهد شد.</p>
+        </div>
+        {% endif %}
+
     </div>
-    {% else %}
-    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
-        هیچ backupregistered
-    </div>
-    {% endif %}
 </div>
 {% endblock %}
