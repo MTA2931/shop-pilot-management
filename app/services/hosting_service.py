@@ -211,3 +211,21 @@ def check_website_availability(shop_id, timeout=30):
         except Exception:
             pass
         return result
+
+
+def check_all_websites_availability(timeout=30):
+    """
+    Check website availability for all shops.
+    Returns dict with results per shop.
+    """
+    shops = Shop.query.all()
+    results = {}
+
+    for shop in shops:
+        result = check_website_availability(shop.id, timeout)
+        results[shop.id] = {
+            'shop_name': shop.name,
+            'result': result,
+        }
+
+    return results
