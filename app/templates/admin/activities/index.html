@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %} فعالیت‌ها - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-clock"></i> مدیریت فعالیت‌ها
+        </h2>
+    </div>
+
+    {% if activities|length > 0 %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--sidebar); color: var(--text);">
+                    <th style="padding: 0.5rem; text-align: right;">نوع</th>
+                    <th style="padding: 0.5rem; text-align: right;">Target</th>
+                    <th style="padding: 0.5rem; text-align: right;">Description</th>
+                    <th style="padding: 0.5rem; text-align: right;">تاریخ</th>
+                    <th style="padding: 0.5rem; text-align: right;">steps</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
+                    <td style="padding: 0.5rem;">{{ activity.action }}</td>
+                    <td style="padding: 0.5rem;">{{ activity.target_type }}</td>
+                    <td style="padding: 0.5rem;">{{ activity.description }}</td>
+                    <td style="padding: 0.5rem;">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if hasattr(activity, 'timestamp') else 'N/A' }}</td>
+                    <td style="padding: 0.5rem;">
+                        <a href="#" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
+        هیچ فعالیتregistered
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
