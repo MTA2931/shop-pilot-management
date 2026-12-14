@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %} جزئیات فروشگاه - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-satellite-dish"></i> جزئیات فروشگاه - {{ shop.name }}
+        </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <strong>نام فروشگاه:</strong> {{ shop.name }}
+        </div>
+        <div>
+            <strong>slug:</strong> {{ shop.slug }}
+        </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <strong>owner_name:</strong> {{ shop.owner_name or 'ندefined' }}
+        </div>
+        <div>
+            <strong>owner_email:</strong> {{ shop.owner_email or 'ندefined' }}
+        </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <strong>status:</strong>
+            {% if shop.is_active %}
+                <span style="color: #4CAF50;">فعال</span>
+            {% elif shop.is_inactive %}
+                <span style="color: #f44336;">غیرفعال</span>
+            {% elif shop.is_maintenance %}
+                <span style="color: #ff9800;">در نگهداری</span>
+            {% elif shop.is_suspended %}
+                <span style="color: #ff9800;">علق</span>
+            {% elif shop.is_archived %}
+                <span style="color: #9e9e9e;">أرشیو</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if shop.description %}
+    <div style="margin-bottom: 1.5rem;">
+        <strong>توضیحات:</strong> {{ shop.description }}
+    </div>
+    {% endif %}
+    
+    {% if shop.hosting %}
+    <div style="background: var(--sidebar); border: 1px solid var(--border); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">هستینگ</h4>
+        <p><strong>provider:</strong> {{ shop.hosting.hosting_provider }}</p>
+        <p><strong>domain:</strong> {{ shop.hosting.hosting_domain or 'ندefined' }}</p>
+        <p><strong>status:</strong> {{ shop.hosting.current_health_status }}</p>
+    </div>
+    {% endif %}
+    
+    <a href="{{ url_for('admin.edit_shop', shop_id=shop.id) }}" style="background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 4px;">ویرایش فروشگاه</a>
+    <a href="{{ url_for('admin.shops_list') }}" style="margin-left: 0.5rem; color: var(--text);">بازگشت</a>
+</div>
+{% endblock %}
