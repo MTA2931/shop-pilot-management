@@ -1,0 +1,42 @@
+/* Themes CSS for ShopPilot Management */
+:root {
+  /* Dark theme variables (default) */
+  --theme-bg: #171A18;
+  --theme-sidebar: #1D221F;
+  --theme-card: #222824;
+  --theme-border: #343D37;
+  --theme-text: #F0F0F0;
+  --theme-text-secondary: #888888;
+  --theme-accent: #38A169;
+}
+
+/* Light theme variables */
+[data-theme="light"] {
+  --theme-bg: #F7F8F7;
+  --theme-sidebar: #FFFFFF;
+  --theme-card: #FFFFFF;
+  --theme-border: #E5E9E6;
+  --theme-text: #202722;
+  --theme-text-secondary: #666666;
+  --theme-accent: #27864F;
+}
+
+/* Apply theme variables */
+html { background: var(--theme-bg); color: var(--theme-text); }
+body { background: var(--theme-bg); color: var(--theme-text); }
+.sidebar { background: var(--theme-sidebar); }
+.card { background: var(--theme-card); border-color: var(--theme-border); }
+.text { color: var(--theme-text); }
+.text-secondary { color: var(--theme-text-secondary); }
+.accent { color: var(--theme-accent); }
+
+/* CSS variables for consistent theming */
+:root {
+  --bg: var(--theme-bg);
+  --sidebar: var(--theme-sidebar);
+  --card: var(--theme-card);
+  --border: var(--theme-border);
+  --text: var(--theme-text);
+  --text-secondary: var(--theme-text-secondary);
+  --accent: var(--theme-accent);
+}
