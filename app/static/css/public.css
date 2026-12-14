@@ -1699,8 +1699,353 @@ footer {
 }
 
 
+/* ==========================================================
+   ShopPilot — About Page
+   ========================================================== */
+
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(56, 161, 105, .15), transparent 55%),
+        var(--bg-primary);
+}
+
+.about-hero h1 {
+    margin: 25px 0 18px;
+    color: var(--text-primary);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.6;
+    font-weight: 800;
+}
+
+.about-hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.about-hero p {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 2.3;
+}
+
+
+/* Shared headings */
+
+.about-section-heading {
+    max-width: 720px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.about-section-heading h2 {
+    margin: 20px 0 12px;
+    color: var(--text-primary);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.about-section-heading p {
+    color: var(--text-secondary);
+    line-height: 2.2;
+}
+
+
+/* Mission */
+
+.about-mission {
+    background: var(--bg-secondary);
+}
+
+.about-mission-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.about-mission-card {
+    padding: 28px 23px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--bg-primary);
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.about-mission-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.about-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    color: var(--primary);
+    background: rgba(56, 161, 105, .12);
+    font-size: 1.3rem;
+}
+
+.about-mission-card h3 {
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.about-mission-card p {
+    color: var(--text-secondary);
+    font-size: .88rem;
+    line-height: 2;
+}
+
+
+/* Platform */
+
+.about-platform {
+    background: var(--bg-primary);
+}
+
+.about-platform-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-platform-text h2 {
+    margin: 22px 0 18px;
+    color: var(--text-primary);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.7;
+}
+
+.about-platform-text p {
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    line-height: 2.2;
+}
+
+.about-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.about-text-link:hover {
+    gap: 15px;
+}
+
+
+/* Platform visual */
+
+.about-platform-visual {
+    padding: 20px;
+}
+
+.about-visual-card {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--bg-secondary);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .15);
+    transform: rotate(-2deg);
+}
+
+.about-visual-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.about-visual-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 12px var(--primary);
+}
+
+.about-visual-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    padding: 25px;
+}
+
+.about-visual-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: .85rem;
+}
+
+.about-visual-item i {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+
+/* Values */
+
+.about-values {
+    background: var(--bg-secondary);
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.about-value {
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    background: var(--bg-primary);
+}
+
+.about-value > i {
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-size: 1.5rem;
+}
+
+.about-value h3 {
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.about-value p {
+    color: var(--text-secondary);
+    font-size: .88rem;
+    line-height: 2;
+}
+
+
+/* Contact CTA */
+
+.about-contact {
+    background: var(--bg-primary);
+}
+
+.about-contact-content {
+    padding: 55px 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 100%, rgba(56, 161, 105, .14), transparent 60%),
+        var(--bg-secondary);
+}
+
+.about-contact-content h2 {
+    margin: 20px 0 12px;
+    color: var(--text-primary);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.about-contact-content p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 2.2;
+}
+
+.about-contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+
 /* Responsive */
 
+@media (max-width: 992px) {
+    .about-mission-grid,
+    .about-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-platform-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-platform-text {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 75px 0;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .about-platform-visual {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-mission-grid,
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero h1 {
+        font-size: 2rem;
+    }
+
+    .about-visual-content {
+        gap: 8px;
+        padding: 15px;
+    }
+
+    .about-visual-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px;
+        font-size: .78rem;
+    }
+
+    .about-contact-actions {
+        flex-direction: column;
+    }
+
+    .about-contact-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Responsive */
 @media (max-width: 992px) {
     .features-hero .container {
         grid-template-columns: 1fr;

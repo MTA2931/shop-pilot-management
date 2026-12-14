@@ -1,51 +1,227 @@
+
 {% extends "base.html" %}
-{% block title %}درباره ShopPilot{% endblock %}
+
+{% block title %}درباره ShopPilot | مدیریت هوشمند فروشگاه{% endblock %}
+
+{% block meta_description %}
+با ShopPilot Management آشنا شوید؛ پلتفرمی برای مدیریت متمرکز فروشگاه‌های آنلاین مستقل با ابزارهای مدیریتی کاربردی.
+{% endblock %}
+
 {% block content %}
-<div class="page">
 
-    <header class="page-header">
-        <h1>درباره ShopPilot</h1>
-        <p class="lead">
-            ShopPilot Management پلتفرمی قدرتمند برای مدیریت فروشگاه‌های مستقل است.
-            ما راه‌اندازی، مدیریت و پیگیری فروشگاه‌های آنلاین را ساده کرده‌ایم.
+<section class="about-hero">
+    <div class="container">
+        <span class="section-badge">
+            <i class="fa-solid fa-circle-info"></i>
+            درباره ShopPilot
+        </span>
+
+        <h1>
+            مدیریت فروشگاه،
+            <span>ساده‌تر و هوشمندتر.</span>
+        </h1>
+
+        <p>
+            ShopPilot Management پلتفرمی برای مدیریت متمرکز فروشگاه‌های مستقل است.
+            هدف ما فراهم کردن محیطی منظم، کاربردی و قابل توسعه برای مدیریت عملیات روزانه فروشگاه‌های آنلاین است.
         </p>
-    </header>
 
-    <section class="surface" aria-labelledby="mission-title">
-        <h2 id="mission-title" class="section-title">مأموریت ما</h2>
-        <div class="prose">
-            <ul>
-                <li>حمایت از فروشگاه‌های مستقل با قابلیت‌های مدیریتی قدرتمند</li>
-                <li>پشتیبانی از برنامه‌ریزی و نظارت بر وضعیت هاستینگ</li>
-                <li>پشتیبان‌گیری خودکار و مدیریت نسخه‌های پشتیبان</li>
-                <li>ثبت کامل فعالیت‌ها (Activity Logs) برای هر عملیات</li>
-            </ul>
-        </div>
-    </section>
+        <a href="{{ url_for('public.features') }}" class="btn btn-primary">
+            آشنایی با امکانات
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+    </div>
+</section>
 
-    <section class="section" aria-labelledby="team-title">
-        <h2 id="team-title" class="section-title">ما که هستیم؟</h2>
-        <div class="prose">
-            <p style="color: var(--text-secondary);">
-                تیم ShopPilot Management از توسعه‌دهندگان Full-stack، طراحان UI/UX و مهندسان امنیت تشکیل شده است
-                که می‌خواهند تجربه مدیریت فروشگاه را برای همه ادمین‌ها ساده‌تر کنند.
+
+<section class="about-mission section-padding">
+    <div class="container">
+        <div class="about-section-heading">
+            <span class="section-badge">چشم‌انداز ما</span>
+            <h2>چرا ShopPilot ساخته شده است؟</h2>
+            <p>
+                مدیریت یک فروشگاه آنلاین نباید پیچیده و پراکنده باشد.
+                ShopPilot با هدف یکپارچه‌سازی ابزارهای مدیریتی و ساده‌تر کردن فرایندهای روزانه طراحی شده است.
             </p>
         </div>
-    </section>
 
-    <section class="section" aria-labelledby="contact-title">
-        <h2 id="contact-title" class="section-title">تماس با ما</h2>
-        <dl class="contact-list">
-            <div>
-                <dt>ایمیل:</dt>
-                <dd><a href="mailto:info@shoppilot-management.com">info@shoppilot-management.com</a></dd>
-            </div>
-            <div>
-                <dt>وب‌سایت:</dt>
-                <dd>shoppilot-management.com</dd>
-            </div>
-        </dl>
-    </section>
+        <div class="about-mission-grid">
+            <article class="about-mission-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h3>حمایت از فروشگاه‌های مستقل</h3>
+                <p>
+                    فراهم کردن ابزارهای مدیریتی کاربردی برای فروشگاه‌هایی که به دنبال نظم و کنترل بیشتر هستند.
+                </p>
+            </article>
 
-</div>
+            <article class="about-mission-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3>مدیریت یکپارچه</h3>
+                <p>
+                    سازمان‌دهی بخش‌های مختلف فروشگاه در یک محیط مدیریتی واحد.
+                </p>
+            </article>
+
+            <article class="about-mission-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>توجه به امنیت</h3>
+                <p>
+                    طراحی ساختار مدیریتی با در نظر گرفتن احراز هویت، کنترل دسترسی و محافظت از اطلاعات.
+                </p>
+            </article>
+
+            <article class="about-mission-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+                <h3>توسعه‌پذیری</h3>
+                <p>
+                    ایجاد بستری قابل توسعه برای افزودن قابلیت‌های جدید و پاسخ‌گویی به نیازهای آینده.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<section class="about-platform section-padding">
+    <div class="container">
+        <div class="about-platform-content">
+            <div class="about-platform-text">
+                <span class="section-badge">معرفی پلتفرم</span>
+
+                <h2>یک محیط مدیریتی برای عملیات فروشگاه</h2>
+
+                <p>
+                    ShopPilot تلاش می‌کند بخش‌های مهم مدیریت فروشگاه را در یک ساختار منظم کنار هم قرار دهد.
+                    از مدیریت محصولات و سفارش‌ها گرفته تا مشتریان، موجودی و گزارش‌ها.
+                </p>
+
+                <p>
+                    تمرکز این پلتفرم بر کاهش پیچیدگی عملیات روزانه، افزایش نظم اطلاعات و فراهم کردن
+                    تجربه‌ای ساده‌تر برای مدیران فروشگاه است.
+                </p>
+
+                <a href="{{ url_for('public.how_it_works') }}" class="about-text-link">
+                    نحوه عملکرد ShopPilot
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="about-platform-visual">
+                <div class="about-visual-card">
+                    <div class="about-visual-header">
+                        <span class="about-visual-indicator"></span>
+                        <span>ShopPilot Management</span>
+                    </div>
+
+                    <div class="about-visual-content">
+                        <div class="about-visual-item">
+                            <i class="fa-solid fa-box"></i>
+                            <span>محصولات</span>
+                        </div>
+
+                        <div class="about-visual-item">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>سفارش‌ها</span>
+                        </div>
+
+                        <div class="about-visual-item">
+                            <i class="fa-solid fa-users"></i>
+                            <span>مشتریان</span>
+                        </div>
+
+                        <div class="about-visual-item">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>گزارش‌ها</span>
+                        </div>
+
+                        <div class="about-visual-item">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>تنظیمات</span>
+                        </div>
+
+                        <div class="about-visual-item">
+                            <i class="fa-solid fa-database"></i>
+                            <span>پشتیبان‌گیری</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="about-values section-padding">
+    <div class="container">
+        <div class="about-section-heading">
+            <span class="section-badge">ارزش‌های ما</span>
+            <h2>اصولی که در توسعه دنبال می‌کنیم</h2>
+        </div>
+
+        <div class="about-values-grid">
+            <div class="about-value">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>سادگی</h3>
+                <p>رابط کاربری روشن و قابل فهم برای انجام کارها.</p>
+            </div>
+
+            <div class="about-value">
+                <i class="fa-solid fa-lock"></i>
+                <h3>امنیت</h3>
+                <p>توجه به امنیت و محافظت از اطلاعات کاربران.</p>
+            </div>
+
+            <div class="about-value">
+                <i class="fa-solid fa-code"></i>
+                <h3>کیفیت فنی</h3>
+                <p>ساختار کدنویسی منظم و توسعه‌پذیر.</p>
+            </div>
+
+            <div class="about-value">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <h3>بهبود مستمر</h3>
+                <p>توسعه و بهبود قابلیت‌ها بر اساس نیازهای واقعی.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="about-contact section-padding">
+    <div class="container">
+        <div class="about-contact-content">
+            <span class="section-badge">ارتباط با ما</span>
+
+            <h2>همراه شما در مسیر مدیریت بهتر</h2>
+
+            <p>
+                برای پرسش، پیشنهاد یا آشنایی بیشتر با ShopPilot می‌توانید از طریق صفحه تماس با ما اقدام کنید.
+            </p>
+
+            <div class="about-contact-actions">
+                <a href="{{ url_for('public.contact') }}" class="btn btn-primary">
+                    تماس با ما
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <a href="{{ url_for('public.features') }}" class="btn btn-outline">
+                    مشاهده امکانات
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
 {% endblock %}
