@@ -32,9 +32,11 @@ class User(db.Model):
         from werkzeug.security import check_password_hash
         return check_password_hash(self.password_hash, password)
 
+    @property
     def is_authenticated(self):
         return self.is_active
 
+    @property
     def is_anonymous(self):
         return False
 
@@ -60,56 +62,64 @@ class User(db.Model):
         return self.role == 'DEVELOPER'
 
     def has_permission(self, permission):
-        """Check if user has a specific permission."""
+        """Check whether this user has a specific permission."""
+
+        role = " ".join(
+            str(self.role or "").strip().upper().split()
+        )
+
         permissions = {
-            'ADMIN': [
-                'view_dashboard',
-                'view_stores',
-                'view_hosting',
-                'view_backups',
-                'view_activities',
-                'view_store_requests',
-            ],
-            'SUPER ADMIN': [
-                'view_dashboard',
-                'view_stores',
-                'view_hosting',
-                'view_backups',
-                'view_activities',
-                'view_store_requests',
-                'create_store',
-                'edit_store',
-                'activate_store',
-                'deactivate_store',
-                'archive_store',
-                'update_hosting',
-                'create_backup',
-                'update_backup',
-                'approve_store_request',
-                'reject_store_request',
-            ],
-            'DEVELOPER': [
-                'view_dashboard',
-                'view_stores',
-                'view_hosting',
-                'view_backups',
-                'view_activities',
-                'view_store_requests',
-                'create_store',
-                'edit_store',
-                'activate_store',
-                'deactivate_store',
-                'archive_store',
-                'update_hosting',
-                'create_backup',
-                'update_backup',
-                'approve_store_request',
-                'reject_store_request',
-                'manage_administrators',
-                'create_administrator',
-                'edit_administrator',
-                'delete_administrator',
-                'system_settings',
-            ],
+            "ADMIN": {
+                "view_dashboard",
+                "view_stores",
+                "view_hosting",
+                "view_backups",
+                "view_activities",
+                "view_store_requests",
+            },
+
+            "SUPER ADMIN": {
+                "view_dashboard",
+                "view_stores",
+                "view_hosting",
+                "view_backups",
+                "view_activities",
+                "view_store_requests",
+                "create_store",
+                "edit_store",
+                "activate_store",
+                "deactivate_store",
+                "archive_store",
+                "update_hosting",
+                "create_backup",
+                "update_backup",
+                "approve_store_request",
+                "reject_store_request",
+            },
+
+            "DEVELOPER": {
+                "view_dashboard",
+                "view_stores",
+                "view_hosting",
+                "view_backups",
+                "view_activities",
+                "view_store_requests",
+                "create_store",
+                "edit_store",
+                "activate_store",
+                "deactivate_store",
+                "archive_store",
+                "update_hosting",
+                "create_backup",
+                "update_backup",
+                "approve_store_request",
+                "reject_store_request",
+                "manage_administrators",
+                "create_administrator",
+                "edit_administrator",
+                "delete_administrator",
+                "system_settings",
+            },
         }
-        return permission in permissions.get(self.role, [])
+
+        return permission in permissions.get(role, set())
