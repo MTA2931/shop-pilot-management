@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}بäckups - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-database"></i> مدیریت بäckups
+        </h2>
+    </div>
+
+    {% if backups|length > 0 %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--sidebar); color: var(--text);">
+                    <th style="padding: 0.5rem; text-align: right;">فروشگاه</th>
+                    <th style="padding: 0.5rem; text-align: right;">نوع</th>
+                    <th style="padding: 0.5rem; text-align: right;">status</th>
+                    <th style="padding: 0.5rem; text-align: right;">تاریخ</th>
+                    <th style="padding: 0.5rem; text-align: right;">steps</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for backup in backups %}
+                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
+                    <td style="padding: 0.5rem;">{{ backup.shop.name if backup.shop else 'ندefined' }}</td>
+                    <td style="padding: 0.5rem;">{{ backup.backup_type_label }}</td>
+                    <td style="padding: 0.5rem;">
+                        {% if backup.backup_status == 'completed' %}
+                            <span style="color: #4CAF50;">{{ backup.backup_status_label }}</span>
+                        {% elif backup.backup_status == 'failed' %}
+                            <span style="color: #f44336;">{{ backup.backup_status_label }}</span>
+                        {% else %}
+                            <span style="color: #ff9800;">{{ backup.backup_status_label }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 0.5rem;">{{ backup.backup_date.strftime('%Y-%m-%d') if hasattr(backup, 'backup_date') else 'N/A' }}</td>
+                    <td style="padding: 0.5rem;">
+                        <a href="{{ url_for('admin.backup_detail', backup_id=backup.id) }}" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
+        هیچ backupregistered
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
