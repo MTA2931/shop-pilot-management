@@ -1,7 +1,7 @@
 """User model for ShopPilot Management administrators."""
 from datetime import datetime, timezone
 
-from app import db
+from app.extensions import db
 
 
 class User(db.Model):
