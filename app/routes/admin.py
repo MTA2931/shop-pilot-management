@@ -35,13 +35,25 @@ def dashboard():
 
     total_hosting = HostingAccount.query.count()
     hosting_with_warnings = 0
+
     for hosting in HostingAccount.query.all():
         days = hosting.days_until_expiration
         if days is not None and days <= 30:
             hosting_with_warnings += 1
 
-        latest_backups = Backup.query.order_by(Backup.backup_date.desc()).limit(5).all()
-    recent_activities = ActivityLog.query.order_by(ActivityLog.timestamp.desc()).limit(10).all()
+    latest_backups = (
+        Backup.query
+        .order_by(Backup.backup_date.desc())
+        .limit(5)
+        .all()
+    )
+
+    recent_activities = (
+        ActivityLog.query
+        .order_by(ActivityLog.timestamp.desc())
+        .limit(10)
+        .all()
+    )
 
     return render_template(
         'admin/dashboard.html',
