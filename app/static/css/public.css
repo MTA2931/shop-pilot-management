@@ -2182,3 +2182,62 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+.home-container,
+.how-container {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.page {
+  max-width: 100%;
+  margin: 0 auto;
+  padding-block: 1.5rem 0;
+  padding-inline: 20px;
+}
+
+.page-form {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.home-hero .home-container,
+.how-hero .how-container {
+  max-width: 100%;
+}
+
+.architecture-card {
+  max-width: 100%;
+}
+
