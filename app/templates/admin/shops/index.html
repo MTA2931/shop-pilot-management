@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}فروشگاه‌ها - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-satellite-dish"></i> مدیریت فروشگاه‌ها
+        </h2>
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+        <a href="{{ url_for('admin.create_shop') }}" style="background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 500;">
+            <i class="fa-solid fa-plus"></i> جدید فروشگاه
+        </a>
+    </div>
+
+    {% if shops|length > 0 %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--sidebar); color: var(--text);">
+                    <th style="padding: 0.5rem; text-align: right;">نام فروشگاه</th>
+                    <th style="padding: 0.5rem; text-align: right;">slug</th>
+                    <th style="padding: 0.5rem; text-align: right;">status</th>
+                    <th style="padding: 0.5rem; text-align: right;">هستینگ</th>
+                    <th style="padding: 0.5rem; text-align: right;">steps</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for shop in shops %}
+                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
+                    <td style="padding: 0.5rem;">{{ shop.name }}</td>
+                    <td style="padding: 0.5rem;">{{ shop.slug }}</td>
+                    <td style="padding: 0.5rem;">
+
+{% if shop.is_active %}
+                        <span style="color: #4CAF50; font-size: 0.8rem;">فعال</span>
+{% elif shop.is_inactive %}
+                        <span style="color: #f44336; font-size: 0.8rem;">غیرفعال</span>
+{% elif shop.is_maintenance %}
+                        <span style="color: #ff9800; font-size: 0.8rem;">در نگهداری</span>
+{% elif shop.is_suspended %}
+                        <span style="color: #ff9800; font-size: 0.8rem;">علق</span>
+{% elif shop.is_archived %}
+                        <span style="color: #9e9e9e; font-size: 0.8rmet;">أرشیو</span>
+{% endif %}
+                    </td>
+                    <td style="padding: 0.5rem;">{{ shop.hosting.hosting_provider if shop.hosting else 'ندefined' }}</td>
+                    <td style="padding: 0.5rem;">
+                        <a href="{{ url_for('admin.shop_detail', shop_id=shop.id) }}" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
+                        <a href="{{ url_for('admin.edit_shop', shop_id=shop.id) }}" style="color: var(--primary); font-size: 0.8rem;">ویرایش</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
+        هیچ فروشگاهی یافت نشد
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
