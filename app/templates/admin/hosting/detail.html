@@ -1,0 +1,224 @@
+{% extends "admin/base-admin.html" %}
+
+{% block title %}جزئیات هاستینگ - {{ shop.name }}{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div style="
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+    ">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+
+            <div>
+                <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.6rem; margin: 0;">
+                    <i class="fa-solid fa-server"></i>
+                    جزئیات هاستینگ
+                </h2>
+
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                    اطلاعات زیرساخت و وضعیت میزبانی فروشگاه {{ shop.name }}
+                </p>
+            </div>
+
+            <a href="{{ url_for('admin.hosting_list') }}"
+               style="
+                    color: var(--text);
+                    text-decoration: none;
+                    border: 1px solid var(--border);
+                    padding: 0.65rem 1rem;
+                    border-radius: 7px;
+                    font-size: 0.85rem;
+               ">
+                <i class="fa-solid fa-arrow-right"></i>
+                بازگشت
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- Shop Information -->
+    <div style="
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+    ">
+
+        <h3 style="color: var(--primary); margin-bottom: 1.2rem;">
+            <i class="fa-solid fa-store"></i>
+            اطلاعات فروشگاه
+        </h3>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+
+            <div>
+                <small style="color: var(--text-secondary);">نام فروشگاه</small>
+                <p>{{ shop.name }}</p>
+            </div>
+
+            <div>
+                <small style="color: var(--text-secondary);">شناسه فروشگاه</small>
+                <p>#{{ shop.id }}</p>
+            </div>
+
+            <div>
+                <small style="color: var(--text-secondary);">وضعیت فروشگاه</small>
+                <p>{{ shop.status or 'نامشخص' }}</p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Hosting Information -->
+    <div style="
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+    ">
+
+        <h3 style="color: var(--primary); margin-bottom: 1.2rem;">
+            <i class="fa-solid fa-cloud"></i>
+            اطلاعات هاستینگ
+        </h3>
+
+        {% if hosting_accounts %}
+
+            {% for hosting in hosting_accounts %}
+
+            <div style="
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 1.2rem;
+                margin-bottom: 1rem;
+            ">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.7rem;">
+
+                    <strong style="color: var(--text);">
+                        حساب هاستینگ #{{ hosting.id }}
+                    </strong>
+
+                    {% if hosting.current_health_status == 'online' %}
+                        <span style="color: #4CAF50;">
+                            <i class="fa-solid fa-circle-check"></i>
+                            آنلاین
+                        </span>
+
+                    {% elif hosting.current_health_status == 'offline' %}
+                        <span style="color: #f44336;">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            آفلاین
+                        </span>
+
+                    {% elif hosting.current_health_status == 'unreachable' %}
+                        <span style="color: #ff9800;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            غیرقابل دسترس
+                        </span>
+
+                    {% else %}
+                        <span style="color: #607d8b;">
+                            <i class="fa-solid fa-circle-question"></i>
+                            نامشخص
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <div style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1.2rem;
+                ">
+
+                    <div>
+                        <small style="color: var(--text-secondary);">دامنه</small>
+                        <p>
+                            {% if hosting.hosting_domain %}
+                                <a href="{{ hosting.hosting_domain if hosting.hosting_domain.startswith('http') else 'https://' ~ hosting.hosting_domain }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   style="color: var(--primary);">
+                                    {{ hosting.hosting_domain }}
+                                </a>
+                            {% else %}
+                                ثبت نشده
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div>
+                        <small style="color: var(--text-secondary);">ارائه‌دهنده هاست</small>
+                        <p>{{ hosting.hosting_provider or 'نامشخص' }}</p>
+                    </div>
+
+                    <div>
+                        <small style="color: var(--text-secondary);">وضعیت سلامت</small>
+                        <p>{{ hosting.current_health_status or 'unknown' }}</p>
+                    </div>
+
+                    <div>
+                        <small style="color: var(--text-secondary);">تاریخ انقضا</small>
+                        <p>
+                            {{ hosting.expiration_date or 'ثبت نشده' }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <small style="color: var(--text-secondary);">روزهای باقی‌مانده</small>
+                        <p>
+                            {% if hosting.days_until_expiration is not none %}
+                                {% if hosting.days_until_expiration < 0 %}
+                                    <span style="color: #f44336;">
+                                        منقضی شده
+                                    </span>
+                                {% elif hosting.days_until_expiration <= 30 %}
+                                    <span style="color: #ff9800;">
+                                        {{ hosting.days_until_expiration }} روز
+                                    </span>
+                                {% else %}
+                                    <span style="color: #4CAF50;">
+                                        {{ hosting.days_until_expiration }} روز
+                                    </span>
+                                {% endif %}
+                            {% else %}
+                                نامشخص
+                            {% endif %}
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div style="
+                text-align: center;
+                padding: 2rem;
+                color: var(--text-secondary);
+            ">
+                <i class="fa-solid fa-server" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+
+                <p>برای این فروشگاه حساب هاستینگی ثبت نشده است.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
