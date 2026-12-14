@@ -21,8 +21,14 @@ def create_app(config_name=None):
 
     init_extensions(app)
 
-    # Register blueprints
-    register_blueprints(app)
+    # Register blueprints - only those that exist
+    from app.routes.public import public
+    from app.routes.authentication import auth
+    from app.routes.admin import admin
+
+    app.register_blueprint(public, url_prefix='/')
+    app.register_blueprint(auth, url_prefix='/auth')
+    app.register_blueprint(admin, url_prefix='/admin')
 
     # Add error handlers
     register_error_handlers(app)
@@ -31,28 +37,6 @@ def create_app(config_name=None):
     register_shell_context(app)
 
     return app
-
-
-def register_blueprints(app):
-    """Register all Flask blueprints."""
-    from app.routes.public import public
-    from app.routes.authentication import auth
-    from app.routes.admin import admin
-    from app.routes.shops import shops
-    from app.routes.hosting import hosting
-    from app.routes.backups import backups
-    from app.routes.administrators import administrators
-    from app.routes.requests import requests
-
-    app.register_blueprint(public, url_prefix='/')
-    app.register_blueprint(auth, url_prefix='/auth')
-    app.register_blueprint(admin, url_prefix='/admin')
-    app.register_blueprint(shops, url_prefix='/admin/shops')
-    app.register_blueprint(hosting, url_prefix='/admin/hosting')
-    app.register_blueprint(backups, url_prefix='/admin/backups')
-    app.register_blueprint(activities, url_prefix='/admin/activities')
-    app.register_blueprint(administrators, url_prefix='/admin/administrators')
-    app.register_blueprint(requests, url_prefix='/admin/requests')
 
 
 def register_error_handlers(app):
