@@ -1,281 +1,92 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="{% block meta_description %}پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot{% endblock %}">
 
     <title>{% block title %}ShopPilot Management{% endblock %}</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/public.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Apply saved theme before first paint (prevents light/dark flash) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        :root {
-            --primary: #38A169;
-            --bg-dark: #171A18;
-            --sidebar: #1D221F;
-            --card: #222824;
-            --border: #343D37;
-            --text: #F0F0F0;
-            --text-secondary: #888888;
-        }
-
-        [data-theme="light"] {
-            --primary: #27864F;
-            --bg-dark: #F7F8F7;
-            --sidebar: #FFFFFF;
-            --card: #FFFFFF;
-            --border: #E5E9E6;
-            --text: #202722;
-            --text-secondary: #666666;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Vazirmatn', sans-serif;
-            direction: rtl;
-            background: var(--bg-dark);
-            color: var(--text);
-            margin: 0;
-            min-height: 100vh;
-            transition: background .3s, color .3s;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: color .3s;
-        }
-
-        a:hover {
-            color: var(--primary);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        nav {
-            background: var(--sidebar);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: .5rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            font-weight: 500;
-            padding: .5rem 1rem;
-            border-radius: 4px;
-            transition: background .3s;
-        }
-
-        .nav-links a:hover {
-            background: var(--card);
-            color: var(--text);
-        }
-
-        .nav-links .active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .theme-switcher {
-            display: flex;
-            align-items: center;
-            gap: .5rem;
-        }
-
-        .theme-btn {
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: .8rem;
-            transition: background .3s, border-color .3s;
-        }
-
-        .theme-btn:hover {
-            background: var(--border);
-        }
-
-        footer {
-            background: var(--sidebar);
-            padding: 3rem 0 1rem;
-            margin-top: 4rem;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-widget h4,
-        .footer-grid h4 {
-            color: var(--primary);
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .footer-grid p {
-            color: var(--text-secondary);
-            font-size: .9rem;
-            line-height: 1.6;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-bottom p {
-            color: var(--text-secondary);
-            font-size: .8rem;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .footer-bottom {
-                flex-direction: column;
-                text-align: right;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/themes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/public.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
 
     {% block extra_css %}{% endblock %}
 </head>
 
 <body>
-    <nav>
+    <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+    <header class="site-header">
         <div class="nav-container">
 
-            <div class="logo">
-                <i class="fa-solid fa-satellite-dish"></i>
-                ShopPilot
-            </div>
+            <a class="logo" href="{{ url_for('public.home') }}" aria-label="ShopPilot — صفحه اصلی">
+                <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+                <span>ShopPilot</span>
+            </a>
 
-            <div class="nav-links">
-
-                <a href="{{ url_for('public.home') }}"
-                   {% if request.endpoint == 'public.home' %}class="active"{% endif %}>
-                    خانه
-                </a>
-
-                <a href="{{ url_for('public.about') }}"
-                   {% if request.endpoint == 'public.about' %}class="active"{% endif %}>
-                    درباره
-                </a>
-
-                <a href="{{ url_for('public.features') }}"
-                   {% if request.endpoint == 'public.features' %}class="active"{% endif %}>
-                    امکانات
-                </a>
-
-                <a href="{{ url_for('public.how_it_works') }}"
-                   {% if request.endpoint == 'public.how_it_works' %}class="active"{% endif %}>
-                    نحوه کار
-                </a>
-
-                <a href="{{ url_for('public.contact') }}"
-                   {% if request.endpoint == 'public.contact' %}class="active"{% endif %}>
-                    تماس
-                </a>
+            <nav id="primary-nav" class="nav-links" aria-label="ناوبری اصلی">
+                {% set ep = request.endpoint %}
+                <a href="{{ url_for('public.home') }}" {% if ep == 'public.home' %}class="active" aria-current="page"{% endif %}>خانه</a>
+                <a href="{{ url_for('public.about') }}" {% if ep == 'public.about' %}class="active" aria-current="page"{% endif %}>درباره</a>
+                <a href="{{ url_for('public.features') }}" {% if ep == 'public.features' %}class="active" aria-current="page"{% endif %}>امکانات</a>
+                <a href="{{ url_for('public.how_it_works') }}" {% if ep == 'public.how_it_works' %}class="active" aria-current="page"{% endif %}>نحوه کار</a>
+                <a href="{{ url_for('public.contact') }}" {% if ep == 'public.contact' %}class="active" aria-current="page"{% endif %}>تماس</a>
 
                 {% if current_user.is_authenticated %}
-                    <a href="{{ url_for('auth.logout') }}"
-                       style="color: var(--primary); font-weight: 600;">
-                        خروج
-                    </a>
+                    <a class="nav-cta" href="{{ url_for('auth.logout') }}">خروج</a>
                 {% else %}
-                    <a href="{{ url_for('auth.login') }}"
-                       style="color: var(--primary); font-weight: 600;">
-                        ورود
-                    </a>
+                    <a class="nav-cta" href="{{ url_for('auth.login') }}">ورود</a>
                 {% endif %}
+            </nav>
 
-            </div>
-
-            <div class="theme-switcher">
-                <button class="theme-btn sun" onclick="switchTheme('light')" title="Light">
-                    <i class="fa-solid fa-sun"></i>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle"
+                        aria-label="تغییر تم" title="تغییر تم">
+                    <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
                 </button>
 
-                <button class="theme-btn moon" onclick="switchTheme('dark')" title="Dark">
-                    <i class="fa-solid fa-moon"></i>
+                <button type="button" class="icon-btn nav-toggle" id="nav-toggle"
+                        aria-expanded="false" aria-controls="primary-nav" aria-label="باز کردن منو">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
 
         </div>
-    </nav>
+    </header>
 
-    <main class="container">
+    <main id="main" class="container">
 
-        {% with messages = get_flashed_messages() %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                <div style="background: var(--card); border: 1px solid var(--border); padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;">
-                    {% for message in messages %}
-                        <p style="margin: 0; color: var(--text);">
-                            {{ message }}
-                        </p>
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        {% set kind = {'success': 'success', 'error': 'error', 'danger': 'error', 'warning': 'warning'}.get(category, 'info') %}
+                        {% set icon = {'success': 'fa-circle-check', 'error': 'fa-circle-exclamation', 'warning': 'fa-triangle-exclamation', 'info': 'fa-circle-info'}[kind] %}
+                        <div class="alert alert-{{ kind }}" role="{{ 'alert' if kind in ['error', 'warning'] else 'status' }}">
+                            <i class="fa-solid {{ icon }}" aria-hidden="true"></i>
+                            <p>{{ message }}</p>
+                        </div>
                     {% endfor %}
                 </div>
             {% endif %}
@@ -289,65 +100,89 @@
         <div class="footer-container">
 
             <div class="footer-grid">
-
-                <div>
+                <div class="footer-widget">
                     <h4>ShopPilot Management</h4>
                     <p>پلتفرم مدیریت فروشگاه‌های مستقل ShopPilot</p>
                 </div>
 
-                <div>
+                <nav class="footer-widget" aria-label="لینک‌های سایت">
                     <h4>لینک‌ها</h4>
-                    <ul style="color: var(--text-secondary); line-height: 2;">
+                    <ul class="footer-links">
                         <li><a href="{{ url_for('public.home') }}">خانه</a></li>
                         <li><a href="{{ url_for('public.about') }}">درباره</a></li>
                         <li><a href="{{ url_for('public.features') }}">امکانات</a></li>
                         <li><a href="{{ url_for('public.request_store') }}">درخواست فروشگاه</a></li>
                     </ul>
-                </div>
+                </nav>
 
-                <div>
+                <nav class="footer-widget" aria-label="قوانین">
                     <h4>قوانین</h4>
-                    <ul style="color: var(--text-secondary); line-height: 2;">
+                    <ul class="footer-links">
                         <li><a href="#">شرایط استفاده</a></li>
                         <li><a href="#">سیاست حفظ حریم خصوصی</a></li>
                     </ul>
-                </div>
-
+                </nav>
             </div>
 
             <div class="footer-bottom">
                 <p>&copy; 2026 ShopPilot Management. همه حقوق محفوظ است.</p>
-
-                <div>
-                    <button class="theme-btn" onclick="switchTheme('light')" title="Light">
-                        <i class="fa-solid fa-sun"></i>
-                    </button>
-
-                    <button class="theme-btn" onclick="switchTheme('dark')" title="Dark">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
-                </div>
             </div>
 
         </div>
     </footer>
 
     <script>
-        // Theme management
+        // ---- Theme (kept as a global: other templates may call switchTheme) ----
         function switchTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('theme', theme);
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            var btn = document.getElementById('theme-toggle');
+            if (!btn) return;
+            var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+            var label = isDark ? 'تغییر به تم روشن' : 'تغییر به تم تیره';
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia(
-                '(prefers-color-scheme: dark)'
-            ).matches;
+            updateThemeButton();
 
-            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            var themeBtn = document.getElementById('theme-toggle');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function () {
+                    var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+                    switchTheme(isDark ? 'light' : 'dark');
+                });
+            }
 
-            document.documentElement.setAttribute('data-theme', theme);
+            // ---- Mobile menu ----
+            var toggle = document.getElementById('nav-toggle');
+            var nav = document.getElementById('primary-nav');
+            if (!toggle || !nav) return;
+
+            function setMenu(open) {
+                nav.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+                toggle.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+            }
+
+            toggle.addEventListener('click', function () {
+                setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+            });
+            nav.addEventListener('click', function (e) {
+                if (e.target.closest('a')) setMenu(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    setMenu(false);
+                    toggle.focus();
+                }
+            });
         });
     </script>
 
