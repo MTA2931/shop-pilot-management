@@ -1,51 +1,174 @@
+
 {% extends "admin/base-admin.html" %}
-{% block title %}ایجاد فروشگاه - ShopPilot Management{% endblock %}
+
+{% block title %}ایجاد فروشگاه{% endblock %}
+{% block page_title %}ایجاد فروشگاه جدید{% endblock %}
+{% block page_subtitle %}ثبت یک فروشگاه جدید در زیرساخت ShopPilot{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; max-width: 500px; margin: 0 auto;">
-        <h2 style="color: var(--primary); text-align: center; margin-bottom: 1.5rem;">
-            <i class="fa-solid fa-satellite-dish"></i> ایجاد 새로운 فروشگاه
-        </h2>
-        
-        <form method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">نام کامل *</label>
-                    <input type="text" name="name" required
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
-                </div>
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">slug *</label>
-                    <input type="text" name="slug" required
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
-                </div>
-            </div>
-            
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">owner_name</label>
-                    <input type="text" name="owner_name"
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
-                </div>
-                <div>
-                    <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">owner_email</label>
-                    <input type="email" name="owner_email"
-                           style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
-                </div>
-            </div>
-            
-            <div style="margin-top: 1rem;">
-                <label style="color: var(--text); font-weight: 500; font-size: 0.9rem;">status *</label>
-                <select name="status" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-dark); color: var(--text); font-family: 'Vazirmatn', sans-serif;">
-                    <option value="Active">فعال</option>
-                    <option value="Inactive">غیرفعال</option>
-                </select>
-            </div>
-            
-            <button type="submit" style="background: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 4px; font-weight: 500; width: 100%; margin-top: 1rem;">
-                <i class="fa-solid fa-check"></i> ایجاد فروشگاه
-            </button>
-        </form>
+
+<div class="shop-form-page">
+
+    <div class="form-page-toolbar">
+        <a href="{{ url_for('admin.shops_list') }}" class="back-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت به فروشگاه‌ها
+        </a>
     </div>
+
+    <form method="POST" class="admin-form">
+
+        <!-- Basic Information -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div>
+                    <h3>اطلاعات اصلی فروشگاه</h3>
+                    <p>مشخصات اولیه و شناسه فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="name">
+                        نام فروشگاه
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="مثلاً فروشگاه نمونه"
+                           required
+                           maxlength="150"
+                           autocomplete="organization">
+
+                    <small>نامی که در پنل مدیریت نمایش داده می‌شود.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="slug">
+                        شناسه اختصاصی (Slug)
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="slug"
+                           name="slug"
+                           placeholder="example-shop"
+                           dir="ltr"
+                           required
+                           maxlength="100"
+                           autocomplete="off">
+
+                    <small>شناسه یکتای فروشگاه در سیستم.</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Owner Information -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div>
+                    <h3>اطلاعات مالک</h3>
+                    <p>اطلاعات تماس و مشخصات صاحب فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="owner_name">نام مالک</label>
+
+                    <input type="text"
+                           id="owner_name"
+                           name="owner_name"
+                           placeholder="نام و نام خانوادگی"
+                           maxlength="150"
+                           autocomplete="name">
+                </div>
+
+                <div class="form-field">
+                    <label for="owner_email">آدرس ایمیل</label>
+
+                    <input type="email"
+                           id="owner_email"
+                           name="owner_email"
+                           placeholder="owner@example.com"
+                           dir="ltr"
+                           maxlength="254"
+                           autocomplete="email">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Configuration -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+
+                <div>
+                    <h3>تنظیمات اولیه</h3>
+                    <p>تعیین وضعیت اولیه فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="status">
+                        وضعیت فروشگاه
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <select id="status" name="status" required>
+                        <option value="Active" selected>فعال</option>
+                        <option value="Inactive">غیرفعال</option>
+                    </select>
+
+                    <small>
+                        وضعیت فروشگاه پس از ثبت اولیه.
+                    </small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Actions -->
+        <div class="form-actions">
+
+            <a href="{{ url_for('admin.shops_list') }}"
+               class="btn btn-secondary">
+                انصراف
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check"></i>
+                ایجاد فروشگاه
+            </button>
+
+        </div>
+
+    </form>
+
 </div>
+
 {% endblock %}
