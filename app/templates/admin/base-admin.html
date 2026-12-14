@@ -6,534 +6,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}پنل مدیریت{% endblock %} | ShopPilot Management</title>
-
     <meta name="theme-color" content="#111714">
+    <meta name="description" content="ShopPilot Management System">
 
-    <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Icons -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <style>
-        :root {
-            --bg: #0e1310;
-            --surface: #151c18;
-            --surface-hover: #1c2720;
-            --surface-active: #203328;
-
-            --border: #26342b;
-
-            --primary: #38a169;
-            --primary-hover: #48b77b;
-            --primary-soft: rgba(56, 161, 105, .13);
-
-            --text: #edf4ef;
-            --text-secondary: #9aa99f;
-            --text-muted: #68786e;
-
-            --danger: #e05252;
-
-            --sidebar-width: 260px;
-            --sidebar-collapsed: 82px;
-
-            --radius: 12px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Vazirmatn', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-        }
-
-        /* =========================
-           Layout
-        ========================= */
-
-        .admin-layout {
-            min-height: 100vh;
-        }
-
-        /* =========================
-           Sidebar
-        ========================= */
-
-        .sidebar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: var(--sidebar-width);
-            background: var(--surface);
-            border-left: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
-            transition: width .25s ease, transform .25s ease;
-            overflow: hidden;
-        }
-
-        .sidebar-header {
-            height: 76px;
-            padding: 0 22px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid var(--border);
-            flex-shrink: 0;
-        }
-
-        .brand-logo {
-            width: 39px;
-            height: 39px;
-            background: linear-gradient(135deg, #38a169, #237c4b);
-            border-radius: 11px;
-            display: grid;
-            place-items: center;
-            color: white;
-            font-size: 19px;
-            flex-shrink: 0;
-        }
-
-        .brand-info {
-            min-width: 0;
-        }
-
-        .brand-name {
-            font-size: 15px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .brand-subtitle {
-            font-size: 10px;
-            color: var(--text-muted);
-            margin-top: 2px;
-            white-space: nowrap;
-        }
-
-        .sidebar-content {
-            padding: 20px 12px;
-            flex: 1;
-            overflow-y: auto;
-        }
-
-        .menu-label {
-            color: var(--text-muted);
-            font-size: 10px;
-            font-weight: 700;
-            padding: 0 13px;
-            margin: 12px 0 10px;
-            white-space: nowrap;
-        }
-
-        .menu-item {
-            min-height: 45px;
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 0 14px;
-            margin-bottom: 5px;
-            border-radius: 9px;
-            color: var(--text-secondary);
-            font-size: 12px;
-            font-weight: 500;
-            transition: .2s ease;
-            white-space: nowrap;
-        }
-
-        .menu-item i {
-            width: 19px;
-            text-align: center;
-            font-size: 15px;
-            flex-shrink: 0;
-        }
-
-        .menu-item:hover {
-            color: var(--text);
-            background: var(--surface-hover);
-        }
-
-        .menu-item.active {
-            color: #63d391;
-            background: var(--primary-soft);
-            font-weight: 700;
-        }
-
-        .menu-item.active i {
-            color: var(--primary);
-        }
-
-        .sidebar-footer {
-            padding: 15px 12px;
-            border-top: 1px solid var(--border);
-            flex-shrink: 0;
-        }
-
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 10px;
-            background: var(--bg);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .profile-avatar {
-            width: 36px;
-            height: 36px;
-            background: var(--surface-active);
-            color: #63d391;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .profile-info {
-            min-width: 0;
-        }
-
-        .profile-name {
-            font-size: 11px;
-            font-weight: 700;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .profile-role {
-            font-size: 10px;
-            color: var(--text-muted);
-            margin-top: 3px;
-        }
-
-        /* =========================
-           Main Content
-        ========================= */
-
-        .main-content {
-            margin-right: var(--sidebar-width);
-            min-height: 100vh;
-            transition: margin-right .25s ease;
-        }
-
-        /* =========================
-           Topbar
-        ========================= */
-
-        .topbar {
-            height: 76px;
-            padding: 0 30px;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 900;
-        }
-
-        .topbar-right,
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .page-heading h1 {
-            font-size: 16px;
-            font-weight: 800;
-        }
-
-        .page-heading p {
-            color: var(--text-muted);
-            font-size: 11px;
-            margin-top: 4px;
-        }
-
-        .topbar-date {
-            color: var(--text-secondary);
-            font-size: 11px;
-        }
-
-        .icon-button {
-            width: 38px;
-            height: 38px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg);
-            color: var(--text-secondary);
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .icon-button:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .mobile-menu-button {
-            display: none;
-        }
-
-        /* =========================
-           Page Content
-        ========================= */
-
-        .page-content {
-            padding: 28px 30px;
-            max-width: 1600px;
-            margin: auto;
-        }
-
-        .page-content-header {
-            margin-bottom: 24px;
-        }
-
-        .page-content-header h2 {
-            font-size: 19px;
-            font-weight: 800;
-        }
-
-        .page-content-header p {
-            font-size: 12px;
-            color: var(--text-secondary);
-            margin-top: 7px;
-        }
-
-        /* =========================
-           Flash Messages
-        ========================= */
-
-        .flash-container {
-            margin-bottom: 20px;
-        }
-
-        .flash-message {
-            padding: 13px 16px;
-            border-radius: 9px;
-            font-size: 12px;
-            margin-bottom: 9px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-        }
-
-        .flash-message.success {
-            border-color: rgba(56, 161, 105, .4);
-            color: #63d391;
-        }
-
-        .flash-message.error,
-        .flash-message.danger {
-            border-color: rgba(224, 82, 82, .4);
-            color: #ff7777;
-        }
-
-        .flash-message.warning {
-            border-color: rgba(234, 179, 8, .4);
-            color: #eab308;
-        }
-
-        .flash-message.info {
-            color: #80b8e8;
-        }
-
-        /* =========================
-           Footer
-        ========================= */
-
-        .admin-footer {
-            padding: 20px 30px;
-            color: var(--text-muted);
-            font-size: 10px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        /* =========================
-           Sidebar Collapsed
-        ========================= */
-
-        body.sidebar-collapsed .sidebar {
-            width: var(--sidebar-collapsed);
-        }
-
-        body.sidebar-collapsed .main-content {
-            margin-right: var(--sidebar-collapsed);
-        }
-
-        body.sidebar-collapsed .brand-info,
-        body.sidebar-collapsed .menu-label,
-        body.sidebar-collapsed .menu-item span,
-        body.sidebar-collapsed .profile-info {
-            display: none;
-        }
-
-        body.sidebar-collapsed .sidebar-header {
-            justify-content: center;
-            padding: 0;
-        }
-
-        body.sidebar-collapsed .menu-item {
-            justify-content: center;
-            padding: 0;
-        }
-
-        body.sidebar-collapsed .menu-item i {
-            font-size: 17px;
-        }
-
-        body.sidebar-collapsed .admin-profile {
-            justify-content: center;
-            padding: 8px 0;
-        }
-
-        /* =========================
-           Responsive
-        ========================= */
-
-        .sidebar-overlay {
-            display: none;
-        }
-
-        @media (max-width: 900px) {
-            .sidebar {
-                transform: translateX(100%);
-                width: var(--sidebar-width);
-            }
-
-            .sidebar.mobile-open {
-                transform: translateX(0);
-            }
-
-            .main-content {
-                margin-right: 0;
-            }
-
-            body.sidebar-collapsed .main-content {
-                margin-right: 0;
-            }
-
-            body.sidebar-collapsed .sidebar {
-                width: var(--sidebar-width);
-            }
-
-            body.sidebar-collapsed .brand-info,
-            body.sidebar-collapsed .menu-label,
-            body.sidebar-collapsed .menu-item span,
-            body.sidebar-collapsed .profile-info {
-                display: initial;
-            }
-
-            body.sidebar-collapsed .sidebar-header {
-                justify-content: flex-start;
-                padding: 0 22px;
-            }
-
-            body.sidebar-collapsed .menu-item {
-                justify-content: flex-start;
-                padding: 0 14px;
-            }
-
-            body.sidebar-collapsed .admin-profile {
-                justify-content: flex-start;
-                padding: 10px;
-            }
-
-            .mobile-menu-button {
-                display: grid;
-            }
-
-            .sidebar-overlay.active {
-                display: block;
-                position: fixed;
-                inset: 0;
-                background: rgba(0, 0, 0, .6);
-                z-index: 999;
-            }
-
-            .topbar {
-                padding: 0 18px;
-            }
-
-            .page-content {
-                padding: 22px 18px;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .topbar-date {
-                display: none;
-            }
-
-            .page-heading h1 {
-                font-size: 14px;
-            }
-
-            .page-heading p {
-                font-size: 10px;
-            }
-
-            .page-content {
-                padding: 18px 14px;
-            }
-
-            .admin-footer {
-                padding: 18px 10px;
-            }
-        }
-    </style>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
 
     {% block extra_css %}{% endblock %}
 </head>
 
-<body>
+<body class="admin-body">
 
 <div class="admin-layout">
 
-    <!-- Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- =========================
-         Sidebar
-    ========================== -->
-
+    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-header">
 
-            <div class="brand-logo">
-                <i class="fa-solid fa-store"></i>
-            </div>
+            <a href="{{ url_for('admin.dashboard') }}" class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-store"></i>
+                </div>
 
-            <div class="brand-info">
-                <div class="brand-name">ShopPilot</div>
-                <div class="brand-subtitle">Management System</div>
-            </div>
+                <div class="brand-info">
+                    <strong>ShopPilot</strong>
+                    <span>Management System</span>
+                </div>
+            </a>
+
+            <button class="sidebar-close icon-button"
+                    id="sidebarClose"
+                    type="button"
+                    aria-label="بستن منو">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
         </div>
 
@@ -542,7 +58,8 @@
             <div class="menu-label">داشبورد</div>
 
             <a href="{{ url_for('admin.dashboard') }}"
-            class="menu-item {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.dashboard' %}active{% endif %}"
+               title="نمای کلی">
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>نمای کلی</span>
             </a>
@@ -550,13 +67,15 @@
             <div class="menu-label">مدیریت فروشگاه‌ها</div>
 
             <a href="{{ url_for('admin.shops_list') }}"
-            class="menu-item {% if request.endpoint in ['admin.shops_list', 'admin.create_shop'] %}active{% endif %}">
+               class="menu-item {% if request.endpoint in ['admin.shops_list', 'admin.create_shop'] %}active{% endif %}"
+               title="فروشگاه‌ها">
                 <i class="fa-solid fa-store"></i>
                 <span>فروشگاه‌ها</span>
             </a>
 
             <a href="{{ url_for('admin.requests_list') }}"
-            class="menu-item {% if request.endpoint == 'admin.requests_list' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.requests_list' %}active{% endif %}"
+               title="درخواست‌های ثبت فروشگاه">
                 <i class="fa-solid fa-inbox"></i>
                 <span>درخواست‌های ثبت فروشگاه</span>
             </a>
@@ -564,13 +83,15 @@
             <div class="menu-label">زیرساخت و پشتیبانی</div>
 
             <a href="{{ url_for('admin.hosting_list') }}"
-            class="menu-item {% if request.endpoint == 'admin.hosting_list' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.hosting_list' %}active{% endif %}"
+               title="مدیریت هاستینگ">
                 <i class="fa-solid fa-server"></i>
                 <span>مدیریت هاستینگ</span>
             </a>
 
             <a href="{{ url_for('admin.backups_list') }}"
-            class="menu-item {% if request.endpoint == 'admin.backups_list' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.backups_list' %}active{% endif %}"
+               title="پشتیبان‌گیری">
                 <i class="fa-solid fa-database"></i>
                 <span>پشتیبان‌گیری</span>
             </a>
@@ -578,26 +99,29 @@
             <div class="menu-label">مدیریت سیستم</div>
 
             <a href="{{ url_for('admin.activities_list') }}"
-            class="menu-item {% if request.endpoint == 'admin.activities_list' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.activities_list' %}active{% endif %}"
+               title="گزارش فعالیت‌ها">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <span>گزارش فعالیت‌ها</span>
             </a>
 
             <a href="{{ url_for('admin.administrators_list') }}"
-            class="menu-item {% if request.endpoint == 'admin.administrators_list' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.administrators_list' %}active{% endif %}"
+               title="مدیران سیستم">
                 <i class="fa-solid fa-users-gear"></i>
                 <span>مدیران سیستم</span>
             </a>
 
             <a href="{{ url_for('admin.settings') }}"
-            class="menu-item {% if request.endpoint == 'admin.settings' %}active{% endif %}">
+               class="menu-item {% if request.endpoint == 'admin.settings' %}active{% endif %}"
+               title="تنظیمات سیستم">
                 <i class="fa-solid fa-gear"></i>
                 <span>تنظیمات سیستم</span>
             </a>
 
         </div>
 
-        <!-- Sidebar Footer -->
+        <!-- Profile -->
         <div class="sidebar-footer">
 
             <div class="admin-profile">
@@ -607,13 +131,13 @@
                 </div>
 
                 <div class="profile-info">
-                    <div class="profile-name">
+                    <strong class="profile-name">
                         {{ current_user.username if current_user.is_authenticated else 'Guest' }}
-                    </div>
+                    </strong>
 
-                    <div class="profile-role">
+                    <span class="profile-role">
                         {{ current_user.role if current_user.is_authenticated else 'Visitor' }}
-                    </div>
+                    </span>
                 </div>
 
             </div>
@@ -622,14 +146,10 @@
 
     </aside>
 
-    <!-- =========================
-         Main
-    ========================== -->
-
+    <!-- Main -->
     <main class="main-content">
 
         <!-- Topbar -->
-
         <header class="topbar">
 
             <div class="topbar-right">
@@ -644,7 +164,8 @@
                 <button class="icon-button desktop-sidebar-button"
                         id="sidebarToggle"
                         type="button"
-                        aria-label="جمع کردن سایدبار">
+                        aria-label="جمع کردن سایدبار"
+                        aria-expanded="true">
                     <i class="fa-solid fa-angles-right"></i>
                 </button>
 
@@ -657,24 +178,32 @@
 
             <div class="topbar-left">
 
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span>سیستم مدیریت</span>
+                </div>
+
                 <div class="topbar-date" id="currentDateTime"></div>
 
             </div>
 
         </header>
 
-        <!-- Page Content -->
-
+        <!-- Content -->
         <section class="page-content">
-
-            <!-- Flash Messages -->
 
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     <div class="flash-container">
                         {% for category, message in messages %}
-                            <div class="flash-message {{ category }}">
-                                {{ message }}
+                            <div class="flash-message {{ category }}" role="alert">
+                                <i class="fa-solid
+                                    {% if category == 'success' %}fa-circle-check
+                                    {% elif category in ['error', 'danger'] %}fa-circle-exclamation
+                                    {% elif category == 'warning' %}fa-triangle-exclamation
+                                    {% else %}fa-circle-info{% endif %}">
+                                </i>
+                                <span>{{ message }}</span>
                             </div>
                         {% endfor %}
                     </div>
@@ -685,83 +214,19 @@
 
         </section>
 
-        <!-- Footer -->
-
         <footer class="admin-footer">
-            ShopPilot Management
-            <span> | </span>
-            Developed by MTA
-            <span> | </span>
-            Copyright © 2026
+            <span>ShopPilot Management</span>
+            <span class="footer-separator">•</span>
+            <span>Developed by MTA</span>
+            <span class="footer-separator">•</span>
+            <span>Copyright © 2026</span>
         </footer>
 
     </main>
 
 </div>
 
-<!-- =========================
-     JavaScript
-========================== -->
-
-<script>
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('sidebarOverlay');
-
-    const mobileMenuButton = document.getElementById('mobileMenuButton');
-    const sidebarToggle = document.getElementById('sidebarToggle');
-
-    // Desktop Sidebar Toggle
-    sidebarToggle?.addEventListener('click', () => {
-        document.body.classList.toggle('sidebar-collapsed');
-
-        const collapsed = document.body.classList.contains('sidebar-collapsed');
-
-        localStorage.setItem('adminSidebarCollapsed', collapsed);
-    });
-
-    // Restore Desktop Sidebar State
-    if (window.innerWidth > 900) {
-        const savedState = localStorage.getItem('adminSidebarCollapsed');
-
-        if (savedState === 'true') {
-            document.body.classList.add('sidebar-collapsed');
-        }
-    }
-
-    // Mobile Sidebar
-    mobileMenuButton?.addEventListener('click', () => {
-        sidebar.classList.add('mobile-open');
-        overlay.classList.add('active');
-    });
-
-    function closeMobileSidebar() {
-        sidebar.classList.remove('mobile-open');
-        overlay.classList.remove('active');
-    }
-
-    overlay?.addEventListener('click', closeMobileSidebar);
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 900) {
-            closeMobileSidebar();
-        }
-    });
-
-    // Date and Time
-    function updateDateTime() {
-        const element = document.getElementById('currentDateTime');
-
-        if (!element) return;
-
-        element.textContent = new Intl.DateTimeFormat('fa-IR', {
-            dateStyle: 'medium',
-            timeStyle: 'short'
-        }).format(new Date());
-    }
-
-    updateDateTime();
-    setInterval(updateDateTime, 60000);
-</script>
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
 
 {% block extra_js %}{% endblock %}
 
