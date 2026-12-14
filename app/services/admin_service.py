@@ -1,12 +1,12 @@
 """Administrator management service for ShopPilot Management."""
 from flask import current_app
-from extensions import db
-from models.user import User
-from models.shop import Shop
-from models.hosting import HostingAccount
-from models.backup import Backup
-from models.activity_log import ActivityLog
-from models.store_request import StoreRequest
+from app.extensions import db
+from app.models.user import User
+from app.models.shop import Shop
+from app.models.hosting import HostingAccount
+from app.models.backup import Backup
+from app.models.activity_log import ActivityLog
+from app.models.store_request import StoreRequest
 
 
 def get_all_administrators():
