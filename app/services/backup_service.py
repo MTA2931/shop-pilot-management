@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from flask import current_app
 from app.extensions import db
-from models.backup import Backup
+from app.models.backup import Backup
 
 
 def create_backup(shop_id=None, hosting_account_id=None, backup_type="manual"):

@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from flask import current_app
 from app.extensions import db
-from models.activity_log import ActivityLog
+from app.models.activity_log import ActivityLog
 
 
 def create_activity(actor_id, action, target_type, target_id, description, ip_address=None):

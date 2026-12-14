@@ -1,9 +1,9 @@
 """Store request management service for ShopPilot Management."""
 from flask import current_app
 from app.extensions import db
-from models.store_request import StoreRequest
-from models.activity_log import ActivityLog
-from models.shop import Shop
+from app.models.store_request import StoreRequest
+from app.models.activity_log import ActivityLog
+from app.models.shop import Shop
 
 
 def submit_store_request(form_data):
