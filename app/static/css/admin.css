@@ -2480,6 +2480,153 @@ body.modal-open {
 
 }
 
+/* =========================================================
+   Hosting Management — Index
+   ========================================================= */
+
+.hosting-page {
+    padding-bottom: 32px;
+}
+
+.hosting-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.hosting-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 19px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: border-color .2s ease,
+                transform .2s ease;
+}
+
+.hosting-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-border);
+}
+
+.hosting-stat-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.hosting-stat-icon.success {
+    color: var(--success);
+    background: var(--success-soft);
+}
+
+.hosting-stat-icon.danger {
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.hosting-stat-icon.warning {
+    color: var(--warning);
+    background: var(--warning-soft);
+}
+
+.hosting-stat-icon.neutral {
+    color: var(--text-secondary);
+    background: var(--surface-hover);
+}
+
+.hosting-stat-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.hosting-stat-card span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.hosting-stat-card strong {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.hosting-shop-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hosting-shop-info small {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.hosting-table {
+    min-width: 760px;
+}
+
+.hosting-table .domain-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hosting-table .domain-value i {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.hosting-table .table-action {
+    justify-content: center;
+}
+
+/* Hosting Responsive */
+
+@media (max-width: 1000px) {
+    .hosting-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hosting-stats {
+        gap: 10px;
+    }
+
+    .hosting-stat-card {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .hosting-stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .hosting-stat-card strong {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hosting-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Responsive */
 @media (max-width: 1100px) {
     .stats-grid {
