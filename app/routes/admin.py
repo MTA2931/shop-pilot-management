@@ -184,3 +184,18 @@ def requests_list():
         requests=requests,
         pagination=pagination,
     )
+
+
+@admin.route('/settings')
+@login_required
+@require_role('SUPER ADMIN', 'DEVELOPER')
+def settings():
+    """Settings page."""
+    from app.services.setting_service import get_all_settings
+
+    settings = get_all_settings()
+    return render_template(
+        'admin/settings/index.html',
+        title='Settings',
+        settings=settings,
+    )
