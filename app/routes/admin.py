@@ -1,7 +1,7 @@
 """Admin routes for ShopPilot Management."""
-from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask import Blueprint, render_template, request, flash, redirect, url_for, abort
 from flask_login import login_required, current_user
-from app import db
+from app.extensions import db
 from app.models.user import User
 from app.models.shop import Shop
 from app.models.hosting import HostingAccount
@@ -24,7 +24,7 @@ admin = Blueprint('admin', __name__, url_prefix='/admin')
 def dashboard():
     """Admin dashboard."""
     if not current_user.has_permission('view_dashboard'):
-        from flask import abort(403)
+        abort(403)
 
     total_stores = Shop.query.count()
     active_stores = Shop.query.filter_by(status='Active').count()
