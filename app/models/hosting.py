@@ -23,9 +23,8 @@ class HostingAccount(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     updated_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 
-    # Relationships
-    backup_records = db.relationship('Backup', backref='hosting_account', lazy='dynamic')
-    activity_logs = db.relationship('ActivityLog', backref='hosting_account', lazy='dynamic')
+    # Relationships - use back_populates for explicit bidirectional control
+    backups = db.relationship('Backup', back_populates='hosting_account', lazy='select')
 
     def __repr__(self):
         return f'<Hosting {self.hosting_provider} - {self.shop.name if self.shop else "unknown"}>'
@@ -49,8 +48,8 @@ class HostingAccount(db.Model):
     @property
     def days_until_expiration(self):
         """Calculate days until hosting expiration."""
+        from datetime import date
         if self.hosting_expiration_date:
-            from datetime import date
             delta = self.hosting_expiration_date.date() - date.today()
             return delta.days
         return None
