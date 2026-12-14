@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from extensions import db
+from app.extensions import db
 
 
 class SystemSetting(db.Model):
