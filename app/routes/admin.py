@@ -165,3 +165,22 @@ def administrators_list():
         title='Administrators',
         users=users,
     )
+
+
+@admin.route('/requests')
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def requests_list():
+    """List store requests."""
+    from app.services.store_request_service import get_all_requests
+
+    page = request.args.get('page', 1, type=int)
+    per_page = 20
+    requests, pagination = get_all_requests(page=page, per_page=per_page)
+
+    return render_template(
+        'admin/requests/index.html',
+        title='Store Requests',
+        requests=requests,
+        pagination=pagination,
+    )
