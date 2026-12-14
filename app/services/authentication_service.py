@@ -1,7 +1,7 @@
 """Authentication service for ShopPilot Management."""
 from datetime import datetime, timezone
 from flask import current_app
-from app import db
+from app.extensions import db
 from app.models.user import User
 from app.models.activity_log import ActivityLog
 
