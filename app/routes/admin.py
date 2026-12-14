@@ -55,7 +55,6 @@ def dashboard():
         recent_activities=recent_activities,
     )
 
-@app.cli.command("init-admin")
 @login_required
 @require_role('SUPER ADMIN', 'DEVELOPER')
 def init_default_admin():
@@ -95,7 +94,6 @@ def init_default_admin():
     
     log = ActivityLog(
         actor_id=None,
-        action='init_default_admin',
         target_type='administrator',
         target_id=admin_user.id,
         description=f'Default administrator initialized: {username}',
