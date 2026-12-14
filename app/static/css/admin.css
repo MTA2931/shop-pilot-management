@@ -2627,6 +2627,165 @@ body.modal-open {
     }
 }
 
+/* =========================================
+   Users Management
+   ========================================= */
+
+.users-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.roles-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.roles-panel-header h3 {
+    color: var(--text);
+    font-size: 1rem;
+    margin: 0 0 0.4rem;
+}
+
+.roles-panel-header h3 i {
+    color: var(--primary);
+    margin-left: 0.5rem;
+}
+
+.roles-panel-header p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.role-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.role-card-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--surface-3);
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.role-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.role-card-content strong {
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.role-card-content span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-badge-admin {
+    color: var(--info);
+    background: var(--info-soft);
+}
+
+.role-badge-super-admin {
+    color: var(--warning);
+    background: var(--warning-soft);
+}
+
+.role-badge-developer {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.users-table th,
+.users-table td {
+    vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+    .roles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roles-panel {
+        padding: 1rem;
+    }
+
+    .user-cell {
+        gap: 0.5rem;
+    }
+}
+
 /* Responsive */
 @media (max-width: 1100px) {
     .stats-grid {
