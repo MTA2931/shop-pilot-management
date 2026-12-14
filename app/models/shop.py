@@ -25,9 +25,8 @@ class Shop(db.Model):
 
     # Relationships
     hosting_account = db.relationship('HostingAccount', backref='shop', uselist=False, cascade='all, delete-orphan')
-    backup_records = db.relationship('Backup', backref='shop', lazy='dynamic')
-    activity_logs = db.relationship('ActivityLog', backref='shop', lazy='dynamic')
-    store_requests = db.relationship('StoreRequest', backref='shop', lazy='dynamic')
+    # Use back_populates for explicit control over bidirectional relationships
+    backups = db.relationship('Backup', back_populates='shop', lazy='select')
 
     def __repr__(self):
         return f'<Shop {self.name} ({self.status})>'
