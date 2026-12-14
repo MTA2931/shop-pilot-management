@@ -38,7 +38,7 @@ def register_blueprints(app):
     from app.routes.public import public
     from app.routes.authentication import auth
     from app.routes.admin import admin
-    from app.routes.shops shops
+    from app.routes.shops import shops
     from app.routes.hosting import hosting
     from app.routes.backups import backups
     from app.routes.administrators import administrators
