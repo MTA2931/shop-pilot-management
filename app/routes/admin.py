@@ -108,3 +108,26 @@ def hosting_list():
         title='Hosting Status',
         shops=shops,
     )
+
+
+@admin.route('/backups')
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+def backups_list():
+    """List backups."""
+    from app.services.backup_service import get_all_backups
+
+    filters = {}
+    if request.args.get('status'):
+        filters['status'] = request.args.get('status')
+    if request.args.get('shop_id'):
+        filters['shop_id'] = int(request.args.get('shop_id'))
+
+    backups, pagination = get_all_backups(filters=filters)
+
+    return render_template(
+        'admin/backups/index.html',
+        title='Backups',
+        backups=backups,
+        current_filters=filters,
+    )
