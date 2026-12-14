@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %} تنظیمات - ShopPilot Management{% endblock %}
+{% block content %}
+<div class="container">
+    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-cog"></i> تنظیمات
+        </h2>
+    </div>
+
+    <div style="background: var(--sidebar); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <h3 style="color: var(--primary); margin-bottom: 1rem;">generalsettings</h3>
+        <p style="color: var(--text-secondary);">{{ description }}</p>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: var(--sidebar); color: var(--text);">
+                    <th style="padding: 0.5rem; text-align: right;">Setting</th>
+                    <th style="padding: 0.5rem; text-align: right;">Value</th>
+                    <th style="padding: 0.5rem; text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for setting in settings %}
+                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
+                    <td style="padding: 0.5rem;">{{ setting.key }}</td>
+                    <td style="padding: 0.5rem;">{{ setting.value }}</td>
+                    <td style="padding: 0.5rem;">
+                        <a href="#" style="color: var(--primary); font-size: 0.8rem;">ویرایش</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td style="padding: 2rem; text-align: center;" colspan="3">هیچ تنظیمregistered</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
