@@ -1,0 +1,180 @@
+
+{% extends "base.html" %}
+
+{% block title %}تماس با ما | ShopPilot{% endblock %}
+
+{% block meta_description %}
+از طریق راه‌های ارتباطی ShopPilot با ما در تماس باشید. برای پرسش‌ها، پیشنهادها و همکاری در کنار شما هستیم.
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero">
+    <div class="container">
+        <span class="section-badge">
+            <i class="fa-solid fa-headset"></i>
+            ارتباط با ShopPilot
+        </span>
+
+        <h1>
+            همیشه برای ارتباط
+            <span>در دسترس هستیم.</span>
+        </h1>
+
+        <p>
+            سؤالی درباره ShopPilot دارید؟ به دنبال همکاری هستید؟
+            یا می‌خواهید پیشنهاد خود را با ما به اشتراک بگذارید؟
+            از راه‌های زیر با ما ارتباط برقرار کنید.
+        </p>
+    </div>
+</section>
+
+
+<section class="contact-main section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-badge">راه‌های ارتباطی</span>
+            <h2>از این مسیرها با ما در ارتباط باشید</h2>
+            <p>
+                ما برای دریافت پرسش‌ها، پیشنهادها و درخواست‌های همکاری آماده‌ایم.
+            </p>
+        </div>
+
+        <div class="contact-cards">
+
+            <article class="contact-card">
+                <div class="contact-card-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <h3>ایمیل</h3>
+
+                <p>
+                    برای مکاتبات رسمی، پرسش‌ها و پیشنهادهای خود از ایمیل استفاده کنید.
+                </p>
+
+                <a href="mailto:toutounchimani@gmail.com" class="contact-card-link">
+                    ایمیل به ما
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </article>
+
+
+            <article class="contact-card">
+                <div class="contact-card-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+
+                <h3>وب‌سایت</h3>
+
+                <p>
+                    با امکانات، ویژگی‌ها و نحوه عملکرد پلتفرم ShopPilot آشنا شوید.
+                </p>
+
+                <a href="{{ url_for('public.home') }}" class="contact-card-link">
+                    صفحه اصلی ShopPilot
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </article>
+
+
+            <article class="contact-card">
+                <div class="contact-card-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <h3>درخواست فروشگاه</h3>
+
+                <p>
+                    اگر قصد دارید فروشگاه خود را با ShopPilot راه‌اندازی کنید، درخواست خود را ثبت کنید.
+                </p>
+
+                <a href="{{ url_for('public.request_store') }}" class="contact-card-link">
+                    درخواست ایجاد فروشگاه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="contact-info-section section-padding">
+    <div class="container">
+        <div class="contact-info-box">
+
+            <div class="contact-info-content">
+                <span class="section-badge">ارتباط و پشتیبانی</span>
+
+                <h2>نظرات شما برای ما ارزشمند است.</h2>
+
+                <p>
+                    ShopPilot با هدف ساده‌تر کردن مدیریت فروشگاه‌های آنلاین توسعه داده می‌شود.
+                    نظرات، پیشنهادها و بازخوردهای شما می‌توانند به بهتر شدن این پلتفرم کمک کنند.
+                </p>
+
+                <div class="contact-info-points">
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        دریافت پیشنهادها و بازخوردها
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        بررسی درخواست‌های همکاری
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        پاسخ‌گویی به پرسش‌های کاربران
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-info-visual">
+                <div class="contact-visual-circle">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <span class="contact-visual-dot dot-one"></span>
+                <span class="contact-visual-dot dot-two"></span>
+                <span class="contact-visual-dot dot-three"></span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="contact-bottom section-padding">
+    <div class="container">
+        <div class="contact-bottom-content">
+            <span class="section-badge">شروع همکاری</span>
+
+            <h2>آماده‌اید فروشگاه خود را مدیریت کنید؟</h2>
+
+            <p>
+                با ShopPilot ابزارهای موردنیاز مدیریت فروشگاه خود را در یک محیط یکپارچه داشته باشید.
+            </p>
+
+            <div class="contact-bottom-actions">
+                <a href="{{ url_for('public.request_store') }}" class="btn btn-primary">
+                    درخواست ایجاد فروشگاه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <a href="{{ url_for('public.features') }}" class="btn btn-outline">
+                    مشاهده امکانات
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+{% endblock %}

@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% block title %}امکانات ShopPilot | مدیریت هوشمند فروشگاه{% endblock %}
+
+{% block meta_description %}
+با امکانات ShopPilot فروشگاه آنلاین خود را مدیریت کنید؛ از سفارش‌ها و محصولات تا مشتریان، موجودی، گزارش‌ها و تنظیمات.
+{% endblock %}
+
+{% block content %}
+
+<section class="features-hero">
+    <div class="container">
+        <div class="features-hero-content">
+            <span class="section-badge">
+                <i class="fa-solid fa-layer-group"></i>
+                امکانات پلتفرم
+            </span>
+
+            <h1>
+                تمام ابزارهای موردنیاز
+                <span>برای مدیریت فروشگاه</span>
+            </h1>
+
+            <p>
+                ShopPilot مجموعه‌ای از ابزارهای کاربردی را در اختیار شما قرار می‌دهد
+                تا بتوانید بخش‌های مختلف کسب‌وکار خود را از یک محیط یکپارچه مدیریت کنید.
+            </p>
+
+            <div class="features-hero-actions">
+                <a href="{{ url_for('public.request_store') }}" class="btn btn-primary">
+                    <i class="fa-solid fa-rocket"></i>
+                    درخواست ایجاد فروشگاه
+                </a>
+
+                <a href="{{ url_for('public.how_it_works') }}" class="btn btn-outline">
+                    نحوه عملکرد
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="features-hero-visual">
+            <div class="features-visual-card">
+                <div class="visual-card-header">
+                    <div class="visual-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span>ShopPilot Dashboard</span>
+                </div>
+
+                <div class="visual-card-body">
+                    <div class="visual-sidebar">
+                        <span class="active"><i class="fa-solid fa-chart-pie"></i></span>
+                        <span><i class="fa-solid fa-box"></i></span>
+                        <span><i class="fa-solid fa-cart-shopping"></i></span>
+                        <span><i class="fa-solid fa-users"></i></span>
+                        <span><i class="fa-solid fa-gear"></i></span>
+                    </div>
+
+                    <div class="visual-dashboard">
+                        <div class="visual-dashboard-title">
+                            <div>
+                                <small>داشبورد مدیریت</small>
+                                <strong>نمای کلی فروشگاه</strong>
+                            </div>
+                            <span class="visual-status"></span>
+                        </div>
+
+                        <div class="visual-stats">
+                            <div><small>محصولات</small><strong>۱۲۸</strong></div>
+                            <div><small>سفارش‌ها</small><strong>۸۴</strong></div>
+                        </div>
+
+                        <div class="visual-chart">
+                            <div class="chart-bars">
+                                {% for height in [35, 55, 42, 75, 58, 90, 68] %}
+                                <span style="height: {{ height }}%"></span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="visual-progress">
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-feature floating-feature-one">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>مدیریت متمرکز</span>
+            </div>
+
+            <div class="floating-feature floating-feature-two">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>گزارش‌گیری</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="features-overview section-padding">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-badge">یک پلتفرم، ابزارهای متنوع</span>
+            <h2>مدیریت ساده‌تر، کنترل بیشتر</h2>
+            <p>
+                ابزارهای ShopPilot برای پوشش نیازهای اصلی مدیریت یک فروشگاه آنلاین طراحی شده‌اند.
+            </p>
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-box-open"></i></div>
+                <h3>مدیریت محصولات</h3>
+                <p>اطلاعات محصولات، قیمت‌ها، کد کالا و موجودی را در یک محیط منظم مدیریت کنید.</p>
+                <span class="feature-number">01</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>مدیریت سفارش‌ها</h3>
+                <p>سفارش‌های مشتریان را ثبت، بررسی و بر اساس وضعیت آن‌ها پیگیری کنید.</p>
+                <span class="feature-number">02</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>مدیریت مشتریان</h3>
+                <p>اطلاعات مشتریان و سوابق مرتبط با سفارش‌های آن‌ها را سازمان‌دهی کنید.</p>
+                <span class="feature-number">03</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-warehouse"></i></div>
+                <h3>کنترل موجودی</h3>
+                <p>موجودی کالاها را بررسی کنید و برای رسیدن به حداقل موجودی هشدار داشته باشید.</p>
+                <span class="feature-number">04</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-column"></i></div>
+                <h3>گزارش‌ها و آمار</h3>
+                <p>اطلاعات عملکرد فروشگاه را برای بررسی بهتر وضعیت کسب‌وکار مشاهده کنید.</p>
+                <span class="feature-number">05</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <h3>تاریخچه فعالیت‌ها</h3>
+                <p>فعالیت‌های ثبت‌شده در سیستم را برای پیگیری و بررسی تغییرات مشاهده کنید.</p>
+                <span class="feature-number">06</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+                <h3>تنظیمات فروشگاه</h3>
+                <p>تنظیمات و اطلاعات موردنیاز فروشگاه را از طریق پنل مدیریتی کنترل کنید.</p>
+                <span class="feature-number">07</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+                <h3>مدیریت پشتیبان‌گیری</h3>
+                <p>امکان مدیریت فرایندهای تهیه نسخه پشتیبان از اطلاعات فروشگاه.</p>
+                <span class="feature-number">08</span>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+                <h3>مدیریت دسترسی‌ها</h3>
+                <p>امکان کنترل دسترسی کاربران و مدیریت بخش‌های مختلف سیستم بر اساس سطح دسترسی.</p>
+                <span class="feature-number">09</span>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="features-workflow section-padding">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-badge">ساختار یکپارچه</span>
+            <h2>همه‌چیز در یک مسیر مشخص</h2>
+            <p>
+                بخش‌های مختلف فروشگاه در کنار یکدیگر کار می‌کنند تا مدیریت عملیات روزانه ساده‌تر شود.
+            </p>
+        </div>
+
+        <div class="workflow-grid">
+            <div class="workflow-item">
+                <div class="workflow-icon"><i class="fa-solid fa-box"></i></div>
+                <h3>محصولات</h3>
+                <p>ثبت و مدیریت کالاها</p>
+            </div>
+
+            <div class="workflow-connector"><i class="fa-solid fa-arrow-left"></i></div>
+
+            <div class="workflow-item">
+                <div class="workflow-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>سفارش‌ها</h3>
+                <p>ثبت و پردازش سفارش</p>
+            </div>
+
+            <div class="workflow-connector"><i class="fa-solid fa-arrow-left"></i></div>
+
+            <div class="workflow-item">
+                <div class="workflow-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>مشتریان</h3>
+                <p>مدیریت اطلاعات مشتری</p>
+            </div>
+
+            <div class="workflow-connector"><i class="fa-solid fa-arrow-left"></i></div>
+
+            <div class="workflow-item">
+                <div class="workflow-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>گزارش‌ها</h3>
+                <p>بررسی عملکرد فروشگاه</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="features-security section-padding">
+    <div class="container">
+        <div class="security-content">
+            <div class="security-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <span class="section-badge">امنیت و کنترل</span>
+                <h2>مدیریت با توجه به امنیت اطلاعات</h2>
+                <p>
+                    امنیت و کنترل دسترسی از بخش‌های مهم طراحی ShopPilot هستند.
+                    ساختار احراز هویت، محدودسازی درخواست‌ها و محافظت از فرم‌ها
+                    برای کمک به ایمن‌تر شدن محیط مدیریتی در نظر گرفته شده‌اند.
+                </p>
+            </div>
+        </div>
+
+        <div class="security-points">
+            <div><i class="fa-solid fa-check"></i> احراز هویت کاربران</div>
+            <div><i class="fa-solid fa-check"></i> محافظت CSRF از فرم‌ها</div>
+            <div><i class="fa-solid fa-check"></i> محدودسازی درخواست‌ها</div>
+            <div><i class="fa-solid fa-check"></i> کنترل دسترسی‌ها</div>
+        </div>
+    </div>
+</section>
+
+
+<section class="features-cta section-padding">
+    <div class="container">
+        <div class="features-cta-content">
+            <span class="section-badge">شروع همکاری</span>
+            <h2>آماده مدیریت بهتر فروشگاه خود هستید؟</h2>
+            <p>
+                با ShopPilot مسیر مدیریت فروشگاه خود را ساده‌تر و منظم‌تر کنید.
+            </p>
+
+            <a href="{{ url_for('public.request_store') }}" class="btn btn-primary">
+                درخواست ایجاد فروشگاه
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/features.css') }}">
+{% endblock %}
