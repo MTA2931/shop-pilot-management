@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}403 | دسترسی غیرمجاز{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-card">
+        <div class="error-illustration error-403">
+            <i class="fa-solid fa-lock"></i>
+            <span>403</span>
+        </div>
+
+        <span class="error-badge">دسترسی محدود شده است</span>
+
+        <h1>شما اجازه دسترسی به این صفحه را ندارید.</h1>
+
+        <p>
+            دسترسی به این بخش برای حساب کاربری شما مجاز نیست.
+            در صورت نیاز، با مدیر سیستم تماس بگیرید.
+        </p>
+
+        <div class="error-actions">
+            <a href="{{ url_for('public.home') }}" class="btn btn-primary">
+                <i class="fa-solid fa-house"></i>
+                بازگشت به صفحه اصلی
+            </a>
+
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                خروج از حساب
+            </a>
+            {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                ورود به حساب
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="error-code">ERROR CODE: 403</div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/errors.css') }}">
+{% endblock %}
