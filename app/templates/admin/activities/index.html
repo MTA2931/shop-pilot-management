@@ -1,44 +1,97 @@
+
 {% extends "admin/base-admin.html" %}
-{% block title %} فعالیت‌ها - ShopPilot Management{% endblock %}
+
+{% block title %}مدیریت فعالیت‌ها | ShopPilot Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/management.css') }}">
+{% endblock %}
+
 {% block content %}
-<div class="container">
-    <div style="background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
-            <i class="fa-solid fa-clock"></i> مدیریت فعالیت‌ها
-        </h2>
+<div class="management-page">
+
+    <div class="management-header">
+        <div class="management-heading">
+            <div class="management-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+                <h1>گزارش فعالیت‌ها</h1>
+                <p>مشاهده و بررسی رویدادها و فعالیت‌های ثبت‌شده در سیستم</p>
+            </div>
+        </div>
+
+        <div class="header-counter">
+            <span>تعداد فعالیت‌ها</span>
+            <strong>{{ activities|length }}</strong>
+        </div>
     </div>
 
-    {% if activities|length > 0 %}
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: var(--sidebar); color: var(--text);">
-                    <th style="padding: 0.5rem; text-align: right;">نوع</th>
-                    <th style="padding: 0.5rem; text-align: right;">Target</th>
-                    <th style="padding: 0.5rem; text-align: right;">Description</th>
-                    <th style="padding: 0.5rem; text-align: right;">تاریخ</th>
-                    <th style="padding: 0.5rem; text-align: right;">steps</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for activity in activities %}
-                <tr style="background: var(--card); border-bottom: 1px solid var(--border);">
-                    <td style="padding: 0.5rem;">{{ activity.action }}</td>
-                    <td style="padding: 0.5rem;">{{ activity.target_type }}</td>
-                    <td style="padding: 0.5rem;">{{ activity.description }}</td>
-                    <td style="padding: 0.5rem;">{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if hasattr(activity, 'timestamp') else 'N/A' }}</td>
-                    <td style="padding: 0.5rem;">
-                        <a href="#" style="color: var(--primary); font-size: 0.8rem;">ببین</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="management-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>آخرین فعالیت‌ها</h2>
+                <p>تاریخچه عملیات انجام‌شده در ShopPilot</p>
+            </div>
+            <span class="panel-count">{{ activities|length }} مورد</span>
+        </div>
+
+        {% if activities %}
+        <div class="table-wrapper">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>نوع عملیات</th>
+                        <th>موضوع</th>
+                        <th>توضیحات</th>
+                        <th>زمان ثبت</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for activity in activities %}
+                    <tr>
+                        <td>
+                            <span class="activity-type">
+                                <i class="fa-solid fa-bolt"></i>
+                                {{ activity.action or 'نامشخص' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="table-primary-text">
+                                {{ activity.target_type or 'نامشخص' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="table-description">
+                                {{ activity.description or 'بدون توضیحات' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="date-value" dir="ltr">
+                                {{ activity.timestamp.strftime('%Y-%m-%d %H:%M') if activity.timestamp else 'ثبت نشده' }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <h3>هنوز فعالیتی ثبت نشده است</h3>
+            <p>پس از انجام عملیات در سیستم، گزارش آن در این قسمت نمایش داده می‌شود.</p>
+        </div>
+        {% endif %}
+
     </div>
-    {% else %}
-    <div style="color: var(--text-secondary); padding: 2rem; text-align: center;">
-        هیچ فعالیتregistered
-    </div>
-    {% endif %}
 </div>
 {% endblock %}
