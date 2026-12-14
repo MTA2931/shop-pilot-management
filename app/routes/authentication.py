@@ -1,9 +1,6 @@
 """Authentication routes for ShopPilot Management."""
 from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_user, logout_user, login_required, current_user
-from app import db
-from app.extensions import app
-from app.models.user import User
 from app.services.authentication_service import authenticate_user
 from app.forms import LoginForm
 
