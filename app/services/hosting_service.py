@@ -57,7 +57,6 @@ def create_hosting_for_shop(shop_id, form_data, admin_user):
     db.session.commit()
     return hosting
 
-
 def create_hosting(form_data, admin_user):
     """Create a hosting account with optional domain information."""
 
@@ -73,7 +72,7 @@ def create_hosting(form_data, admin_user):
         value = (value or '').strip()
         return int(value) if value else default
 
-    shop_id = parse_int(form_data.get('shop_id'))
+    shop_id = form_data.get("shop_id", type=int)
 
     if not shop_id:
         raise ValueError('لطفاً یک فروشگاه انتخاب کنید.')
