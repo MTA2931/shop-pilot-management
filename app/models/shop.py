@@ -24,7 +24,7 @@ class Shop(db.Model):
     updated_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 
     # Relationships
-    hosting_account = db.relationship('HostingAccount', backref='shop', uselist=False, cascade='all, delete-orphan')
+    hosting_account = db.relationship('HostingAccount', back_populates='shop', uselist=False, cascade='all, delete-orphan')
     # Use back_populates for explicit control over bidirectional relationships
     backups = db.relationship('Backup', back_populates='shop', lazy='select')
 
