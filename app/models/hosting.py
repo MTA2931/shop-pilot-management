@@ -72,6 +72,7 @@ class HostingAccount(db.Model):
 
     # Relationships
     domains = db.relationship('Domain', back_populates='hosting', cascade='all, delete-orphan', lazy='select')
+    backups = db.relationship('Backup', back_populates='hosting_account', lazy='select')
 
     def __repr__(self):
         return f'<Hosting {self.hosting_name} - {self.shop.name if self.shop else "unknown"}>'
