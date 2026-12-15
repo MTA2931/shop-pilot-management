@@ -64,6 +64,15 @@ def developer_user(app):
 
 
 @pytest.fixture
-def super_admin_user(app):
-    with app.app_context():
-        return User.query.filter_by(role='SUPER ADMIN').first()
+def shop_fixture(app, db):
+    """Create a test shop."""
+    from app.models.shop import Shop
+    shop = Shop(
+        name='Test Shop',
+        slug='test-shop',
+        website_url='https://test-shop.shoppilot-management.local',
+        status='Active'
+    )
+    db.session.add(shop)
+    db.session.commit()
+    return shop
