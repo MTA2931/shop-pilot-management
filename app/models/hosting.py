@@ -74,7 +74,7 @@ class HostingAccount(db.Model):
     domains = db.relationship('Domain', back_populates='hosting', cascade='all, delete-orphan', lazy='select')
 
     def __repr__(self):
-        return f'<Hosting {self.hosting_name} - {self.shop.name if self.shop else "unknown"}>
+        return f'<Hosting {self.hosting_name} - {self.shop.name if self.shop else "unknown"}>'
 
     # Properties for status checking
     @property
