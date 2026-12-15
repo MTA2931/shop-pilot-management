@@ -221,6 +221,32 @@ def hosting_detail(shop_id):
         hosting_accounts=hosting_accounts,
     )
 
+@admin.route('/hosting/create', methods=['GET', 'POST'])
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+@require_permission('create_hosting')
+def create_hosting():
+    """Create a new hosting account."""
+    from app.services.hosting_service import create_hosting
+
+    shops = Shop.query.all()
+
+    if request.method == 'POST':
+        try:
+            hosting = create_hosting(request.form, current_user)
+            flash(f'Account hosting "{hosting.hosting_name}" created successfully.', 'success')
+            return redirect(url_for('admin.hosting_list'))
+        except ValueError as e:
+            flash(str(e), 'error')
+        except Exception as e:
+            flash(f'Error creating hosting account: {str(e)}', 'error')
+
+    return render_template(
+        'admin/hosting/create.html',
+        title='Create Hosting Account',
+        shops=shops,
+    )
+
 
 @admin.route('/backups')
 @login_required
