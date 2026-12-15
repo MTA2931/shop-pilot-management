@@ -244,19 +244,415 @@ def create_hosting():
     )
 
 
+def _parse_form_date(value):
+    """Convert an HTML date/datetime value into a Python datetime."""
+    value = (value or "").strip()
+
+    if not value:
+        return None
+
+    for date_format in ("%Y-%m-%d", "%Y-%m-%dT%H:%M"):
+        try:
+            return datetime.strptime(value, date_format)
+        except ValueError:
+            continue
+
+    raise ValueError(f"Invalid date format: {value}")
+
+def _form_bool(value):
+    """Convert checkbox values to booleans."""
+    return str(value or "").lower() in ("1", "true", "on", "yes")
+
+def _form_int(form, key, default=None):
+    """Safely convert an optional form field to integer."""
+    value = (form.get(key) or "").strip()
+
+    if not value:
+        return default
+
+    try:
+        return int(value)
+    except ValueError:
+        raise ValueError(f"مقدار فیلد {key} باید عددی باشد.")
+
+@admin.route('/hosting/<int:hosting_id>/edit', methods=['GET', 'POST'])
+@login_required
+@require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
+@require_permission('update_hosting')
+def edit_hosting(hosting_id):
+    """Edit a hosting account and its associated domains."""
+
+    hosting = HostingAccount.query.get_or_404(hosting_id)
+    shops = Shop.query.order_by(Shop.name.asc()).all()
+
+    if request.method == 'POST':
+        try:
+            form = request.form
+
+            # -----------------------------------------
+            # Validate shop
+            # -----------------------------------------
+            shop_id = _form_int(form, 'shop_id')
+
+            if not shop_id:
+                raise ValueError('لطفاً یک فروشگاه انتخاب کنید.')
+
+            shop = Shop.query.get(shop_id)
+
+            if not shop:
+                raise ValueError('فروشگاه انتخاب‌شده وجود ندارد.')
+
+            existing_hosting = HostingAccount.query.filter(
+                HostingAccount.shop_id == shop_id,
+                HostingAccount.id != hosting.id
+            ).first()
+
+            if existing_hosting:
+                raise ValueError(
+                    'این فروشگاه قبلاً یک حساب هاستینگ دارد.'
+                )
+
+            # -----------------------------------------
+            # Required fields
+            # -----------------------------------------
+            required_fields = {
+                'hosting_name': 'نام هاست',
+                'hosting_provider': 'ارائه‌دهنده هاست',
+                'hosting_type': 'نوع هاست',
+                'server_operating_system': 'سیستم‌عامل سرور',
+            }
+
+            for field, label in required_fields.items():
+                if not (form.get(field) or '').strip():
+                    raise ValueError(f'فیلد {label} الزامی است.')
+
+            # -----------------------------------------
+            # Hosting information
+            # -----------------------------------------
+            hosting.shop_id = shop_id
+
+            string_fields = [
+                'hosting_name',
+                'hosting_provider',
+                'hosting_type',
+                'server_operating_system',
+                'server_location',
+                'server_ip',
+                'hostname',
+                'control_panel',
+                'control_panel_url',
+                'package_name',
+                'primary_domain',
+                'billing_cycle',
+                'currency',
+                'payment_status',
+                'invoice_reference',
+                'hosting_panel_url',
+                'panel_username',
+                'ftp_host',
+                'ftp_port',
+                'ssh_port',
+                'status',
+            ]
+
+            for field in string_fields:
+                if field in form:
+                    value = (form.get(field) or '').strip()
+                    setattr(hosting, field, value or None)
+
+            text_fields = [
+                'additional_features_notes',
+                'payment_notes',
+                'access_notes',
+                'hosting_notes',
+            ]
+
+            for field in text_fields:
+                if field in form:
+                    setattr(hosting, field, form.get(field) or None)
+
+            # -----------------------------------------
+            # Numeric fields
+            # -----------------------------------------
+            numeric_fields = {
+                'disk_space_gb': 0,
+                'bandwidth_gb': 0,
+                'ram_gb': 0,
+                'cpu_cores': 1,
+                'websites_allowed': 1,
+                'databases_allowed': 1,
+                'email_accounts_allowed': 1,
+                'daily_traffic_limit_gb': None,
+                'price': None,
+            }
+
+            for field, default in numeric_fields.items():
+                if field in form:
+                    setattr(
+                        hosting,
+                        field,
+                        _form_int(form, field, default)
+                    )
+
+            # -----------------------------------------
+            # Boolean fields
+            # -----------------------------------------
+            boolean_fields = [
+                'ssl_included',
+                'backup_included',
+                'renewal_enabled',
+                'ssh_enabled',
+            ]
+
+            for field in boolean_fields:
+                setattr(hosting, field, _form_bool(form.get(field)))
+
+            # -----------------------------------------
+            # Hosting dates
+            # -----------------------------------------
+            date_fields = [
+                'purchase_date',
+                'activation_date',
+                'expiration_date',
+                'next_renewal_date',
+            ]
+
+            for field in date_fields:
+                if field in form:
+                    setattr(
+                        hosting,
+                        field,
+                        _parse_form_date(form.get(field))
+                    )
+
+            # -----------------------------------------
+            # Existing domains: update or delete
+            # -----------------------------------------
+            domain_ids = form.getlist('domain_id[]')
+            deleted_domain_ids = set(form.getlist('delete_domain[]'))
+
+            existing_domains = {
+                str(domain.id): domain
+                for domain in hosting.domains
+            }
+
+            for domain_id in domain_ids:
+                domain = existing_domains.get(str(domain_id))
+
+                # Never modify a domain belonging to another hosting.
+                if not domain:
+                    raise ValueError(
+                        'یکی از دامنه‌های ارسالی متعلق به این هاست نیست.'
+                    )
+
+                if str(domain.id) in deleted_domain_ids:
+                    db.session.delete(domain)
+                    continue
+
+                # Locate corresponding form-array index.
+                index = domain_ids.index(domain_id)
+
+                def existing_value(field):
+                    values = form.getlist(field)
+                    return values[index] if index < len(values) else ''
+
+                domain.domain_name = existing_value(
+                    'domain_name[]'
+                ).strip()
+
+                domain.domain_type = existing_value(
+                    'domain_type[]'
+                ).strip()
+
+                if not domain.domain_name or not domain.domain_type:
+                    raise ValueError(
+                        'نام و نوع دامنه الزامی است.'
+                    )
+
+                domain.registrar = existing_value(
+                    'registrar[]'
+                ).strip() or None
+
+                domain.domain_owner = existing_value(
+                    'domain_owner[]'
+                ).strip() or None
+
+                domain.nic_handle = existing_value(
+                    'nic_handle[]'
+                ).strip() or None
+
+                domain.registration_date = _parse_form_date(
+                    existing_value('registration_date[]')
+                )
+
+                domain.expiration_date = _parse_form_date(
+                    existing_value('domain_expiration_date[]')
+                )
+
+                domain.status = existing_value(
+                    'domain_status[]'
+                ).strip() or 'Active'
+
+                domain.nameserver_1 = existing_value(
+                    'nameserver_1[]'
+                ).strip() or None
+
+                domain.nameserver_2 = existing_value(
+                    'nameserver_2[]'
+                ).strip() or None
+
+                domain.dns_notes = existing_value(
+                    'dns_notes[]'
+                ) or None
+
+                domain.auto_renewal = _form_bool(
+                    form.get(f'auto_renewal_{domain.id}')
+                )
+
+            # -----------------------------------------
+            # New domains
+            # -----------------------------------------
+            new_domain_names = form.getlist('new_domain_name[]')
+            new_domain_types = form.getlist('new_domain_type[]')
+
+            new_fields = [
+                'new_registrar[]',
+                'new_domain_owner[]',
+                'new_nic_handle[]',
+                'new_registration_date[]',
+                'new_domain_expiration_date[]',
+                'new_domain_status[]',
+                'new_nameserver_1[]',
+                'new_nameserver_2[]',
+                'new_dns_notes[]',
+                'new_auto_renewal[]',
+            ]
+
+            new_values = {
+                field: form.getlist(field)
+                for field in new_fields
+            }
+
+            for index, name in enumerate(new_domain_names):
+                name = name.strip()
+
+                if not name:
+                    continue
+
+                def new_value(field):
+                    values = new_values[field]
+                    return values[index] if index < len(values) else ''
+
+                domain_type = (
+                    new_domain_types[index].strip()
+                    if index < len(new_domain_types)
+                    else ''
+                )
+
+                if not domain_type:
+                    raise ValueError(
+                        f'نوع دامنه {name} مشخص نشده است.'
+                    )
+
+                allowed_types = {
+                    'ir', 'com', 'net', 'org', 'de', 'io', 'other'
+                }
+
+                if domain_type not in allowed_types:
+                    raise ValueError(
+                        f'نوع دامنه {domain_type} معتبر نیست.'
+                    )
+
+                new_domain = Domain(
+                    hosting=hosting,
+                    domain_name=name,
+                    domain_type=domain_type,
+                    registrar=new_value('new_registrar[]').strip() or None,
+                    domain_owner=new_value('new_domain_owner[]').strip() or None,
+                    nic_handle=new_value('new_nic_handle[]').strip() or None,
+                    registration_date=_parse_form_date(
+                        new_value('new_registration_date[]')
+                    ),
+                    expiration_date=_parse_form_date(
+                        new_value('new_domain_expiration_date[]')
+                    ),
+                    status=new_value('new_domain_status[]').strip() or 'Active',
+                    nameserver_1=new_value('new_nameserver_1[]').strip() or None,
+                    nameserver_2=new_value('new_nameserver_2[]').strip() or None,
+                    dns_notes=new_value('new_dns_notes[]') or None,
+                    auto_renewal=_form_bool(
+                        new_value('new_auto_renewal[]')
+                    ),
+                )
+
+                db.session.add(new_domain)
+
+            # -----------------------------------------
+            # Save
+            # -----------------------------------------
+            db.session.commit()
+
+            flash(
+                'اطلاعات هاستینگ و دامنه‌ها با موفقیت بروزرسانی شدند.',
+                'success'
+            )
+
+            return redirect(
+                url_for('admin.hosting_detail', shop_id=hosting.shop_id)
+            )
+
+        except ValueError as error:
+            db.session.rollback()
+            flash(str(error), 'error')
+
+        except Exception:
+            db.session.rollback()
+            current_app.logger.exception(
+                'Failed to update hosting account %s',
+                hosting_id
+            )
+            flash(
+                'هنگام بروزرسانی اطلاعات خطایی رخ داد. لطفاً لاگ برنامه را بررسی کنید.',
+                'error'
+            )
+
+    # Reload after rollback to ensure the template receives fresh data.
+    hosting = HostingAccount.query.get_or_404(hosting_id)
+
+    return render_template(
+        'admin/hosting/edit.html',
+        title='Edit Hosting Account',
+        hosting=hosting,
+        shops=shops,
+        shop=hosting.shop,
+    )
 
 @admin.route('/backups')
 @login_required
 @require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
 def backups_list():
-    """List backups."""
+    """List and filter backups."""
+
     from app.services.backup_service import get_all_backups
 
     filters = {}
-    if request.args.get('status'):
-        filters['status'] = request.args.get('status')
-    if request.args.get('shop_id'):
-        filters['shop_id'] = int(request.args.get('shop_id'))
+
+    status = request.args.get('status', '').strip()
+    shop_id = request.args.get('shop_id', '').strip()
+
+    if status:
+        filters['status'] = status
+
+    if shop_id:
+        try:
+            shop_id = int(shop_id)
+
+            if shop_id > 0:
+                filters['shop_id'] = shop_id
+
+        except ValueError:
+            flash('شناسه فروشگاه نامعتبر است.', 'danger')
+            return redirect(url_for('admin.backups_list'))
 
     backups, pagination = get_all_backups(filters=filters)
 
@@ -264,6 +660,7 @@ def backups_list():
         'admin/backups/index.html',
         title='Backups',
         backups=backups,
+        pagination=pagination,
         current_filters=filters,
     )
 
