@@ -74,7 +74,7 @@ def get_activities_by_actor(actor_id, page=1, per_page=20):
 def get_activities_by_target(target_type, target_id, page=1, per_page=20):
     """Retrieve activities for a specific store or hosting."""
     try:
-        query = ActivityLog.filter(ActivityLog.target_type == target_type, ActivityLog.target_id == target_id)
+        query = ActivityLog.query.filter(ActivityLog.target_type == target_type, ActivityLog.target_id == target_id)
         query = query.order_by(ActivityLog.timestamp.desc())
         pagination = query.paginate(page=page, per_page=per_page, error_out=False)
         return pagination.items, pagination
@@ -82,12 +82,23 @@ def get_activities_by_target(target_type, target_id, page=1, per_page=20):
         current_app.logger.error(f"Failed to retrieve activities for target {target_type}/{target_id}: {str(e)}")
         raise
 
-
-def get_recent_activities(limit=20):
-    """Retrieve the most recent activities."""
+def get_recent_activities(page=1, per_page=20):
+    """Retrieve recent activities with pagination."""
     try:
-        activities = ActivityLog.query.order_by(ActivityLog.timestamp.desc()).limit(limit).all()
-        return activities
+        query = ActivityLog.query.order_by(
+            ActivityLog.timestamp.desc()
+        )
+
+        pagination = query.paginate(
+            page=page,
+            per_page=per_page,
+            error_out=False
+        )
+
+        return pagination.items, pagination
+
     except Exception as e:
-        current_app.logger.error(f"Failed to retrieve recent activities: {str(e)}")
+        current_app.logger.error(
+            f"Failed to retrieve recent activities: {str(e)}"
+        )
         raise
