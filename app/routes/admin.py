@@ -17,6 +17,7 @@ from app.services.authorization_service import (
 )
 import os
 from datetime import datetime
+from flask import current_app
 
 admin = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -248,6 +249,8 @@ def create_hosting():
         title='Create Hosting Account',
         shops=shops,
     )
+
+
 
 
 @admin.route('/backups')
