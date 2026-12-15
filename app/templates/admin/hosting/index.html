@@ -1,14 +1,194 @@
-
 {% extends "admin/base-admin.html" %}
 
 {% block title %}مدیریت هاستینگ | ShopPilot Management{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/management.css') }}">
+
+<style>
+.hosting-page {
+    direction: rtl;
+}
+
+.hosting-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hosting-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.hosting-stat-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 1.1rem;
+}
+
+.hosting-stat-icon.success { color: #22a06b; }
+.hosting-stat-icon.warning { color: #d99a32; }
+.hosting-stat-icon.danger { color: #dc5555; }
+.hosting-stat-icon.neutral { color: var(--text-secondary); }
+
+.hosting-stat-card span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: .82rem;
+    margin-bottom: .35rem;
+}
+
+.hosting-stat-card strong {
+    font-size: 1.35rem;
+}
+
+.hosting-shop-info {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+}
+
+.domain-list {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+.domain-value,
+.provider-value {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    direction: ltr;
+    color: var(--text);
+}
+
+.domain-value {
+    font-weight: 500;
+}
+
+.table-muted {
+    color: var(--text-secondary);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem .7rem;
+    border-radius: 20px;
+    font-size: .78rem;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-success {
+    color: #22a06b;
+    background: rgba(34, 160, 107, .1);
+}
+
+.status-danger {
+    color: #dc5555;
+    background: rgba(220, 85, 85, .1);
+}
+
+.status-pending {
+    color: #d99a32;
+    background: rgba(217, 154, 50, .1);
+}
+
+.status-neutral {
+    color: var(--text-secondary);
+    background: var(--surface);
+}
+
+.table-action {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.table-action:hover {
+    opacity: .8;
+}
+
+.hosting-header-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+.hosting-add-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+}
+
+.hosting-add-button:hover {
+    opacity: .9;
+}
+
+@media (max-width: 700px) {
+    .hosting-table {
+        min-width: 750px;
+    }
+}
+</style>
 {% endblock %}
 
 {% block content %}
 <div class="management-page hosting-page">
+
+    {% set ns = namespace(
+        total=0,
+        active=0,
+        inactive=0,
+        expired=0,
+        without_hosting=0
+    ) %}
+
+    {% for shop in shops %}
+        {% set hosting = shop.hosting_account %}
+        {% if hosting %}
+            {% set ns.total = ns.total + 1 %}
+
+            {% if hosting.status|lower == 'active' %}
+                {% set ns.active = ns.active + 1 %}
+            {% elif hosting.status|lower == 'expired' %}
+                {% set ns.expired = ns.expired + 1 %}
+            {% else %}
+                {% set ns.inactive = ns.inactive + 1 %}
+            {% endif %}
+        {% else %}
+            {% set ns.without_hosting = ns.without_hosting + 1 %}
+        {% endif %}
+    {% endfor %}
 
     <!-- Header -->
     <div class="management-header">
@@ -19,13 +199,20 @@
 
             <div>
                 <h1>مدیریت هاستینگ</h1>
-                <p>مدیریت دامنه‌ها، سرویس‌های میزبانی و وضعیت سلامت فروشگاه‌ها</p>
+                <p>مدیریت سرویس‌های میزبانی، دامنه‌ها و اطلاعات زیرساخت فروشگاه‌ها</p>
             </div>
         </div>
 
-        <div class="header-counter">
-            <span>مجموع فروشگاه‌ها</span>
-            <strong>{{ shops|length }}</strong>
+        <div class="hosting-header-actions">
+            <div class="header-counter">
+                <span>مجموع فروشگاه‌ها</span>
+                <strong>{{ shops|length }}</strong>
+            </div>
+
+            <a href="{{ url_for('admin.create_hosting') }}" class="hosting-add-button">
+                <i class="fa-solid fa-plus"></i>
+                ثبت هاست جدید
+            </a>
         </div>
     </div>
 
@@ -37,38 +224,38 @@
                 <i class="fa-solid fa-circle-check"></i>
             </div>
             <div>
-                <span>آنلاین</span>
-                <strong>{{ shops|selectattr('hosting.current_health_status', 'equalto', 'online')|list|length }}</strong>
-            </div>
-        </div>
-
-        <div class="hosting-stat-card">
-            <div class="hosting-stat-icon danger">
-                <i class="fa-solid fa-circle-xmark"></i>
-            </div>
-            <div>
-                <span>آفلاین</span>
-                <strong>{{ shops|selectattr('hosting.current_health_status', 'equalto', 'offline')|list|length }}</strong>
+                <span>هاست‌های فعال</span>
+                <strong>{{ ns.active }}</strong>
             </div>
         </div>
 
         <div class="hosting-stat-card">
             <div class="hosting-stat-icon warning">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+                <i class="fa-solid fa-pause-circle"></i>
             </div>
             <div>
-                <span>غیرقابل دسترسی</span>
-                <strong>{{ shops|selectattr('hosting.current_health_status', 'equalto', 'unreachable')|list|length }}</strong>
+                <span>هاست‌های غیرفعال</span>
+                <strong>{{ ns.inactive }}</strong>
+            </div>
+        </div>
+
+        <div class="hosting-stat-card">
+            <div class="hosting-stat-icon danger">
+                <i class="fa-solid fa-calendar-xmark"></i>
+            </div>
+            <div>
+                <span>هاست‌های منقضی‌شده</span>
+                <strong>{{ ns.expired }}</strong>
             </div>
         </div>
 
         <div class="hosting-stat-card">
             <div class="hosting-stat-icon neutral">
-                <i class="fa-solid fa-circle-question"></i>
+                <i class="fa-solid fa-server"></i>
             </div>
             <div>
-                <span>نامشخص</span>
-                <strong>{{ shops|rejectattr('hosting.current_health_status', 'in', ['online', 'offline', 'unreachable'])|list|length }}</strong>
+                <span>بدون اطلاعات هاست</span>
+                <strong>{{ ns.without_hosting }}</strong>
             </div>
         </div>
 
@@ -80,7 +267,7 @@
         <div class="panel-header">
             <div>
                 <h2>فروشگاه‌های ثبت‌شده</h2>
-                <p>مشاهده اطلاعات هاست و وضعیت دسترسی هر فروشگاه</p>
+                <p>اطلاعات هاست و دامنه‌های مرتبط با هر فروشگاه</p>
             </div>
 
             <span class="panel-count">
@@ -96,17 +283,20 @@
                 <thead>
                     <tr>
                         <th>فروشگاه</th>
-                        <th>دامنه</th>
-                        <th>ارائه‌دهنده هاست</th>
-                        <th>وضعیت سلامت</th>
+                        <th>نام هاست</th>
+                        <th>دامنه‌ها</th>
+                        <th>ارائه‌دهنده</th>
+                        <th>نوع هاست</th>
+                        <th>وضعیت</th>
                         <th>عملیات</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {% for shop in shops %}
-                    <tr>
+                    {% set hosting = shop.hosting_account %}
 
+                    <tr>
                         <!-- Shop -->
                         <td>
                             <div class="shop-cell">
@@ -118,84 +308,115 @@
                                     <span class="table-primary-text">
                                         {{ shop.name }}
                                     </span>
-                                    <small>
-                                        شناسه #{{ shop.id }}
-                                    </small>
+                                    <small>شناسه #{{ shop.id }}</small>
                                 </div>
                             </div>
                         </td>
 
-                        <!-- Domain -->
+                        {% if hosting %}
+
+                        <!-- Hosting Name -->
                         <td>
-                            {% if shop.hosting and shop.hosting.hosting_domain %}
-                                <span class="domain-value" dir="ltr">
-                                    <i class="fa-solid fa-globe"></i>
-                                    {{ shop.hosting.hosting_domain }}
-                                </span>
-                            {% else %}
-                                <span class="table-muted">
-                                    ثبت نشده
-                                </span>
-                            {% endif %}
+                            <span class="table-primary-text">
+                                {{ hosting.hosting_name or 'بدون نام' }}
+                            </span>
+                        </td>
+
+                        <!-- Domains -->
+                        <td>
+                            <div class="domain-list">
+                                {% if hosting.domains %}
+                                    {% for domain in hosting.domains[:2] %}
+                                        <span class="domain-value">
+                                            <i class="fa-solid fa-globe"></i>
+                                            {{ domain.domain_name }}
+                                        </span>
+                                    {% endfor %}
+
+                                    {% if hosting.domains|length > 2 %}
+                                        <small class="table-muted">
+                                            +{{ hosting.domains|length - 2 }} دامنه دیگر
+                                        </small>
+                                    {% endif %}
+                                {% elif hosting.primary_domain %}
+                                    <span class="domain-value">
+                                        <i class="fa-solid fa-globe"></i>
+                                        {{ hosting.primary_domain }}
+                                    </span>
+                                {% else %}
+                                    <span class="table-muted">ثبت نشده</span>
+                                {% endif %}
+                            </div>
                         </td>
 
                         <!-- Provider -->
                         <td>
-                            {% if shop.hosting and shop.hosting.hosting_provider %}
-                                <span class="provider-value">
-                                    <i class="fa-solid fa-cloud"></i>
-                                    {{ shop.hosting.hosting_provider }}
-                                </span>
-                            {% else %}
-                                <span class="table-muted">
-                                    نامشخص
-                                </span>
-                            {% endif %}
+                            <span class="provider-value">
+                                <i class="fa-solid fa-cloud"></i>
+                                {{ hosting.hosting_provider or 'نامشخص' }}
+                            </span>
                         </td>
 
-                        <!-- Health Status -->
+                        <!-- Hosting Type -->
                         <td>
-                            {% if shop.hosting and shop.hosting.current_health_status == 'online' %}
+                            {{ hosting.hosting_type or 'نامشخص' }}
+                        </td>
 
+                        <!-- Status -->
+                        <td>
+                            {% if hosting.status|lower == 'active' %}
                                 <span class="status-badge status-success">
                                     <span class="status-dot"></span>
-                                    آنلاین
+                                    فعال
                                 </span>
-
-                            {% elif shop.hosting and shop.hosting.current_health_status == 'offline' %}
-
+                            {% elif hosting.status|lower == 'expired' %}
                                 <span class="status-badge status-danger">
                                     <span class="status-dot"></span>
-                                    آفلاین
+                                    منقضی‌شده
                                 </span>
-
-                            {% elif shop.hosting and shop.hosting.current_health_status == 'unreachable' %}
-
+                            {% elif hosting.status|lower in ['suspended', 'inactive'] %}
                                 <span class="status-badge status-pending">
                                     <span class="status-dot"></span>
-                                    غیرقابل دسترسی
+                                    غیرفعال
                                 </span>
-
                             {% else %}
-
                                 <span class="status-badge status-neutral">
                                     <span class="status-dot"></span>
-                                    نامشخص
+                                    {{ hosting.status or 'نامشخص' }}
                                 </span>
-
                             {% endif %}
                         </td>
+
+                        {% else %}
+
+                        <td colspan="5">
+                            <span class="table-muted">
+                                برای این فروشگاه هاستی ثبت نشده است.
+                            </span>
+                        </td>
+
+                        {% endif %}
 
                         <!-- Actions -->
                         <td>
-                            <a
-                                href="{{ url_for('admin.hosting_detail', shop_id=shop.id) }}"
-                                class="table-action"
-                                aria-label="مشاهده جزئیات هاست {{ shop.name }}"
-                            >
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                جزئیات هاست
-                            </a>
+                            {% if hosting %}
+                                <a
+                                    href="{{ url_for('admin.hosting_detail', shop_id=shop.id) }}"
+                                    class="table-action"
+                                    aria-label="مشاهده جزئیات هاست {{ shop.name }}"
+                                >
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    جزئیات
+                                </a>
+                            {% else %}
+                                <a
+                                    href="{{ url_for('admin.create_hosting') }}?shop_id={{ shop.id }}"
+                                    class="table-action"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    افزودن هاست
+                                </a>
+                            {% endif %}
                         </td>
 
                     </tr>
@@ -215,8 +436,7 @@
             <h3>فروشگاهی ثبت نشده است</h3>
 
             <p>
-                هنوز هیچ فروشگاهی برای مدیریت اطلاعات هاستینگ ثبت نشده است.
-                پس از ایجاد فروشگاه، اطلاعات آن در این قسمت نمایش داده می‌شود.
+                هنوز فروشگاهی برای مدیریت اطلاعات هاستینگ وجود ندارد.
             </p>
         </div>
 
