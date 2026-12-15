@@ -58,6 +58,164 @@ def create_hosting_for_shop(shop_id, form_data, admin_user):
     return hosting
 
 
+def create_hosting(form_data, admin_user):
+    """Create a hosting account with optional domain information."""
+
+    from datetime import datetime
+
+    def parse_date(value):
+        value = (value or '').strip()
+        if not value:
+            return None
+        return datetime.strptime(value, '%Y-%m-%d')
+
+    def parse_int(value, default=None):
+        value = (value or '').strip()
+        return int(value) if value else default
+
+    shop_id = parse_int(form_data.get('shop_id'))
+
+    if not shop_id:
+        raise ValueError('لطفاً یک فروشگاه انتخاب کنید.')
+
+    shop = Shop.query.get(shop_id)
+
+    if not shop:
+        raise ValueError('فروشگاه انتخاب‌شده وجود ندارد.')
+
+    if HostingAccount.query.filter_by(shop_id=shop_id).first():
+        raise ValueError('این فروشگاه قبلاً هاستینگ ثبت‌شده دارد.')
+
+    required_fields = [
+        'hosting_name',
+        'hosting_provider',
+        'hosting_type',
+        'server_operating_system',
+    ]
+
+    for field in required_fields:
+        if not (form_data.get(field) or '').strip():
+            raise ValueError(f'فیلد {field} الزامی است.')
+
+    hosting_fields = [
+        'hosting_name',
+        'hosting_provider',
+        'hosting_type',
+        'server_operating_system',
+        'server_location',
+        'server_ip',
+        'hostname',
+        'control_panel',
+        'control_panel_url',
+        'package_name',
+        'primary_domain',
+        'billing_cycle',
+        'currency',
+        'payment_status',
+        'invoice_reference',
+        'hosting_panel_url',
+        'panel_username',
+        'ftp_host',
+        'ftp_port',
+        'ssh_port',
+        'status',
+        'additional_features_notes',
+        'payment_notes',
+        'access_notes',
+        'hosting_notes',
+    ]
+
+    data = {
+        field: (form_data.get(field) or '').strip() or None
+        for field in hosting_fields
+    }
+
+    hosting = HostingAccount(
+        shop_id=shop_id,
+        **data,
+        disk_space_gb=parse_int(form_data.get('disk_space_gb'), 0),
+        bandwidth_gb=parse_int(form_data.get('bandwidth_gb'), 0),
+        ram_gb=parse_int(form_data.get('ram_gb'), 0),
+        cpu_cores=parse_int(form_data.get('cpu_cores'), 1),
+        websites_allowed=parse_int(form_data.get('websites_allowed'), 1),
+        databases_allowed=parse_int(form_data.get('databases_allowed'), 1),
+        email_accounts_allowed=parse_int(
+            form_data.get('email_accounts_allowed'), 1
+        ),
+        daily_traffic_limit_gb=parse_int(
+            form_data.get('daily_traffic_limit_gb')
+        ),
+        price=parse_int(form_data.get('price')),
+        ssl_included='ssl_included' in form_data,
+        backup_included='backup_included' in form_data,
+        renewal_enabled='renewal_enabled' in form_data,
+        ssh_enabled='ssh_enabled' in form_data,
+        purchase_date=parse_date(form_data.get('purchase_date')),
+        activation_date=parse_date(form_data.get('activation_date')),
+        expiration_date=parse_date(form_data.get('expiration_date')),
+        next_renewal_date=parse_date(
+            form_data.get('next_renewal_date')
+        ),
+    )
+
+    domain_name = (form_data.get('domain_name') or '').strip()
+    domain_type = (form_data.get('domain_type') or '').strip()
+
+    if domain_name:
+        allowed_types = {
+            'ir', 'com', 'net', 'org', 'de', 'io', 'other'
+        }
+
+        if domain_type not in allowed_types:
+            raise ValueError('نوع دامنه معتبر نیست.')
+
+        domain = Domain(
+            domain_name=domain_name,
+            domain_type=domain_type,
+            registrar=form_data.get('registrar') or None,
+            domain_owner=form_data.get('domain_owner') or None,
+            nic_handle=form_data.get('nic_handle') or None,
+            registration_date=parse_date(
+                form_data.get('registration_date')
+            ),
+            expiration_date=parse_date(
+                form_data.get('domain_expiration_date')
+            ),
+            status=form_data.get('domain_status') or 'Active',
+            nameserver_1=form_data.get('nameserver_1') or None,
+            nameserver_2=form_data.get('nameserver_2') or None,
+            dns_notes=form_data.get('dns_notes') or None,
+            auto_renewal='auto_renewal' in form_data,
+        )
+
+        hosting.domains.append(domain)
+
+    try:
+        db.session.add(hosting)
+        db.session.flush()
+
+        log = ActivityLog(
+            actor_id=admin_user.id,
+            action='create_hosting',
+            target_type='hosting',
+            target_id=hosting.id,
+            description=f'Hosting created for {shop.name}',
+            ip_address=(
+                flask.request.remote_addr
+                if flask.has_request_context()
+                else None
+            ),
+        )
+
+        db.session.add(log)
+        db.session.commit()
+
+        return hosting
+
+    except Exception:
+        db.session.rollback()
+        raise
+
 def update_hosting(shop_id, form_data, admin_user):
     """Update hosting account for a shop."""
     shop = Shop.query.get_or_404(shop_id)
