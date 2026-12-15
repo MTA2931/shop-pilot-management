@@ -1,0 +1,502 @@
+
+{% extends "admin/base-admin.html" %}
+
+{% block title %}ثبت هاستینگ جدید | ShopPilot Management{% endblock %}
+
+{% block content %}
+<div class="management-page hosting-create-page" dir="rtl">
+
+    <div class="management-header">
+        <div>
+            <h1><i class="fa-solid fa-server"></i> ثبت هاستینگ جدید</h1>
+            <p>ثبت اطلاعات هاست، دامنه، منابع سرور و مشخصات اشتراک</p>
+        </div>
+
+        <a href="{{ url_for('admin.hosting_list') }}" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت
+        </a>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin.create_hosting') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- Shop -->
+        <section class="management-panel">
+            <h2>۱. فروشگاه مرتبط</h2>
+
+            <label for="shop_id">انتخاب فروشگاه *</label>
+            <select name="shop_id" id="shop_id" required>
+                <option value="">انتخاب کنید</option>
+                {% for shop in shops %}
+                <option value="{{ shop.id }}">{{ shop.name }} (#{{ shop.id }})</option>
+                {% endfor %}
+            </select>
+        </section>
+
+        <!-- Hosting Information -->
+        <section class="management-panel">
+            <h2>۲. اطلاعات عمومی هاست</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>نام هاست *</label>
+                    <input type="text" name="hosting_name" required maxlength="200">
+                </div>
+
+                <div>
+                    <label>شرکت ارائه‌دهنده *</label>
+                    <input type="text" name="hosting_provider" required>
+                </div>
+
+                <div>
+                    <label>نوع هاست *</label>
+                    <select name="hosting_type" required>
+                        <option value="">انتخاب کنید</option>
+                        <option value="shared">Shared Hosting</option>
+                        <option value="vps">VPS</option>
+                        <option value="dedicated">Dedicated Server</option>
+                        <option value="cloud">Cloud Hosting</option>
+                        <option value="wordpress">WordPress Hosting</option>
+                        <option value="reseller">Reseller Hosting</option>
+                        <option value="other">سایر</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>سیستم‌عامل سرور *</label>
+                    <select name="server_operating_system" required>
+                        <option value="">انتخاب کنید</option>
+                        <option value="linux">Linux</option>
+                        <option value="windows_server">Windows Server</option>
+                        <option value="other">سایر</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>موقعیت سرور</label>
+                    <input type="text" name="server_location" placeholder="Germany / Iran / Netherlands">
+                </div>
+
+                <div>
+                    <label>IP سرور</label>
+                    <input type="text" name="server_ip" dir="ltr" placeholder="192.0.2.1">
+                </div>
+
+                <div>
+                    <label>Hostname</label>
+                    <input type="text" name="hostname" dir="ltr">
+                </div>
+
+                <div>
+                    <label>کنترل پنل</label>
+                    <select name="control_panel">
+                        <option value="">انتخاب کنید</option>
+                        <option value="cpanel">cPanel</option>
+                        <option value="directadmin">DirectAdmin</option>
+                        <option value="plesk">Plesk</option>
+                        <option value="cyberpanel">CyberPanel</option>
+                        <option value="aapanel">aaPanel</option>
+                        <option value="custom">Custom</option>
+                        <option value="none">بدون کنترل پنل</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>آدرس کنترل پنل</label>
+                    <input type="url" name="control_panel_url" dir="ltr" placeholder="https://server.example.com:2083">
+                </div>
+            </div>
+        </section>
+
+        <!-- Hosting Package -->
+        <section class="management-panel">
+            <h2>۳. مشخصات پکیج و منابع</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>نام پکیج</label>
+                    <input type="text" name="package_name">
+                </div>
+
+                <div>
+                    <label>فضای دیسک (GB)</label>
+                    <input type="number" name="disk_space_gb" min="0" value="0">
+                </div>
+
+                <div>
+                    <label>پهنای باند (GB)</label>
+                    <input type="number" name="bandwidth_gb" min="0" value="0">
+                </div>
+
+                <div>
+                    <label>RAM (GB)</label>
+                    <input type="number" name="ram_gb" min="0" value="0">
+                </div>
+
+                <div>
+                    <label>تعداد هسته CPU</label>
+                    <input type="number" name="cpu_cores" min="1" value="1">
+                </div>
+
+                <div>
+                    <label>تعداد وب‌سایت مجاز</label>
+                    <input type="number" name="websites_allowed" min="0" value="1">
+                </div>
+
+                <div>
+                    <label>تعداد دیتابیس مجاز</label>
+                    <input type="number" name="databases_allowed" min="0" value="1">
+                </div>
+
+                <div>
+                    <label>تعداد ایمیل مجاز</label>
+                    <input type="number" name="email_accounts_allowed" min="0" value="1">
+                </div>
+
+                <div>
+                    <label>محدودیت ترافیک روزانه (GB)</label>
+                    <input type="number" name="daily_traffic_limit_gb" min="0">
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label><input type="checkbox" name="ssl_included" value="1"> SSL شامل پکیج است</label>
+                <label><input type="checkbox" name="backup_included" value="1"> بکاپ شامل پکیج است</label>
+            </div>
+
+            <label>امکانات اضافی</label>
+            <textarea name="additional_features_notes" rows="3"></textarea>
+        </section>
+
+        <!-- Domain -->
+        <section class="management-panel">
+            <h2>۴. اطلاعات دامنه</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>نام دامنه</label>
+                    <input type="text" name="domain_name" dir="ltr" placeholder="example.ir">
+                </div>
+
+                <div>
+                    <label>نوع دامنه</label>
+                    <select name="domain_type" id="domain_type">
+                        <option value="">انتخاب کنید</option>
+                        <option value="ir">.ir</option>
+                        <option value="com">.com</option>
+                        <option value="net">.net</option>
+                        <option value="org">.org</option>
+                        <option value="de">.de</option>
+                        <option value="io">.io</option>
+                        <option value="other">سایر</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>شرکت ثبت‌کننده دامنه</label>
+                    <input type="text" name="registrar">
+                </div>
+
+                <div>
+                    <label>مالک دامنه</label>
+                    <input type="text" name="domain_owner">
+                </div>
+
+                <div id="nic-handle-field">
+                    <label>شناسه ایرنیک (NIC Handle)</label>
+                    <input type="text" name="nic_handle" dir="ltr" placeholder="مثلاً MA1234-IRNIC">
+                </div>
+
+                <div>
+                    <label>تاریخ ثبت دامنه</label>
+                    <input type="date" name="registration_date">
+                </div>
+
+                <div>
+                    <label>تاریخ انقضای دامنه</label>
+                    <input type="date" name="domain_expiration_date">
+                </div>
+
+                <div>
+                    <label>وضعیت دامنه</label>
+                    <select name="domain_status">
+                        <option value="Active">فعال</option>
+                        <option value="Pending">در انتظار</option>
+                        <option value="Suspended">معلق</option>
+                        <option value="Expired">منقضی</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label>
+                    <input type="checkbox" name="auto_renewal" value="1">
+                    تمدید خودکار دامنه فعال است
+                </label>
+            </div>
+
+            <h3>تنظیمات DNS</h3>
+
+            <div class="form-grid">
+                <div>
+                    <label>Nameserver 1</label>
+                    <input type="text" name="nameserver_1" dir="ltr">
+                </div>
+
+                <div>
+                    <label>Nameserver 2</label>
+                    <input type="text" name="nameserver_2" dir="ltr">
+                </div>
+            </div>
+
+            <label>توضیحات DNS</label>
+            <textarea name="dns_notes" rows="3"></textarea>
+        </section>
+
+        <!-- Billing -->
+        <section class="management-panel">
+            <h2>۵. اطلاعات مالی و اشتراک</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>تاریخ خرید</label>
+                    <input type="date" name="purchase_date">
+                </div>
+
+                <div>
+                    <label>تاریخ فعال‌سازی</label>
+                    <input type="date" name="activation_date">
+                </div>
+
+                <div>
+                    <label>تاریخ انقضای هاست</label>
+                    <input type="date" name="expiration_date">
+                </div>
+
+                <div>
+                    <label>دوره پرداخت</label>
+                    <select name="billing_cycle">
+                        <option value="">انتخاب کنید</option>
+                        <option value="monthly">ماهانه</option>
+                        <option value="quarterly">سه‌ماهه</option>
+                        <option value="semi-annually">شش‌ماهه</option>
+                        <option value="annually">سالانه</option>
+                        <option value="biennially">دوساله</option>
+                        <option value="custom">سفارشی</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>مبلغ</label>
+                    <input type="number" name="price" min="0">
+                </div>
+
+                <div>
+                    <label>واحد پول</label>
+                    <select name="currency">
+                        <option value="IRR">IRR</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="AED">AED</option>
+                        <option value="GBP">GBP</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>وضعیت پرداخت</label>
+                    <select name="payment_status">
+                        <option value="paid">پرداخت شده</option>
+                        <option value="unpaid">پرداخت نشده</option>
+                        <option value="partially_paid">پرداخت جزئی</option>
+                        <option value="pending">در انتظار</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>تاریخ تمدید بعدی</label>
+                    <input type="date" name="next_renewal_date">
+                </div>
+
+                <div>
+                    <label>شماره فاکتور</label>
+                    <input type="text" name="invoice_reference">
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label>
+                    <input type="checkbox" name="renewal_enabled" value="1" checked>
+                    تمدید خودکار هاست فعال است
+                </label>
+            </div>
+
+            <label>توضیحات پرداخت</label>
+            <textarea name="payment_notes" rows="3"></textarea>
+        </section>
+
+        <!-- Access -->
+        <section class="management-panel">
+            <h2>۶. اطلاعات دسترسی</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>آدرس ورود به پنل هاست</label>
+                    <input type="url" name="hosting_panel_url" dir="ltr">
+                </div>
+
+                <div>
+                    <label>نام کاربری پنل</label>
+                    <input type="text" name="panel_username">
+                </div>
+
+                <div>
+                    <label>FTP Host</label>
+                    <input type="text" name="ftp_host" dir="ltr">
+                </div>
+
+                <div>
+                    <label>FTP Port</label>
+                    <input type="number" name="ftp_port" min="1" max="65535" value="21">
+                </div>
+
+                <div>
+                    <label>SSH Port</label>
+                    <input type="number" name="ssh_port" min="1" max="65535" value="22">
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label>
+                    <input type="checkbox" name="ssh_enabled" value="1">
+                    SSH فعال است
+                </label>
+            </div>
+
+            <label>یادداشت‌های دسترسی</label>
+            <textarea name="access_notes" rows="3"></textarea>
+        </section>
+
+        <!-- Status -->
+        <section class="management-panel">
+            <h2>۷. وضعیت و یادداشت‌ها</h2>
+
+            <label>وضعیت هاست</label>
+            <select name="status">
+                <option value="Active">فعال</option>
+                <option value="Inactive">غیرفعال</option>
+                <option value="Suspended">معلق</option>
+                <option value="Expired">منقضی</option>
+                <option value="Pending">در انتظار</option>
+            </select>
+
+            <label>یادداشت‌های مدیریتی</label>
+            <textarea name="hosting_notes" rows="4"></textarea>
+        </section>
+
+        <div class="form-actions">
+            <a href="{{ url_for('admin.hosting_list') }}" class="btn btn-secondary">
+                انصراف
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i>
+                ثبت اطلاعات هاستینگ
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<style>
+.hosting-create-page .management-panel {
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.hosting-create-page .management-panel h2 {
+    margin: 0 0 22px;
+}
+
+.hosting-create-page .management-panel h3 {
+    margin: 24px 0 16px;
+}
+
+.hosting-create-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hosting-create-page label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.hosting-create-page input:not([type="checkbox"]),
+.hosting-create-page select,
+.hosting-create-page textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+.hosting-create-page .form-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.hosting-create-page .form-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hosting-create-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.hosting-create-page .btn {
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .hosting-create-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hosting-create-page .management-panel {
+        padding: 16px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const domainType = document.getElementById('domain_type');
+    const nicField = document.getElementById('nic-handle-field');
+
+    function updateNicField() {
+        nicField.style.display = domainType.value === 'ir' ? 'block' : 'none';
+    }
+
+    domainType.addEventListener('change', updateNicField);
+    updateNicField();
+});
+</script>
+
+{% endblock %}
