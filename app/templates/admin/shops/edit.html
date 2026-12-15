@@ -1,0 +1,350 @@
+
+{% extends "admin/base-admin.html" %}
+
+{% block title %}ویرایش فروشگاه{% endblock %}
+{% block page_title %}ویرایش فروشگاه{% endblock %}
+{% block page_subtitle %}به‌روزرسانی اطلاعات و تنظیمات فروشگاه{% endblock %}
+
+{% block content %}
+
+<div class="shop-form-page">
+
+    <!-- Page Toolbar -->
+    <div class="form-page-toolbar">
+        <a href="{{ url_for('admin.shop_detail', shop_id=shop.id) }}"
+           class="back-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت به جزئیات فروشگاه
+        </a>
+
+        <span class="text-muted">
+            شناسه فروشگاه:
+            <strong>#{{ shop.id }}</strong>
+        </span>
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('admin.edit_shop', shop_id=shop.id) }}"
+          class="admin-form">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <!-- Basic Information -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div>
+                    <h3>اطلاعات اصلی فروشگاه</h3>
+                    <p>نام، شناسه و مشخصات عمومی فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="name">
+                        نام فروشگاه
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="{{ shop.name or '' }}"
+                           placeholder="مثلاً فروشگاه نمونه"
+                           maxlength="120"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="slug">
+                        شناسه اختصاصی (Slug)
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="slug"
+                           name="slug"
+                           value="{{ shop.slug or '' }}"
+                           placeholder="example-shop"
+                           dir="ltr"
+                           maxlength="80"
+                           pattern="[a-zA-Z0-9][a-zA-Z0-9_-]*"
+                           required>
+
+                    <small>
+                        شناسه باید یکتا باشد. تغییر آن ممکن است روی آدرس‌ها و اتصال‌های وابسته تأثیر بگذارد.
+                    </small>
+                </div>
+
+                <div class="form-field">
+                    <label for="website_url">آدرس وب‌سایت</label>
+
+                    <input type="url"
+                           id="website_url"
+                           name="website_url"
+                           value="{{ shop.website_url or '' }}"
+                           placeholder="https://example.com"
+                           dir="ltr"
+                           maxlength="255">
+                </div>
+
+                <div class="form-field">
+                    <label for="admin_panel_url">آدرس پنل مدیریت</label>
+
+                    <input type="url"
+                           id="admin_panel_url"
+                           name="admin_panel_url"
+                           value="{{ shop.admin_panel_url or '' }}"
+                           placeholder="https://example.com/admin"
+                           dir="ltr"
+                           maxlength="255">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Owner Information -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div>
+                    <h3>اطلاعات مالک</h3>
+                    <p>اطلاعات تماس و مشخصات صاحب فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="owner_name">نام مالک</label>
+
+                    <input type="text"
+                           id="owner_name"
+                           name="owner_name"
+                           value="{{ shop.owner_name or '' }}"
+                           placeholder="نام و نام خانوادگی"
+                           maxlength="100">
+                </div>
+
+                <div class="form-field">
+                    <label for="owner_email">ایمیل مالک</label>
+
+                    <input type="email"
+                           id="owner_email"
+                           name="owner_email"
+                           value="{{ shop.owner_email or '' }}"
+                           placeholder="owner@example.com"
+                           dir="ltr"
+                           maxlength="120">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technical Information -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+
+                <div>
+                    <h3>اطلاعات فنی</h3>
+                    <p>اطلاعات نسخه و راه‌اندازی فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="installed_version">نسخه نصب‌شده</label>
+
+                    <input type="text"
+                           id="installed_version"
+                           name="installed_version"
+                           value="{{ shop.installed_version or '' }}"
+                           placeholder="مثلاً 1.0.0"
+                           maxlength="50"
+                           dir="ltr">
+                </div>
+
+                <div class="form-field">
+                    <label for="installation_date">تاریخ نصب</label>
+
+                    <input type="datetime-local"
+                           id="installation_date"
+                           name="installation_date"
+                           value="{{ shop.installation_date.strftime('%Y-%m-%dT%H:%M') if shop.installation_date else '' }}">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Status -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+
+                <div>
+                    <h3>وضعیت فروشگاه</h3>
+                    <p>وضعیت عملیاتی فعلی فروشگاه را انتخاب کنید.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="status">
+                        وضعیت
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <select id="status" name="status" required>
+
+                        <option value="Active"
+                            {% if shop.status == 'Active' %}selected{% endif %}>
+                            فعال
+                        </option>
+
+                        <option value="Inactive"
+                            {% if shop.status == 'Inactive' %}selected{% endif %}>
+                            غیرفعال
+                        </option>
+
+                        <option value="Maintenance"
+                            {% if shop.status == 'Maintenance' %}selected{% endif %}>
+                            در حال نگهداری
+                        </option>
+
+                        <option value="Suspended"
+                            {% if shop.status == 'Suspended' %}selected{% endif %}>
+                            تعلیق‌شده
+                        </option>
+
+                        <option value="Archived"
+                            {% if shop.status == 'Archived' %}selected{% endif %}>
+                            بایگانی‌شده
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Description -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-align-right"></i>
+                </div>
+
+                <div>
+                    <h3>توضیحات و یادداشت‌ها</h3>
+                    <p>اطلاعات تکمیلی فروشگاه</p>
+                </div>
+            </div>
+
+            <div class="form-grid form-grid-single">
+
+                <div class="form-field">
+                    <label for="description">توضیحات فروشگاه</label>
+
+                    <textarea id="description"
+                              name="description"
+                              rows="4"
+                              placeholder="توضیحات عمومی درباره فروشگاه...">{{ shop.description or '' }}</textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="internal_notes">یادداشت‌های داخلی</label>
+
+                    <textarea id="internal_notes"
+                              name="internal_notes"
+                              rows="4"
+                              placeholder="یادداشت‌های مخصوص تیم مدیریت...">{{ shop.internal_notes or '' }}</textarea>
+
+                    <small>
+                        این یادداشت‌ها برای استفاده داخلی تیم مدیریت هستند.
+                    </small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- System Information -->
+        <section class="form-panel">
+
+            <div class="form-panel-header">
+                <div class="form-panel-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <div>
+                    <h3>اطلاعات سیستمی</h3>
+                    <p>اطلاعات ثبت‌شده توسط سیستم؛ غیرقابل ویرایش</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="created_at">تاریخ ایجاد</label>
+
+                    <input type="text"
+                           id="created_at"
+                           value="{{ shop.created_at.strftime('%Y-%m-%d %H:%M') if shop.created_at else '—' }}"
+                           dir="ltr"
+                           readonly>
+                </div>
+
+                <div class="form-field">
+                    <label for="updated_at">آخرین به‌روزرسانی</label>
+
+                    <input type="text"
+                           id="updated_at"
+                           value="{{ shop.updated_at.strftime('%Y-%m-%d %H:%M') if shop.updated_at else '—' }}"
+                           dir="ltr"
+                           readonly>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <a href="{{ url_for('admin.shop_detail', shop_id=shop.id) }}"
+               class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i>
+                انصراف
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i>
+                ذخیره تغییرات
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
