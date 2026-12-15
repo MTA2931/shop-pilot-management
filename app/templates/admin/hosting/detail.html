@@ -2,204 +2,700 @@
 
 {% block title %}جزئیات هاستینگ - {{ shop.name }}{% endblock %}
 
+{% block extra_css %}
+<style>
+.hosting-detail-page {
+    direction: rtl;
+}
+
+.detail-header,
+.detail-card,
+.domain-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    margin-bottom: 1.25rem;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.detail-heading-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.detail-heading h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text);
+}
+
+.detail-heading p {
+    margin: .4rem 0 0;
+    color: var(--text-secondary);
+    font-size: .85rem;
+}
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+.detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .65rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .85rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+}
+
+.detail-button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.detail-button:hover {
+    opacity: .85;
+}
+
+.detail-card h3 {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--text);
+    font-size: 1rem;
+    margin: 0 0 1.25rem;
+}
+
+.detail-card h3 i {
+    color: var(--primary);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.2rem;
+}
+
+.detail-item {
+    min-width: 0;
+}
+
+.detail-item small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: .78rem;
+    margin-bottom: .45rem;
+}
+
+.detail-item p {
+    color: var(--text);
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: .9rem;
+}
+
+.detail-item a {
+    color: var(--primary);
+    text-decoration: none;
+    direction: ltr;
+    display: inline-block;
+}
+
+.detail-item a:hover {
+    text-decoration: underline;
+}
+
+.detail-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.2rem 0;
+}
+
+.detail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    border-radius: 20px;
+    padding: .35rem .75rem;
+    font-size: .8rem;
+}
+
+.detail-status.active {
+    color: #22a06b;
+    background: rgba(34, 160, 107, .1);
+}
+
+.detail-status.inactive {
+    color: #d99a32;
+    background: rgba(217, 154, 50, .1);
+}
+
+.detail-status.expired {
+    color: #dc5555;
+    background: rgba(220, 85, 85, .1);
+}
+
+.detail-status.neutral {
+    color: var(--text-secondary);
+    background: var(--surface);
+}
+
+.domain-card {
+    padding: 1.2rem;
+    margin-bottom: .8rem;
+}
+
+.domain-card:last-child {
+    margin-bottom: 0;
+}
+
+.domain-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+}
+
+.domain-card-header strong {
+    color: var(--text);
+    direction: ltr;
+}
+
+.domain-type {
+    font-size: .75rem;
+    padding: .3rem .6rem;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-secondary);
+}
+
+.empty-domain {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-secondary);
+}
+
+.empty-domain i {
+    font-size: 2rem;
+    margin-bottom: .8rem;
+    color: var(--text-secondary);
+}
+
+.notes-content {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ltr-value {
+    direction: ltr;
+    text-align: right;
+    display: inline-block;
+}
+
+@media (max-width: 600px) {
+    .detail-header {
+        align-items: flex-start;
+    }
+
+    .detail-actions {
+        width: 100%;
+    }
+
+    .detail-button {
+        flex: 1;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
 {% block content %}
 
-<div class="container">
+{% set hosting = shop.hosting_account %}
 
-    <!-- Page Header -->
-    <div style="
-        background: var(--card);
-        border: 1px solid var(--border);
-        padding: 1.5rem;
-        border-radius: 10px;
-        margin-bottom: 1.5rem;
-    ">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+<div class="container hosting-detail-page">
 
-            <div>
-                <h2 style="color: var(--primary); display: flex; align-items: center; gap: 0.6rem; margin: 0;">
-                    <i class="fa-solid fa-server"></i>
-                    جزئیات هاستینگ
-                </h2>
+    <!-- Header -->
+    <div class="detail-header">
 
-                <p style="color: var(--text-secondary); margin-top: 0.5rem;">
-                    اطلاعات زیرساخت و وضعیت میزبانی فروشگاه {{ shop.name }}
-                </p>
+        <div class="detail-heading">
+            <div class="detail-heading-icon">
+                <i class="fa-solid fa-server"></i>
             </div>
 
-            <a href="{{ url_for('admin.hosting_list') }}"
-               style="
-                    color: var(--text);
-                    text-decoration: none;
-                    border: 1px solid var(--border);
-                    padding: 0.65rem 1rem;
-                    border-radius: 7px;
-                    font-size: 0.85rem;
-               ">
+            <div>
+                <h1>جزئیات هاستینگ</h1>
+                <p>
+                    اطلاعات زیرساخت و سرویس‌های میزبانی
+                    {{ shop.name }}
+                </p>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+
+            <a href="{{ url_for('admin.hosting_list') }}" class="detail-button">
                 <i class="fa-solid fa-arrow-right"></i>
                 بازگشت
             </a>
+
+            {% if hosting %}
+                <a
+                    href="{{ url_for('admin.edit_hosting', hosting_id=hosting.id) }}"
+                    class="detail-button primary"
+                >
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    ویرایش هاست
+                </a>
+            {% else %}
+                <a
+                    href="{{ url_for('admin.create_hosting') }}?shop_id={{ shop.id }}"
+                    class="detail-button primary"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    ثبت هاست
+                </a>
+            {% endif %}
 
         </div>
     </div>
 
 
     <!-- Shop Information -->
-    <div style="
-        background: var(--card);
-        border: 1px solid var(--border);
-        padding: 1.5rem;
-        border-radius: 10px;
-        margin-bottom: 1.5rem;
-    ">
+    <section class="detail-card">
 
-        <h3 style="color: var(--primary); margin-bottom: 1.2rem;">
+        <h3>
             <i class="fa-solid fa-store"></i>
             اطلاعات فروشگاه
         </h3>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div class="detail-grid">
 
-            <div>
-                <small style="color: var(--text-secondary);">نام فروشگاه</small>
+            <div class="detail-item">
+                <small>نام فروشگاه</small>
                 <p>{{ shop.name }}</p>
             </div>
 
-            <div>
-                <small style="color: var(--text-secondary);">شناسه فروشگاه</small>
+            <div class="detail-item">
+                <small>شناسه فروشگاه</small>
                 <p>#{{ shop.id }}</p>
             </div>
 
-            <div>
-                <small style="color: var(--text-secondary);">وضعیت فروشگاه</small>
+            <div class="detail-item">
+                <small>وضعیت فروشگاه</small>
                 <p>{{ shop.status or 'نامشخص' }}</p>
             </div>
 
         </div>
-    </div>
+    </section>
 
 
-    <!-- Hosting Information -->
-    <div style="
-        background: var(--card);
-        border: 1px solid var(--border);
-        padding: 1.5rem;
-        border-radius: 10px;
-        margin-bottom: 1.5rem;
-    ">
+    {% if hosting %}
 
-        <h3 style="color: var(--primary); margin-bottom: 1.2rem;">
+    <!-- General Hosting Information -->
+    <section class="detail-card">
+
+        <h3>
             <i class="fa-solid fa-cloud"></i>
-            اطلاعات هاستینگ
+            اطلاعات اصلی هاستینگ
         </h3>
 
-        {% if hosting_accounts %}
+        <div class="detail-grid">
 
-            {% for hosting in hosting_accounts %}
+            <div class="detail-item">
+                <small>نام هاست</small>
+                <p>{{ hosting.hosting_name or 'ثبت نشده' }}</p>
+            </div>
 
-            <div style="
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 1.2rem;
-                margin-bottom: 1rem;
-            ">
+            <div class="detail-item">
+                <small>ارائه‌دهنده هاست</small>
+                <p>{{ hosting.hosting_provider or 'ثبت نشده' }}</p>
+            </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.7rem;">
+            <div class="detail-item">
+                <small>نوع هاست</small>
+                <p>{{ hosting.hosting_type or 'ثبت نشده' }}</p>
+            </div>
 
-                    <strong style="color: var(--text);">
-                        حساب هاستینگ #{{ hosting.id }}
-                    </strong>
+            <div class="detail-item">
+                <small>دامنه اصلی</small>
+                {% if hosting.primary_domain %}
+                    <p>
+                        <a
+                            href="https://{{ hosting.primary_domain }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="ltr-value"
+                        >
+                            {{ hosting.primary_domain }}
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </p>
+                {% else %}
+                    <p>ثبت نشده</p>
+                {% endif %}
+            </div>
 
-                    {% if hosting.current_health_status == 'online' %}
-                        <span style="color: #4CAF50;">
+            <div class="detail-item">
+                <small>وضعیت سرویس</small>
+                <p>
+                    {% if hosting.status|lower == 'active' %}
+                        <span class="detail-status active">
                             <i class="fa-solid fa-circle-check"></i>
-                            آنلاین
+                            فعال
                         </span>
-
-                    {% elif hosting.current_health_status == 'offline' %}
-                        <span style="color: #f44336;">
+                    {% elif hosting.status|lower == 'expired' %}
+                        <span class="detail-status expired">
                             <i class="fa-solid fa-circle-xmark"></i>
-                            آفلاین
+                            منقضی‌شده
                         </span>
-
-                    {% elif hosting.current_health_status == 'unreachable' %}
-                        <span style="color: #ff9800;">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            غیرقابل دسترس
+                    {% elif hosting.status|lower in ['inactive', 'suspended'] %}
+                        <span class="detail-status inactive">
+                            <i class="fa-solid fa-pause-circle"></i>
+                            غیرفعال
                         </span>
-
                     {% else %}
-                        <span style="color: #607d8b;">
-                            <i class="fa-solid fa-circle-question"></i>
-                            نامشخص
+                        <span class="detail-status neutral">
+                            {{ hosting.status or 'نامشخص' }}
                         </span>
                     {% endif %}
+                </p>
+            </div>
 
+            <div class="detail-item">
+                <small>سیستم‌عامل سرور</small>
+                <p>{{ hosting.server_operating_system or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>موقعیت سرور</small>
+                <p>{{ hosting.server_location or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>IP سرور</small>
+                <p class="ltr-value">{{ hosting.server_ip or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>Hostname</small>
+                <p class="ltr-value">{{ hosting.hostname or 'ثبت نشده' }}</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Control Panel -->
+    <section class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-sliders"></i>
+            اطلاعات کنترل‌پنل و دسترسی
+        </h3>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <small>کنترل‌پنل</small>
+                <p>{{ hosting.control_panel or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>آدرس کنترل‌پنل</small>
+                {% if hosting.control_panel_url %}
+                    <p>
+                        <a href="{{ hosting.control_panel_url if hosting.control_panel_url.startswith('http') else 'https://' ~ hosting.control_panel_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            {{ hosting.control_panel_url }}
+                        </a>
+                    </p>
+                {% else %}
+                    <p>ثبت نشده</p>
+                {% endif %}
+            </div>
+
+            <div class="detail-item">
+                <small>آدرس پنل هاستینگ</small>
+                {% if hosting.hosting_panel_url %}
+                    <p>
+                        <a href="{{ hosting.hosting_panel_url if hosting.hosting_panel_url.startswith('http') else 'https://' ~ hosting.hosting_panel_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            مشاهده پنل
+                        </a>
+                    </p>
+                {% else %}
+                    <p>ثبت نشده</p>
+                {% endif %}
+            </div>
+
+            <div class="detail-item">
+                <small>نام کاربری پنل</small>
+                <p class="ltr-value">{{ hosting.panel_username or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>FTP Host</small>
+                <p class="ltr-value">{{ hosting.ftp_host or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>FTP Port</small>
+                <p>{{ hosting.ftp_port or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>SSH</small>
+                <p>
+                    {% if hosting.ssh_enabled %}
+                        <span class="detail-status active">فعال</span>
+                    {% else %}
+                        <span class="detail-status neutral">غیرفعال</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <small>SSH Port</small>
+                <p>{{ hosting.ssh_port or 'ثبت نشده' }}</p>
+            </div>
+
+        </div>
+
+        {% if hosting.access_notes %}
+            <hr class="detail-divider">
+            <div class="detail-item">
+                <small>توضیحات دسترسی</small>
+                <div class="notes-content">{{ hosting.access_notes }}</div>
+            </div>
+        {% endif %}
+
+    </section>
+
+
+    <!-- Hosting Resources -->
+    <section class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-microchip"></i>
+            منابع و مشخصات فنی
+        </h3>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <small>نام پکیج</small>
+                <p>{{ hosting.package_name or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>فضای دیسک</small>
+                <p>{{ hosting.disk_space_gb if hosting.disk_space_gb is not none else 0 }} GB</p>
+            </div>
+
+            <div class="detail-item">
+                <small>پهنای باند</small>
+                <p>{{ hosting.bandwidth_gb if hosting.bandwidth_gb is not none else 0 }} GB</p>
+            </div>
+
+            <div class="detail-item">
+                <small>RAM</small>
+                <p>{{ hosting.ram_gb if hosting.ram_gb is not none else 0 }} GB</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تعداد هسته CPU</small>
+                <p>{{ hosting.cpu_cores if hosting.cpu_cores is not none else 1 }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تعداد وب‌سایت مجاز</small>
+                <p>{{ hosting.websites_allowed if hosting.websites_allowed is not none else 1 }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تعداد دیتابیس مجاز</small>
+                <p>{{ hosting.databases_allowed if hosting.databases_allowed is not none else 1 }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تعداد ایمیل مجاز</small>
+                <p>{{ hosting.email_accounts_allowed if hosting.email_accounts_allowed is not none else 1 }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>محدودیت ترافیک روزانه</small>
+                <p>
+                    {% if hosting.daily_traffic_limit_gb is not none %}
+                        {{ hosting.daily_traffic_limit_gb }} GB
+                    {% else %}
+                        نامحدود / ثبت نشده
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <small>SSL رایگان</small>
+                <p>
+                    {% if hosting.ssl_included %}
+                        <span class="detail-status active">شامل می‌شود</span>
+                    {% else %}
+                        <span class="detail-status neutral">شامل نمی‌شود</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <small>بکاپ</small>
+                <p>
+                    {% if hosting.backup_included %}
+                        <span class="detail-status active">شامل می‌شود</span>
+                    {% else %}
+                        <span class="detail-status neutral">شامل نمی‌شود</span>
+                    {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+        {% if hosting.additional_features_notes %}
+            <hr class="detail-divider">
+            <div class="detail-item">
+                <small>امکانات اضافی</small>
+                <div class="notes-content">{{ hosting.additional_features_notes }}</div>
+            </div>
+        {% endif %}
+
+    </section>
+
+
+    <!-- Domains -->
+    <section class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-globe"></i>
+            دامنه‌های ثبت‌شده
+            <span class="domain-type">{{ hosting.domains|length }} دامنه</span>
+        </h3>
+
+        {% if hosting.domains %}
+
+            {% for domain in hosting.domains %}
+
+            <div class="domain-card">
+
+                <div class="domain-card-header">
+                    <strong>
+                        <i class="fa-solid fa-globe"></i>
+                        {{ domain.domain_name }}
+                    </strong>
+
+                    <span class="domain-type">
+                        {{ domain.domain_type_display or domain.domain_type or 'نامشخص' }}
+                    </span>
                 </div>
 
-                <div style="
-                    display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                    gap: 1.2rem;
-                ">
+                <div class="detail-grid">
 
-                    <div>
-                        <small style="color: var(--text-secondary);">دامنه</small>
+                    <div class="detail-item">
+                        <small>ثبت‌کننده دامنه</small>
+                        <p>{{ domain.registrar or 'ثبت نشده' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>مالک دامنه</small>
+                        <p>{{ domain.domain_owner or 'ثبت نشده' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>شناسه ایرنیک (NIC Handle)</small>
+                        <p class="ltr-value">{{ domain.nic_handle or 'ثبت نشده' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>تاریخ ثبت</small>
+                        <p>{{ domain.registration_date|string if domain.registration_date else 'ثبت نشده' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>تاریخ انقضا</small>
+                        <p>{{ domain.expiration_date|string if domain.expiration_date else 'ثبت نشده' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>وضعیت دامنه</small>
+                        <p>{{ domain.status or 'نامشخص' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>تمدید خودکار</small>
                         <p>
-                            {% if hosting.hosting_domain %}
-                                <a href="{{ hosting.hosting_domain if hosting.hosting_domain.startswith('http') else 'https://' ~ hosting.hosting_domain }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   style="color: var(--primary);">
-                                    {{ hosting.hosting_domain }}
-                                </a>
+                            {% if domain.auto_renewal %}
+                                <span class="detail-status active">فعال</span>
                             {% else %}
-                                ثبت نشده
+                                <span class="detail-status neutral">غیرفعال</span>
                             {% endif %}
                         </p>
                     </div>
 
-                    <div>
-                        <small style="color: var(--text-secondary);">ارائه‌دهنده هاست</small>
-                        <p>{{ hosting.hosting_provider or 'نامشخص' }}</p>
+                    <div class="detail-item">
+                        <small>Nameserver اول</small>
+                        <p class="ltr-value">{{ domain.nameserver_1 or 'ثبت نشده' }}</p>
                     </div>
 
-                    <div>
-                        <small style="color: var(--text-secondary);">وضعیت سلامت</small>
-                        <p>{{ hosting.current_health_status or 'unknown' }}</p>
-                    </div>
-
-                    <div>
-                        <small style="color: var(--text-secondary);">تاریخ انقضا</small>
-                        <p>
-                            {{ hosting.expiration_date or 'ثبت نشده' }}
-                        </p>
-                    </div>
-
-                    <div>
-                        <small style="color: var(--text-secondary);">روزهای باقی‌مانده</small>
-                        <p>
-                            {% if hosting.days_until_expiration is not none %}
-                                {% if hosting.days_until_expiration < 0 %}
-                                    <span style="color: #f44336;">
-                                        منقضی شده
-                                    </span>
-                                {% elif hosting.days_until_expiration <= 30 %}
-                                    <span style="color: #ff9800;">
-                                        {{ hosting.days_until_expiration }} روز
-                                    </span>
-                                {% else %}
-                                    <span style="color: #4CAF50;">
-                                        {{ hosting.days_until_expiration }} روز
-                                    </span>
-                                {% endif %}
-                            {% else %}
-                                نامشخص
-                            {% endif %}
-                        </p>
+                    <div class="detail-item">
+                        <small>Nameserver دوم</small>
+                        <p class="ltr-value">{{ domain.nameserver_2 or 'ثبت نشده' }}</p>
                     </div>
 
                 </div>
+
+                {% if domain.dns_notes %}
+                    <hr class="detail-divider">
+                    <div class="detail-item">
+                        <small>توضیحات DNS</small>
+                        <div class="notes-content">{{ domain.dns_notes }}</div>
+                    </div>
+                {% endif %}
 
             </div>
 
@@ -207,18 +703,164 @@
 
         {% else %}
 
-            <div style="
-                text-align: center;
-                padding: 2rem;
-                color: var(--text-secondary);
-            ">
-                <i class="fa-solid fa-server" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-
-                <p>برای این فروشگاه حساب هاستینگی ثبت نشده است.</p>
+            <div class="empty-domain">
+                <i class="fa-solid fa-globe"></i>
+                <p>هنوز دامنه‌ای برای این هاست ثبت نشده است.</p>
             </div>
 
         {% endif %}
 
-    </div>
+    </section>
+
+
+    <!-- Billing Information -->
+    <section class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-wallet"></i>
+            اطلاعات مالی و تمدید
+        </h3>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <small>تاریخ خرید</small>
+                <p>{{ hosting.purchase_date|string if hosting.purchase_date else 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تاریخ فعال‌سازی</small>
+                <p>{{ hosting.activation_date|string if hosting.activation_date else 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تاریخ انقضای هاست</small>
+                <p>{{ hosting.expiration_date|string if hosting.expiration_date else 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>دوره پرداخت</small>
+                <p>{{ hosting.billing_cycle or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>مبلغ</small>
+                <p>
+                    {% if hosting.price is not none %}
+                        {{ "{:,}".format(hosting.price) }}
+                        {{ hosting.currency or '' }}
+                    {% else %}
+                        ثبت نشده
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <small>وضعیت پرداخت</small>
+                <p>{{ hosting.payment_status or 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>تمدید خودکار هاست</small>
+                <p>
+                    {% if hosting.renewal_enabled %}
+                        <span class="detail-status active">فعال</span>
+                    {% else %}
+                        <span class="detail-status neutral">غیرفعال</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <small>تاریخ تمدید بعدی</small>
+                <p>{{ hosting.next_renewal_date|string if hosting.next_renewal_date else 'ثبت نشده' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>شماره فاکتور</small>
+                <p class="ltr-value">{{ hosting.invoice_reference or 'ثبت نشده' }}</p>
+            </div>
+
+        </div>
+
+        {% if hosting.payment_notes %}
+            <hr class="detail-divider">
+            <div class="detail-item">
+                <small>توضیحات پرداخت</small>
+                <div class="notes-content">{{ hosting.payment_notes }}</div>
+            </div>
+        {% endif %}
+
+    </section>
+
+
+    <!-- Hosting Notes -->
+    {% if hosting.hosting_notes %}
+    <section class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-note-sticky"></i>
+            یادداشت‌های هاستینگ
+        </h3>
+
+        <div class="notes-content">
+            {{ hosting.hosting_notes }}
+        </div>
+
+    </section>
+    {% endif %}
+
+
+    <!-- Timestamps -->
+    <section class="detail-card">
+
+        <h3>
+            <i class="fa-solid fa-clock"></i>
+            اطلاعات ثبت سیستم
+        </h3>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <small>تاریخ ایجاد</small>
+                <p>{{ hosting.created_at|string if hosting.created_at else 'نامشخص' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <small>آخرین بروزرسانی</small>
+                <p>{{ hosting.updated_at|string if hosting.updated_at else 'نامشخص' }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <!-- No Hosting -->
+    <section class="detail-card">
+        <div class="empty-domain">
+            <i class="fa-solid fa-server"></i>
+
+            <h3>اطلاعات هاست ثبت نشده است</h3>
+
+            <p>
+                هنوز برای فروشگاه {{ shop.name }} حساب هاستینگی ایجاد نشده است.
+            </p>
+
+            <a
+                href="{{ url_for('admin.create_hosting') }}?shop_id={{ shop.id }}"
+                class="detail-button primary"
+                style="margin-top: 1rem;"
+            >
+                <i class="fa-solid fa-plus"></i>
+                ثبت اطلاعات هاست
+            </a>
+        </div>
+    </section>
+
+    {% endif %}
+
 </div>
+
 {% endblock %}
