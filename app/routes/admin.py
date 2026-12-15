@@ -221,7 +221,7 @@ def hosting_detail(shop_id):
 @login_required
 @require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
 @require_permission('create_hosting')
-def create_hosting():
+def create_hosting(form_data, admin_user):
     """Create a new hosting account."""
     from app.services.hosting_service import create_hosting
 
