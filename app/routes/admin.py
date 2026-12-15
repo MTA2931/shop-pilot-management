@@ -209,19 +209,12 @@ def hosting_list():
 @login_required
 @require_role('ADMIN', 'SUPER ADMIN', 'DEVELOPER')
 def hosting_detail(shop_id):
-    """Display hosting details for a specific shop."""
-
     shop = Shop.query.get_or_404(shop_id)
-
-    hosting_accounts = HostingAccount.query.filter_by(
-        shop_id=shop.id
-    ).all()
 
     return render_template(
         'admin/hosting/detail.html',
         title=f'Hosting Details - {shop.name}',
         shop=shop,
-        hosting_accounts=hosting_accounts,
     )
 
 @admin.route('/hosting/create', methods=['GET', 'POST'])
@@ -249,7 +242,6 @@ def create_hosting():
         title='Create Hosting Account',
         shops=shops,
     )
-
 
 
 
