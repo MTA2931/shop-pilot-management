@@ -1,0 +1,730 @@
+
+{% extends "admin/base-admin.html" %}
+
+{% block title %}ویرایش هاستینگ | ShopPilot Management{% endblock %}
+
+{% block content %}
+<div class="management-page hosting-edit-page" dir="rtl">
+
+    <div class="management-header">
+        <div>
+            <h1><i class="fa-solid fa-server"></i> ویرایش هاستینگ</h1>
+            <p>ویرایش اطلاعات هاست، دامنه، منابع سرور و اشتراک</p>
+        </div>
+
+        <a href="{{ url_for('admin.hosting_list') }}" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت
+        </a>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin.edit_hosting', hosting_id=hosting.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- Shop -->
+        <section class="management-panel">
+            <h2>۱. فروشگاه مرتبط</h2>
+
+            <label for="shop_id">فروشگاه</label>
+            <select name="shop_id" id="shop_id" required>
+                {% for shop in shops %}
+                <option value="{{ shop.id }}"
+                    {% if shop.id == hosting.shop_id %}selected{% endif %}>
+                    {{ shop.name }} (#{{ shop.id }})
+                </option>
+                {% endfor %}
+            </select>
+        </section>
+
+        <!-- General Hosting -->
+        <section class="management-panel">
+            <h2>۲. اطلاعات عمومی هاست</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>نام هاست *</label>
+                    <input type="text" name="hosting_name"
+                           value="{{ hosting.hosting_name or '' }}" required>
+                </div>
+
+                <div>
+                    <label>شرکت ارائه‌دهنده *</label>
+                    <input type="text" name="hosting_provider"
+                           value="{{ hosting.hosting_provider or '' }}" required>
+                </div>
+
+                <div>
+                    <label>نوع هاست *</label>
+                    <select name="hosting_type" required>
+                        {% for value, label in [
+                            ('shared', 'Shared Hosting'),
+                            ('vps', 'VPS'),
+                            ('dedicated', 'Dedicated Server'),
+                            ('cloud', 'Cloud Hosting'),
+                            ('wordpress', 'WordPress Hosting'),
+                            ('reseller', 'Reseller Hosting'),
+                            ('other', 'سایر')
+                        ] %}
+                        <option value="{{ value }}"
+                            {% if hosting.hosting_type == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>سیستم‌عامل سرور *</label>
+                    <select name="server_operating_system" required>
+                        {% for value, label in [
+                            ('linux', 'Linux'),
+                            ('windows_server', 'Windows Server'),
+                            ('other', 'سایر')
+                        ] %}
+                        <option value="{{ value }}"
+                            {% if hosting.server_operating_system == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>موقعیت سرور</label>
+                    <input type="text" name="server_location"
+                           value="{{ hosting.server_location or '' }}">
+                </div>
+
+                <div>
+                    <label>IP سرور</label>
+                    <input type="text" name="server_ip" dir="ltr"
+                           value="{{ hosting.server_ip or '' }}">
+                </div>
+
+                <div>
+                    <label>Hostname</label>
+                    <input type="text" name="hostname" dir="ltr"
+                           value="{{ hosting.hostname or '' }}">
+                </div>
+
+                <div>
+                    <label>کنترل پنل</label>
+                    <select name="control_panel">
+                        {% for value, label in [
+                            ('cpanel', 'cPanel'),
+                            ('directadmin', 'DirectAdmin'),
+                            ('plesk', 'Plesk'),
+                            ('cyberpanel', 'CyberPanel'),
+                            ('aapanel', 'aaPanel'),
+                            ('custom', 'Custom'),
+                            ('none', 'بدون کنترل پنل')
+                        ] %}
+                        <option value="{{ value }}"
+                            {% if hosting.control_panel == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>آدرس کنترل پنل</label>
+                    <input type="url" name="control_panel_url" dir="ltr"
+                           value="{{ hosting.control_panel_url or '' }}">
+                </div>
+            </div>
+        </section>
+
+        <!-- Package -->
+        <section class="management-panel">
+            <h2>۳. مشخصات پکیج و منابع</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>نام پکیج</label>
+                    <input type="text" name="package_name"
+                           value="{{ hosting.package_name or '' }}">
+                </div>
+
+                <div>
+                    <label>فضای دیسک (GB)</label>
+                    <input type="number" name="disk_space_gb" min="0"
+                           value="{{ hosting.disk_space_gb or 0 }}">
+                </div>
+
+                <div>
+                    <label>پهنای باند (GB)</label>
+                    <input type="number" name="bandwidth_gb" min="0"
+                           value="{{ hosting.bandwidth_gb or 0 }}">
+                </div>
+
+                <div>
+                    <label>RAM (GB)</label>
+                    <input type="number" name="ram_gb" min="0"
+                           value="{{ hosting.ram_gb or 0 }}">
+                </div>
+
+                <div>
+                    <label>تعداد هسته CPU</label>
+                    <input type="number" name="cpu_cores" min="1"
+                           value="{{ hosting.cpu_cores or 1 }}">
+                </div>
+
+                <div>
+                    <label>تعداد وب‌سایت مجاز</label>
+                    <input type="number" name="websites_allowed" min="0"
+                           value="{{ hosting.websites_allowed or 1 }}">
+                </div>
+
+                <div>
+                    <label>تعداد دیتابیس مجاز</label>
+                    <input type="number" name="databases_allowed" min="0"
+                           value="{{ hosting.databases_allowed or 1 }}">
+                </div>
+
+                <div>
+                    <label>تعداد ایمیل مجاز</label>
+                    <input type="number" name="email_accounts_allowed" min="0"
+                           value="{{ hosting.email_accounts_allowed or 1 }}">
+                </div>
+
+                <div>
+                    <label>محدودیت ترافیک روزانه (GB)</label>
+                    <input type="number" name="daily_traffic_limit_gb" min="0"
+                           value="{{ hosting.daily_traffic_limit_gb if hosting.daily_traffic_limit_gb is not none else '' }}">
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label>
+                    <input type="checkbox" name="ssl_included" value="1"
+                           {% if hosting.ssl_included %}checked{% endif %}>
+                    SSL شامل پکیج است
+                </label>
+
+                <label>
+                    <input type="checkbox" name="backup_included" value="1"
+                           {% if hosting.backup_included %}checked{% endif %}>
+                    بکاپ شامل پکیج است
+                </label>
+            </div>
+
+            <label>امکانات اضافی</label>
+            <textarea name="additional_features_notes" rows="3">{{ hosting.additional_features_notes or '' }}</textarea>
+        </section>
+
+        <!-- Domain -->
+        <section class="management-panel">
+            <h2>۴. دامنه‌ها</h2>
+
+            {% for domain in hosting.domains %}
+            <div class="domain-edit-card">
+                <input type="hidden" name="domain_id[]" value="{{ domain.id }}">
+
+                <div class="domain-card-header">
+                    <strong>{{ domain.domain_name }}</strong>
+                    <span class="domain-id">#{{ domain.id }}</span>
+                </div>
+
+                <div class="form-grid">
+                    <div>
+                        <label>نام دامنه</label>
+                        <input type="text" name="domain_name[]" dir="ltr"
+                               value="{{ domain.domain_name }}">
+                    </div>
+
+                    <div>
+                        <label>نوع دامنه</label>
+                        <select name="domain_type[]">
+                            {% for value, label in [
+                                ('ir', '.ir'),
+                                ('com', '.com'),
+                                ('net', '.net'),
+                                ('org', '.org'),
+                                ('de', '.de'),
+                                ('io', '.io'),
+                                ('other', 'سایر')
+                            ] %}
+                            <option value="{{ value }}"
+                                {% if domain.domain_type == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>شرکت ثبت‌کننده</label>
+                        <input type="text" name="registrar[]"
+                               value="{{ domain.registrar or '' }}">
+                    </div>
+
+                    <div>
+                        <label>مالک دامنه</label>
+                        <input type="text" name="domain_owner[]"
+                               value="{{ domain.domain_owner or '' }}">
+                    </div>
+
+                    <div class="nic-field">
+                        <label>شناسه ایرنیک (NIC Handle)</label>
+                        <input type="text" name="nic_handle[]" dir="ltr"
+                               value="{{ domain.nic_handle or '' }}">
+                    </div>
+
+                    <div>
+                        <label>تاریخ ثبت</label>
+                        <input type="date" name="registration_date[]"
+                               value="{{ domain.registration_date.strftime('%Y-%m-%d') if domain.registration_date else '' }}">
+                    </div>
+
+                    <div>
+                        <label>تاریخ انقضا</label>
+                        <input type="date" name="domain_expiration_date[]"
+                               value="{{ domain.expiration_date.strftime('%Y-%m-%d') if domain.expiration_date else '' }}">
+                    </div>
+
+                    <div>
+                        <label>وضعیت دامنه</label>
+                        <select name="domain_status[]">
+                            {% for value, label in [
+                                ('Active', 'فعال'),
+                                ('Pending', 'در انتظار'),
+                                ('Suspended', 'معلق'),
+                                ('Expired', 'منقضی')
+                            ] %}
+                            <option value="{{ value }}"
+                                {% if domain.status == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Nameserver 1</label>
+                        <input type="text" name="nameserver_1[]" dir="ltr"
+                               value="{{ domain.nameserver_1 or '' }}">
+                    </div>
+
+                    <div>
+                        <label>Nameserver 2</label>
+                        <input type="text" name="nameserver_2[]" dir="ltr"
+                               value="{{ domain.nameserver_2 or '' }}">
+                    </div>
+                </div>
+
+                <label>یادداشت DNS</label>
+                <textarea name="dns_notes[]" rows="2">{{ domain.dns_notes or '' }}</textarea>
+
+                <label class="inline-check">
+                    <input type="checkbox" name="auto_renewal_{{ domain.id }}" value="1"
+                           {% if domain.auto_renewal %}checked{% endif %}>
+                    تمدید خودکار دامنه
+                </label>
+
+                <label class="inline-check danger-check">
+                    <input type="checkbox" name="delete_domain[]" value="{{ domain.id }}">
+                    حذف این دامنه
+                </label>
+            </div>
+            {% else %}
+            <p class="empty-domains">هنوز دامنه‌ای برای این هاست ثبت نشده است.</p>
+            {% endfor %}
+
+            <div id="new-domains"></div>
+
+            <button type="button" class="btn btn-secondary" id="add-domain">
+                <i class="fa-solid fa-plus"></i>
+                افزودن دامنه جدید
+            </button>
+        </section>
+
+        <!-- Billing -->
+        <section class="management-panel">
+            <h2>۵. اطلاعات مالی و اشتراک</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>تاریخ خرید</label>
+                    <input type="date" name="purchase_date"
+                           value="{{ hosting.purchase_date.strftime('%Y-%m-%d') if hosting.purchase_date else '' }}">
+                </div>
+
+                <div>
+                    <label>تاریخ فعال‌سازی</label>
+                    <input type="date" name="activation_date"
+                           value="{{ hosting.activation_date.strftime('%Y-%m-%d') if hosting.activation_date else '' }}">
+                </div>
+
+                <div>
+                    <label>تاریخ انقضای هاست</label>
+                    <input type="date" name="expiration_date"
+                           value="{{ hosting.expiration_date.strftime('%Y-%m-%d') if hosting.expiration_date else '' }}">
+                </div>
+
+                <div>
+                    <label>دوره پرداخت</label>
+                    <select name="billing_cycle">
+                        {% for value, label in [
+                            ('monthly', 'ماهانه'),
+                            ('quarterly', 'سه‌ماهه'),
+                            ('semi-annually', 'شش‌ماهه'),
+                            ('annually', 'سالانه'),
+                            ('biennially', 'دوساله'),
+                            ('custom', 'سفارشی')
+                        ] %}
+                        <option value="{{ value }}"
+                            {% if hosting.billing_cycle == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>مبلغ</label>
+                    <input type="number" name="price" min="0"
+                           value="{{ hosting.price if hosting.price is not none else '' }}">
+                </div>
+
+                <div>
+                    <label>واحد پول</label>
+                    <select name="currency">
+                        {% for currency in ['IRR', 'USD', 'EUR', 'AED', 'GBP'] %}
+                        <option value="{{ currency }}"
+                            {% if hosting.currency == currency %}selected{% endif %}>
+                            {{ currency }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>وضعیت پرداخت</label>
+                    <select name="payment_status">
+                        {% for value, label in [
+                            ('paid', 'پرداخت شده'),
+                            ('unpaid', 'پرداخت نشده'),
+                            ('partially_paid', 'پرداخت جزئی'),
+                            ('pending', 'در انتظار')
+                        ] %}
+                        <option value="{{ value }}"
+                            {% if hosting.payment_status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>تاریخ تمدید بعدی</label>
+                    <input type="date" name="next_renewal_date"
+                           value="{{ hosting.next_renewal_date.strftime('%Y-%m-%d') if hosting.next_renewal_date else '' }}">
+                </div>
+
+                <div>
+                    <label>شماره فاکتور</label>
+                    <input type="text" name="invoice_reference"
+                           value="{{ hosting.invoice_reference or '' }}">
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label>
+                    <input type="checkbox" name="renewal_enabled" value="1"
+                           {% if hosting.renewal_enabled %}checked{% endif %}>
+                    تمدید خودکار هاست فعال است
+                </label>
+            </div>
+
+            <label>توضیحات پرداخت</label>
+            <textarea name="payment_notes" rows="3">{{ hosting.payment_notes or '' }}</textarea>
+        </section>
+
+        <!-- Access -->
+        <section class="management-panel">
+            <h2>۶. اطلاعات دسترسی</h2>
+
+            <div class="form-grid">
+                <div>
+                    <label>آدرس پنل هاست</label>
+                    <input type="url" name="hosting_panel_url" dir="ltr"
+                           value="{{ hosting.hosting_panel_url or '' }}">
+                </div>
+
+                <div>
+                    <label>نام کاربری پنل</label>
+                    <input type="text" name="panel_username"
+                           value="{{ hosting.panel_username or '' }}">
+                </div>
+
+                <div>
+                    <label>FTP Host</label>
+                    <input type="text" name="ftp_host" dir="ltr"
+                           value="{{ hosting.ftp_host or '' }}">
+                </div>
+
+                <div>
+                    <label>FTP Port</label>
+                    <input type="number" name="ftp_port" min="1" max="65535"
+                           value="{{ hosting.ftp_port or '' }}">
+                </div>
+
+                <div>
+                    <label>SSH Port</label>
+                    <input type="number" name="ssh_port" min="1" max="65535"
+                           value="{{ hosting.ssh_port or '' }}">
+                </div>
+            </div>
+
+            <div class="form-checkboxes">
+                <label>
+                    <input type="checkbox" name="ssh_enabled" value="1"
+                           {% if hosting.ssh_enabled %}checked{% endif %}>
+                    SSH فعال است
+                </label>
+            </div>
+
+            <label>یادداشت‌های دسترسی</label>
+            <textarea name="access_notes" rows="3">{{ hosting.access_notes or '' }}</textarea>
+        </section>
+
+        <!-- Status -->
+        <section class="management-panel">
+            <h2>۷. وضعیت و یادداشت‌ها</h2>
+
+            <label>وضعیت هاست</label>
+            <select name="status">
+                {% for value, label in [
+                    ('Active', 'فعال'),
+                    ('Inactive', 'غیرفعال'),
+                    ('Suspended', 'معلق'),
+                    ('Expired', 'منقضی'),
+                    ('Pending', 'در انتظار')
+                ] %}
+                <option value="{{ value }}"
+                    {% if hosting.status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>یادداشت‌های مدیریتی</label>
+            <textarea name="hosting_notes" rows="4">{{ hosting.hosting_notes or '' }}</textarea>
+        </section>
+
+        <div class="form-actions">
+            <a href="{{ url_for('admin.hosting_list') }}" class="btn btn-secondary">
+                انصراف
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i>
+                ذخیره تغییرات
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<style>
+.hosting-edit-page .management-panel {
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.hosting-edit-page .management-panel h2 {
+    margin: 0 0 22px;
+}
+
+.hosting-edit-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hosting-edit-page label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.hosting-edit-page input:not([type="checkbox"]),
+.hosting-edit-page select,
+.hosting-edit-page textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+.hosting-edit-page .form-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.hosting-edit-page .form-checkboxes label,
+.hosting-edit-page .inline-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hosting-edit-page .domain-edit-card {
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.hosting-edit-page .domain-card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.hosting-edit-page .domain-id,
+.hosting-edit-page .empty-domains {
+    color: var(--muted);
+}
+
+.hosting-edit-page .inline-check {
+    margin-top: 16px;
+}
+
+.hosting-edit-page .danger-check {
+    color: #dc6464;
+}
+
+.hosting-edit-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.hosting-edit-page .btn {
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .hosting-edit-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hosting-edit-page .management-panel {
+        padding: 16px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const addButton = document.getElementById('add-domain');
+    const container = document.getElementById('new-domains');
+
+    addButton.addEventListener('click', function () {
+        const card = document.createElement('div');
+        card.className = 'domain-edit-card new-domain-card';
+
+        card.innerHTML = `
+            <div class="domain-card-header">
+                <strong>دامنه جدید</strong>
+                <button type="button" class="remove-domain btn btn-secondary">
+                    حذف فرم
+                </button>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>نام دامنه</label>
+                    <input type="text" name="new_domain_name[]" dir="ltr">
+                </div>
+
+                <div>
+                    <label>نوع دامنه</label>
+                    <select name="new_domain_type[]">
+                        <option value="ir">.ir</option>
+                        <option value="com">.com</option>
+                        <option value="net">.net</option>
+                        <option value="org">.org</option>
+                        <option value="de">.de</option>
+                        <option value="io">.io</option>
+                        <option value="other">سایر</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>شرکت ثبت‌کننده</label>
+                    <input type="text" name="new_registrar[]">
+                </div>
+
+                <div>
+                    <label>مالک دامنه</label>
+                    <input type="text" name="new_domain_owner[]">
+                </div>
+
+                <div>
+                    <label>شناسه ایرنیک</label>
+                    <input type="text" name="new_nic_handle[]" dir="ltr">
+                </div>
+
+                <div>
+                    <label>تاریخ ثبت</label>
+                    <input type="date" name="new_registration_date[]">
+                </div>
+
+                <div>
+                    <label>تاریخ انقضا</label>
+                    <input type="date" name="new_domain_expiration_date[]">
+                </div>
+
+                <div>
+                    <label>وضعیت</label>
+                    <select name="new_domain_status[]">
+                        <option value="Active">فعال</option>
+                        <option value="Pending">در انتظار</option>
+                        <option value="Suspended">معلق</option>
+                        <option value="Expired">منقضی</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Nameserver 1</label>
+                    <input type="text" name="new_nameserver_1[]" dir="ltr">
+                </div>
+
+                <div>
+                    <label>Nameserver 2</label>
+                    <input type="text" name="new_nameserver_2[]" dir="ltr">
+                </div>
+            </div>
+
+            <label>یادداشت DNS</label>
+            <textarea name="new_dns_notes[]" rows="2"></textarea>
+
+            <label class="inline-check">
+                <input type="checkbox" name="new_auto_renewal[]" value="1" checked>
+                تمدید خودکار
+            </label>
+        `;
+
+        container.appendChild(card);
+
+        card.querySelector('.remove-domain').addEventListener('click', function () {
+            card.remove();
+        });
+    });
+});
+</script>
+
+{% endblock %}
